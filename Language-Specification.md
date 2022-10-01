@@ -1,0 +1,1724 @@
+<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+
+### _\* \* \* NOTICE \* \* \*_
+_This project is still under development and is for reference purposes only. If
+you are interested in this project or have suggestions on how to improve it feel
+free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
+
+### Overview
+Bali Document Notation™ (BDN) is a formal programming language. It provides a
+rich set of entity types with which to document information and processes.
+Documents of this type can be stored in the Bali Nebula™ and any procedures that
+they contain may be executed on the Bali Virtual Machine™ running in the
+Bali Nebula™. The Bali Nebula™ is a higher level, cloud-base operating system.
+
+| A Typical Operating System   | The Bali Nebula™          |
+|:----------------------------:|:-------------------------:|
+| interrupt handlers           | global event notification |
+| inter-process communication  | global messaging          |
+| memory management            | document management       |
+| file system                  | document repository       |
+| access control               | digital notary            |
+| terminal windows             | browser interface         |
+
+The instruction set for the Bali Virtual Machine™ deals with things in the right
+column above, not the left. And Bali Document Notation™ (BDN) was designed to be
+compiled to run directly on the Bali Virtual Machine™.
+
+#### Contents
+This language specification is organized by entity type. Each section provides
+a formal definition of the syntax rules for each entity type (or regular
+expressions for each token type) as well as an informal description along with
+some simple examples. All syntax rules are lowerCamelCase and all token
+expressions are UPPERCASE.
+ * [Lifecycle](#Lifecycle)
+ * [Documentation](#Documentation)
+ * [Elements](#Elements)
+ * [Strings](#Strings)
+ * [Collections](#Collections)
+ * [Procedures](#Procedures)
+ * [Expressions](#Expressions)
+ * [Etc.](#Etc)
+
+#### Conventions
+There are only a few notational conventions to be aware of when reading this
+document.
+
+All rule definitions and token regular expressions for the language grammar will
+be shown as quoted blocks with a vertical line to the left of it like this:
+>		$rule: definition
+>		
+>		$TOKEN: regular expression
+
+The rule names are in **lowerCamelCase** and the token names are in **UPPERCASE**.
+As with BDN a rule or token name being defined has a "$" prepended to it, and
+when it is used in a definition it does not have the "$" prepended. This allows
+the same scanner that is used to scan BDN to be used to scan the language
+grammar itself.
+
+All example code is either shown as inline code like `true`, or as a block of
+code like this:
+```
+[
+	$firstName: "Hercule"
+	$lastName: "Poirot"
+	$born: <1861-02-25>
+	$died: <1946-08-12>
+]($type: /history/detectives/Headstones)
+```
+
+### Lifecycle
+BDN is a component-based language. Primitive component types and collections of
+components are used to build up larger components. Components can then be
+formatted as documents in a canonical way using BDN.
+
+![Lifecycle](docs/images/Lifecycle.jpg)
+
+Documents containing BDN can be parsed back into their corresponding components
+with no loss of information in a round-trip lifecycle.
+
+#### Document
+The UTF-8 encoded source code for a component may be stored in a POSIX compliant
+file. The POSIX standard requires that the last character in the file be an
+end-of-line character (EOL). Hence, the syntax rule for a document includes the
+trailing EOL.
+
+>		$document: component EOL EOF
+
+The end-of-file (EOF) marker is not actually a character. It simply means that
+there are no additional characters after the component definition and trailing
+EOL character.
+
+#### Component
+Each component must have a main entity that defines the state of the component.
+It may also have a context that is used to parameterize the state.
+
+>		$component: entity context?
+
+Here are several simple examples of components with and without contexts:
+```
+"Derk Norton"
+
+12.95($currency: $USD)
+
+<1970-01-01T00:00:00.000>($country: $England, $city: $Greenwich)
+```
+
+#### Context
+The context of a component provides a sequence of parameters that constrain the
+entity in some way. In other languages this is referred to as a parameterized
+type or simply as supporting "generics".
+
+>		$context: "(" parameters ")"
+>		
+>		$parameters:
+>			parameter ("," parameter)* |
+>			EOL (parameter EOL)+
+>		
+>		$parameter: name ":" component
+>		
+>		$name: SYMBOL
+
+Parameters can be listed inline (separated by commas) or on separate lines. In
+either case, at least one parameter is required when a context is specified.
+Each parameter is made up of an association between the name of the parameter,
+which is a symbol entity, and the value of the parameter which is itself a
+component.
+
+Here are some example contexts:
+```
+($units: $Meters)
+
+($type: /bali/types/collections/Set($ItemType: /bali/types/elements/Symbol))
+
+(
+	$type: /starbucks/types/Transaction/v2.3
+	$tag: #HSPJ9GJ347D6D294YS0R6TQW33GDCSRS
+	$version: v1
+	$permissions: /bali/permissions/Public/v1
+	$previous: none
+)
+```
+
+#### Entity
+The entity for a component must be one of four kinds of types:
+
+>		$entity: element | string | collection | procedure
+
+Each kind has a general set of characteristics:
+ * [Elements](#Elements) are atomic and immutable.
+ * [Strings](#Strings) are also immutable but may be seen as a sequence of some
+ more basic type of information that can be iterated over like bytes, ordinal
+ numbers, unicode characters (runes), or names in a name space.
+ * [Collections](#Collections) are sequences of other components and therefore
+ not atomic. They too can be iterated over but unlike strings **are** mutable.
+ * [Procedures](#Procedures) represent sequences of statements that can be executed by the Bali
+ Virtual Machine™. Procedures are not generally viewed as being mutable but
+ there is no hard restriction on this.
+
+Here are some simple examples of the four entity types:
+```
+true  ! This is an element.
+
+42  ! This too is an element.
+
+"This is a quote."  ! This is a string.
+
+[1, 2, 3]  ! This is a collection.
+
+[
+	$one: 1
+	$two: 2
+	$three: 3
+]  ! This too is a collection.
+
+{
+	$counter := 1
+	!>
+	COMMENTED OUT FOR TESTING...
+	with each $item in list do {
+		$item += counter
+		$counter += 1
+	}
+	<!
+	return list
+}  ! This is a procedure.
+```
+
+### Documentation
+The above examples introduce the concept of documentation. All documentation is
+represented as tokens that begin with a "!" character, reminiscent of the "⚠"
+symbol to get your attention.
+
+>		$documentation: NOTE | COMMENT
+
+Documentation is like comments in other programming languages except that it is
+not ignored. All documentation is accessible at run-time and is preserved during
+parse-format round-trip processing of documents.
+
+#### Note
+A note is a type of documentation that is represented by a token. A note begins
+with an exclamation mark and ends at the end of the same line.
+
+>		$NOTE: "! " (!EOL)*
+
+A space is required between the exclamation mark and the first character of the
+actual note. This enhances readablility and promotes consistency.
+
+Here is another example of a note:
+```
+~1234  ! This angle will be normalized to the range [0..<tau].
+```
+
+#### Comment
+A comment is a more complex type of documentation that is also represented by a
+token. Comments are delimited by exclamation marks and span multiple lines.
+
+>		$COMMENT: "!>" EOL (COMMENT | CHARACTER)*? EOL TAB* "<!"
+
+Comments may be nested allowing a block of code already containing comments to
+be commented out for testing purposes.
+
+The comment token type is the first of two token types that span multiple lines
+(the second being [narratives](#Narrative)). To make this clear we include in
+the delimiters angle brackets that point in the direction of the multiline
+comment. This makes it easy to distinguish between a single line note and a
+multiline comment.
+
+Here are a couple examples of comment tokens:
+```
+!>
+This is a very simple comment.
+<!
+
+	!>
+	Here is a more complex comment that spans
+	multiple lines and is indented.
+	<!
+
+!>
+This block of code is commented out for testing purposes:
+if size < maximum do {
+	!>
+	Use the flooglehicky algorithm to adjust
+	the size as needed.
+	<!
+	with each $item in list do {
+		! Insert the flooglehicky code here...
+	}
+}
+<!
+```
+
+The last example shows the use of a nested comment.
+
+### Elements
+Each type of element entity is truly atomic and immutable.
+
+>		$element:
+>			ANGLE | BOOLEAN | DURATION | MOMENT | NUMBER | PATTERN |
+>			PERCENTAGE | PROBABILITY | RESOURCE | SYMBOL | TAG
+
+#### Angle
+An angle element represents a mathematical angle measured in radians and
+**normalized** to the range `[0..<τ]` where τ is equal to 2π. If this looks
+strange to you see the [Tau Manifesto](https://tauday.com/tau-manifesto) for a
+fun and thought provoking read.
+
+>		$ANGLE: "~" (REAL | ZERO)
+
+An angle element is represented by a token. All angles begin with a "~"
+character followed by a constant, a scalar, or the value zero. If the scalar
+value is outside the range `[0..<τ]` it will be automatically normalized.
+
+Here are several examples of angle tokens:
+```
+~pi
+
+~0.707106781186548
+
+~0
+
+~τ
+```
+
+The last two examples have the same value of zero due to the normalization.
+
+#### Boolean
+A boolean element represents the standard boolean values `true` and `false`.
+
+>		$BOOLEAN: "false" | "true"
+
+#### Duration
+A duration element represents a positive or negative duration of time. It is
+independent of location and of any particular date in time.
+
+>		$DURATION: "~" SIGN? "P" (WEEKS | DATES TIMES?)
+>		
+>		$WEEKS: TSPAN "W"
+>		
+>		$DATES: (TSPAN "Y")? (TSPAN "M")? (TSPAN "D")?
+>		
+>		$TIMES: "T" (TSPAN "H")? (TSPAN "M")? (TSPAN "S")?
+>		
+>		$TSPAN: ZERO | ORDINAL FRACTION?
+
+A duration element is represented by a token. All durations begin with a "~"
+character followed by an optional sign and then a timespan of weeks, or a
+combination of timespans of years, months, days, hours, minutes, and seconds.
+
+Here are several examples of duration tokens:
+```
+~P13.0446428W
+
+~-P4Y
+
+~P30.4375D
+
+~PT7H15M
+
+~P1Y2M3DT4H5M6S
+```
+
+#### Moment
+A moment element on the other hand represents a particular moment in time with
+respect to Greenwich, England. It can be parameterized to refer to a different
+location by appending the appropriate context.
+
+>		$MOMENT: "<" YEAR ("-" MONTH ("-" DAY ("T" HOUR (":" MINUTE (":" SECOND FRACTION?)?)?)?)?)? ">"
+>		
+>		$YEAR: SIGN? ORDINAL
+>		
+>		$MONTH: [0][1-9] | [1][012]
+>		
+>		$DAY: [012][1-9] | [3][01]
+>		
+>		$HOUR: [01][0-9] | [2][0-3]
+>		
+>		$MINUTE: [0-5][0-9]
+>		
+>		$SECOND: [0-5][0-9] | [6][01]
+
+A moment element is represented by a token. All moments in time are delimited by
+angle brackets. A moment must have a year followed by optional month, day, hour,
+minute, second and fraction of a second. The year can be negative to denote
+times before BCE.
+
+Here are a few examples of moment tokens:
+```
+<1776>
+
+<2009-04-01>
+
+<-1-02-03T04:05:06.789>
+```
+
+#### Number
+A number element represents a complex number mapped to the
+[Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere)
+which has a single _zero_ value at the south pole and a single _infinite_ value
+at the north pole. The values `1`, `i`, `-1`, and `-i` are arranged evenly
+counter-clockwise (looking downward) around the equator of the sphere. All
+other numbers map somewhere onto the surface of the sphere.
+
+>		$NUMBER: IMAGINARY | REAL | ZERO | INFINITY | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
+>		
+>		$INFINITY: "infinity" | "∞"
+>		
+>		$UNDEFINED: "undefined"
+>		
+>		$IMAGINARY:  (SIGN | REAL)? "i"
+>		
+>		$RECTANGULAR:  REAL ", " IMAGINARY
+>		
+>		$POLAR: REAL "e^" ANGLE "i"
+
+A number that has no _real_ part or has no _imaginary_ part is represented as
+an imaginary number or a real number respectively. Zero and infinity each have
+their own representation. The representation of a full complex number is
+delimited by round brackets and consists of a real part and an imaginary part.
+The imaginary part of a complex number is any floating point value for the
+rectangular form or is an **angle** for the polar form.
+
+Using the Riemann sphere makes our number system just about as mathematically
+complete as is known to be possible. The mapping removes many of the
+idiosyncrasies associated with the "normal" complex plane. This simplifies most
+of the mathematical operations involving `0` and `infinity`:
+```
+z + 0 = 0
+z + ∞ = ∞
+
+z - ∞ = ∞  ! z ≠ ∞
+∞ - z = ∞  ! z ≠ ∞
+
+z * 0 = 0  ! z ≠ ∞
+z * ∞ = ∞  ! z ≠ 0
+
+0 / z = 0  ! z ≠ 0
+z / 0 = ∞  ! z ≠ 0
+
+z / ∞ = 0  ! z ≠ ∞
+∞ / z = ∞  ! z ≠ ∞
+
+z ^ 0 = 1  ! By definition.
+0 ^ z = 0  ! z ≠ 0
+
+1 ^ z = 1
+z ^ 1 = z
+
+z ^ ∞ = ∞  ! z ≠ 0
+∞ ^ z = ∞  ! z ≠ 0
+```
+
+And only leaves the following operations as `undefined`:
+```
+ ∞ - ∞ = undefined
+ 0 * ∞ = undefined
+ 0 / 0 = undefined
+ ∞ / ∞ = undefined
+ i ^ z = undefined  ! z ≠ 1
+-1 ^ z = undefined  ! z ≠ 1
+-i ^ z = undefined  ! z ≠ 1
+```
+
+The resulting number system is easier to use for most applications. For
+numerical analysis the ANSI plus and minus zero values are often used as a
+crutch that leads to misleading convergence information for oscillating
+functions. In the case of numerical analysis it is probably better to track
+the course of the function as it converges than to look at the final value.
+
+Here are a bunch of examples of number tokens:
+```
+undefined
+
+0
+
+1
+
+6.62607015E-34  ! The Planck constant.
+
+e
+
+π
+
+i
+
+πi
+
+-i
+
+-τi
+
+∞
+
+infinity
+
+(1, -i)
+
+(-3, 4i)  ! In rectangular form.
+
+(1.23E45e^~-πi)  ! In polar form.
+```
+
+#### Pattern
+A pattern element represents a
+[regular expression](https://github.com/google/re2/wiki/Syntax) that can be used
+to match the text string patterns in other elements.
+
+>		$PATTERN: NONE | REGEX | ANY
+>		
+>		$NONE: "none"
+>		
+>		$REGEX: '"' RUNE+ '"?'
+>		
+>		$ANY: "any"
+
+#### Percentage
+A percentage element represents the standard meaning of a percentage using the
+standard notation.
+
+>		$PERCENTAGE: (REAL | ZERO) "%"
+
+#### Probability
+A probability element represents the standard mathematical meaning of a
+probability in the range `[0..1]`.
+
+>		$PROBABILITY: FRACTION | ONE
+>		
+>		$ONE: "1."
+
+#### Resource
+A resource element represents a universal resource identifier
+[URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used to
+refer to and access anything on the web.
+
+>		$RESOURCE: "<" SCHEME ":" ("//" AUTHORITY)? "/" PATH ("?" QUERY)? ("#" FRAGMENT)? ">"
+>		
+>		$SCHEME: [a-zA-Z][0-9a-zA-Z+-.]*
+>		
+>		$AUTHORITY: (![/])+
+>		
+>		$PATH: (![?#])*
+>		
+>		$QUERY: (![#>])*
+>		
+>		$FRAGMENT: (![>])+
+
+#### Symbol
+A symbol element represents the name of a local component value as compared with
+a [Moniker](#Moniker) string which represents the name of a global component in
+the Bali Nebula™.
+
+>		$SYMBOL: "$" IDENTIFIER+ ("-" ORDINAL)?
+
+#### Tag
+A tag element represents a unique random identifier that is guaranteed to be
+unique within a sample space that is much smaller than the square root of the
+number of tags with the same number of bytes. This eliminates the need for a
+central service to generate unique identifiers.
+
+>		$TAG: "#" BASE32+
+>		
+>		$BASE32: [0-9A-DF-HJ-NP-TV-Z]
+
+### Strings
+Each type of string entity is made up of a sequence of more basic values that is
+treated as a single entity. Strings are immutable but their values may be
+iterated over.
+
+>		$string: BINARY | MONIKER | NARRATIVE | QUOTE | VERSION
+
+Each string type supports the methods defined for all sequential, indexed types:
+ * `isEmpty()`
+ * `getSize()`
+ * `getItem(index)`
+ * `getItems(range)`
+ * `getIndex(item)`
+
+#### Binary
+A binary string represents a sequence of bytes that have been encoded using base
+2, 16, 32, or 64 encoding.
+
+>		$BINARY: "'" (BASE64 | WHITESPACE)* "'"
+>		
+>		$WHITESPACE: \p{Separator}
+>		
+>		$BASE64: [A-Za-z0-9+/]
+
+A binary string is represented by a token. Binary strings are delimited by
+single quotes and may contain any number of base 64 or whitespace characters.
+
+Here are several examples of binary tokens:
+```
+''
+
+'DQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJQ'
+
+'
+AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4
+vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV
+5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMj
+Y6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8
+vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uv
+s7e7v8PHy8/T19vf4+fr7/P3+/w
+'
+```
+
+#### Moniker
+A moniker string represents a sequence of names in the global name space for
+components residing in the Bali Nebula™.
+
+>		$MONIKER: ("/" NAME)+
+>		
+>		$SEPARATOR: [-+.]
+>		
+>		$NAME: LETTER (SEPARATOR? (LETTER | DIGIT))*
+
+A moniker string is represented by a token. Monikers are a string of names each
+beginning with a "/" character. It represents a unique identifier in the global
+name space of the Bali Nebula™.
+
+Here are a few examples of moniker tokens:
+```
+/bali
+
+/bali/types/strings/Moniker
+
+/acme/products/WizBang1000/v1.2
+```
+
+#### Narrative
+A narrative string represents a sequence of unicode characters spanning multiple
+lines. It is useful for capturing a narrative without having to escape special
+characters like quotes and end-of-line markers.
+
+>		$NARRATIVE: '">' EOL (NARRATIVE | CHARACTER)* EOL TAB* '<"'
+
+A narrative string is represented by a token. Each narrative is delimited by
+double quotes and spans multiple lines. Narratives can embed other narratives.
+
+The narrative token type is the second of two token types that span multiple
+lines (the first being [comments](#Comment)). To make this clear we include in
+the delimiters angle brackets that point in the direction of the multiline
+narrative. This makes it easy to distinguish between a single line quote and a
+multiline narrative.
+
+Here is an example of narrative token:
+```
+">
+    Dear {guestName},
+    Welcome to the Bali Nebula™ where we say "Bali is out of this World!".
+    
+    Your guide,
+    The craterdog
+<"
+```
+
+A narrative string may contain code blocks between curly brackets (like the
+example above) that allow the narrative to be used as a template to be filled in
+at run-time.
+
+#### Quote
+A quoted string represents a sequence of unicode characters (runes) within a
+pair of double quotes. It is useful for capturing information about things that
+doesn't take up more than one line.
+
+>		$QUOTE: '"' RUNE* '"'
+
+Here are a few examples of quote tokens:
+```
+""  ! An empty quote.
+
+"To be, or not to be, that is the question..."
+
+"This quote contains an escaped \"."
+```
+
+#### Version
+A version string represents a sequence of ordinal numbers that specify the
+different version levels for a version number.
+
+>		$VERSION: "v" ORDINAL ("." ORDINAL)*
+
+Since an ordinal number cannot be zero, none of the version levels can be zero.
+What is the "zeroth" version of something anyway? It causes endless confusion
+so we don't support such a thing.
+
+Here are a few examples of quote tokens:
+```
+v1
+
+v1.2
+
+v3.16.5
+```
+
+### Collections
+Collection types are mutable sequential types maintaining a sequence of elements
+or components. A collection entity maintains a sequence of items. Unlike element
+and string types, collection types are not atomic and are in fact mutable.
+
+>		$collection: "[" sequence "]"
+>		
+>		$sequence: catalog | slice | list
+
+A sequence is one of three entity types of collection that contain a sequence of
+items, each item being a component. This recursive nature of components is what
+gives BDN. For more details on collection types, see the
+[Collections](#Collections) section.
+
+#### List
+A list entity maintains a sequence of items that are components.
+
+>		$list:
+>			component ("," component)* |
+>			EOL (component NOTE? EOL)* |
+>			/* no items */
+
+The components can be listed inline (separated by commas) or on separate lines. If
+the items are on separate lines they may include a trailing note. Here are some
+collections showing examples of lists:
+```
+[ ]  ! An empty list.
+
+[$foo, $bar, $baz]  ! An inline list.
+
+[
+	$red
+	$orange
+	$yellow
+	$green
+	$blue
+	$indigo  ! The forgotten color.
+	$violet
+]  ! A multiline list.
+```
+
+Notice that trailing notes are allowed at the end of a collection and at the
+end of an item within a multiline collection. Also notice that an empty list
+is represented as `[ ]`.
+
+#### Catalog
+A catalog entity maintains a sequence of associations. Associations can be
+listed inline (separated by commas) or on separate lines. If the associations
+are on separate lines they may each include a trailing note.
+
+>		$catalog:
+>			association ("," association)* |
+>			EOL (association NOTE? EOL)* |
+>			":" /* no associations */
+>		
+>		$association: primitive ":" component
+>		
+>		$primitive: element | string
+
+An association is similar to a parameter except that it is an association
+between a key and a value rather than a name and value. The key can be of
+either of the immutable primitive entity types.
+
+Here are some collections showing examples of catalogs:
+```
+[:]  ! An empty catalog.
+
+[$foo: 1, $bar: 2]  ! An inline catalog.
+
+[
+	"pi": ~π
+	"phi": ϕ  ! The golden mean.
+	"e": e
+]  ! A multiline catalog.
+```
+
+Again trailing notes are allowed at the end of a collection and at the end of an
+association within a multiline collection. Notice that an empty catalog is
+represented as `[:]` rather than `[ ]` like with an empty list.
+
+#### Slice
+A slice entity represents a range of values associated with some implicit or
+explicit context. Implicit contexts include the unicode runes, integers and
+real numbers. Explict contexts include sets of symbols and other naturally
+ordered entities.
+
+>		$slice: value? (".." | "..<" | "<..<" | "<..") value?
+>		
+>		$value: element | string | variable
+>		
+>		$variable: IDENTIFIER
+
+The endpoint values may be either an element or string type or a variable whose
+value is retrieved at run-time. The variable itself is just a token containing
+the identifier for the variable which must match a symbol (that is in scope)
+with the same name (minus the leading "$") as the variable.
+
+The connector for the slice determines whether or not the endpoints specified
+are included in the range of values:
+ * ".." - Both endpoints are included.
+ * "..<" - Only the left endpoint is included.
+ * "<..<" - Neither endpoint is included.
+ * "<.." - Only the right endpoint is included.
+
+Here are some collections showing example slices:
+```
+[..]  ! All real numbers.
+
+[0<..]  ! All positive numbers.
+
+[~0..<tau]  ! All legal angles where tau has the value 2π.
+
+["a".."z"]  ! All ASCII lowercase letters.
+
+[1..n]  ! Allowed indices for a list of size n.
+```
+
+As collections, each of these types supports the methods defined for all
+sequential and indexed types:
+ * `isEmpty()`
+ * `getSize()`
+ * `getItem(index)`
+ * `getItems(range)`
+ * `getIndex(item)`
+
+### Procedures
+A procedure entity consists of a block of statements that implements an algorithm
+for performing tasks. Statements can be nested to implement more complex
+algorithms.
+
+>		$procedure: "{" statements "}"
+>		
+>		$statements:
+>			statement (";" statement)* |
+>			EOL ((documentation | statement) EOL)* |
+>			/* no statements */
+
+Statements can be listed inline (separated by semicolons) or on separate lines.
+When statements are on separate lines, additional documentation may be included.
+
+#### Statement
+A statement describes an action to be performed by the Bali Virtual Machine™,
+possibly conditionally. Each statement consists of a main clause that defines
+the primary action to be performed and an optional exception handling clause
+that attempts to handle any exceptions that are thrown while executing the
+main clause.
+
+>		$statement: mainClause handleClause?
+
+#### Main Clause
+The main clause types provide the majority of the **procedural** aspects of BDN.
+
+>		$mainClause:
+>			evaluateClause |
+>			onClause |
+>			ifClause |
+>			withClause |
+>			whileClause |
+>			continueClause |
+>			breakClause |
+>			returnClause |
+>			throwClause |
+>			saveClause |
+>			discardClause |
+>			notarizeClause |
+>			checkoutClause |
+>			publishClause |
+>			postClause |
+>			retrieveClause |
+>			acceptClause |
+>			rejectClause
+
+The remainder of this section will focus on the syntax rules for each type of
+clause.
+
+#### Evaluate Clause
+An _evaluate clause_ tells the Bali Virtual Machine™ to evaluate an expression
+and optionally assign the result to a recipient in various ways.
+
+>		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*="))? expression
+
+Each assignment operator has different symantics associated with it:
+ * ":=" The recipient is **assigned** the value of the expression.
+ * "+=" The recipient is assigned the value of the recipient **plus** the expression.
+ * "-=" The recipient is assigned the value of the recipient **minus** the expression.
+ * "\*=" The recipient is assigned the value of the recipient **times** the expression.
+ * "/=" The recipient is assigned the value of the recipient **divided by** the expression.
+
+The symantics of the characters preceding the equals sign are consistent
+throughout BDN, A colon is always used for assignment, and the arithmetic
+operators are always used for arithmetic.
+
+The recipient of an assignment can be either the name of a variable or an
+indexed attribute within a named composite component. If the latter, the
+attribute of the composite component is updated in place by the assignment.
+
+>		$recipient: name | attribute
+>		
+>		$name: SYMBOL
+>		
+>		$variable: IDENTIFIER
+
+The name of a variable is the symbol for that variable. Symbols are prefixed
+with the a "$" character. The variable itself is just a token containing the
+identifier for the attribute. Identifiers have no "$" prefix.
+
+The name (symbol) of a variable is used when a value is being assigned to it,
+either using an evaluate clause or in an explicit catalog declaration. The
+identifier for a variable is used when accessing the value associated with it.
+Most programming languages don't make this symantic distinction visible, but
+by doing so, BDN allows symbols to be assigned as the value of other symbols
+which is very powerful for certain applications.
+
+An attribute is a component within a named composite component.
+
+>		$attribute: variable "[" indices "]"
+>		
+>		$indices: expression ("," expression)*
+
+A sequence of indices is used to identify the location of an attribute within
+a named composite component. Since we are accessing the value of the variable
+its identifier is used rather than its name (symbol). The sequence must contain
+at least one index.
+
+Index types differ depending on the type of collection to which the index is
+referring:
+ * For a list or string, the index must be an **ordinal** number in the range
+ `[1..size]` of the list or string.
+ * For a catalog, the index must be a primitive entity type and must match one
+ of the keys in the catalog.
+
+Here is an example of updating some attributes of a named composite component
+using evaluate statements:
+```
+$heroine: [
+	$firstName: "Elizabeth"
+	$lastName: "Bennet"
+	$address: [
+		"Longbourn Estate"
+		"Hertfordshire"
+		"England"
+	]
+]
+
+heroine[$lastName] := "Darcy"
+heroine[$address, 1] := "Pemberley Estate"
+heroine[$address, 2] := "Derbyshire"
+```
+
+Notice that using a sequence of indices it is possible to access any depth of
+attribute within a named composite component. Also, when declaring the `$heroine`
+variable a **symbol** (with a "$") is used but when accessing its attributes an
+**identifier** (no "$") is used.
+
+#### On Clause
+An _on clause_ tells the Bali Virtual Machine™ to evaluate an expression and then
+execute the statement block associated with the first matching expression in a
+sequence of possible matches.
+
+>		$onClause: "on" expression ("matching" expression "do" block)+
+>		
+>		$block: "{" statements "}"
+
+An example of this clause type is as follows:
+```
+on color matching $red do {
+	! Do something red.
+} matching $green do {
+	! Do something green.
+} matching $blue do {
+	! Do something blue.
+} matching any do {
+	! Handle anything else...
+}
+```
+
+Notice how the last matching block will match anything and is like a typical
+`else` block in other programming languages.
+
+#### If Clause
+An _if clause_ tells the Bali Virtual Machine™ to execute the statement block
+associated with the first true boolean expression in a sequence of boolean
+expressions.
+
+>		$ifClause: "if" (expression "do" block)+
+>		
+>		$block: "{" statements "}"
+
+An example of this clause type is as follows:
+```
+if size < 0 do {
+	return $less
+} size = 0 do {
+	return $equal
+} size > 0 {
+	return $more
+}
+```
+
+The _on clause_ and _if clause_ types are similar but the if clause checks
+conditions and the on clause matches patterns.
+
+#### With Clause
+A _with clause_ tells the Bali Virtual Machine™ to iterate through each item
+in the sequence represented by an expression and perform a statement block
+once for each item.
+
+>		$withClause: "with" ("each" item "in")? expression "do" block
+>		
+>		$item: SYMBOL
+>		
+>		$block: "{" statements "}"
+
+The item from the sequence will often be assigned to a symbol that can be
+referenced in the statement block.
+
+An example of this clause type is as follows:
+```
+with each $index in [1..size] do {
+	if list[index] = $violet do {
+		return index
+	}
+	return 0
+}
+```
+
+Notice in the example that the comparison of two values uses the "=" operator
+rather than the "==" operator as in most other programming languages. This seems
+more intuitive and easier to read.
+
+#### While Clause
+A _while clause_ tells the Bali Virtual Machine™ to repeatedly execute a
+statement block while a boolean condition is true.
+
+>		$whileClause: "while" expression "do" block
+>		
+>		$block: "{" statements "}"
+
+An example of this clause type is as follows:
+```
+while index < set.getSize() do {
+	list.addItem(set[index])
+	index += 1
+}
+```
+
+#### Continue Clause
+A _continue clause_ tells the Bali Virtual Machine™ to go back to the start of
+the first statement in the enclosing _with clause_ or _while clause_ statement
+block. It essentially starts the next iteration of the enclosing loop.
+
+>		$continueClause: "continue" "loop"
+
+An example using this clause type is as follows:
+```
+while firstIterator.hasNext() AND secondIterator.hasNext() do {
+	first = firstIterator.getNext()
+	second = secondIterator.getNext()
+	if first = second {
+		continue loop  ! So far, the values are the same.
+	}
+	return false  ! Found a difference.
+}
+return true  ! All values are the same.
+```
+
+#### Break Clause
+A _break clause_ tells the Bali Virtual Machine™ to go to the first statement
+following the enclosing _with clause_ or _while clause_ statement block. It
+essentially exits out of the enclosing loop.
+
+>		$breakClause: "break" "loop"
+
+An example using this clause type is as follows:
+```
+with each item in list do {
+	if item = none {
+		break loop  ! No need to continue looking.
+	}
+}
+```
+
+#### Return Clause
+A _return clause_ tells the Bali Virtual Machine™ to go to return control back
+to the calling procedure with an optional expression as the result. The calling
+procedure may be a method or function.
+
+>		$returnClause: "return" expression?
+
+An example of this clause type is as follows:
+```
+return /bali/types/strings/Binary/v1
+```
+
+#### Throw Clause
+A _throw clause_ tells the Bali Virtual Machine™ to walk the exception handler
+stack for this clause and all calling clauses for a handler clause that matches
+the type of an expression. If a matching handler clause is found the Bali
+Virtual Machine™ transfers control to the first statement in that handler block.
+
+>		$throwClause: "throw" expression
+
+An example of this clause type is as follows:
+```
+throw typeException
+```
+
+#### Save Clause
+A _save clause_ tells the Bali Virtual Machine™ to evaluate an expression and
+save the resulting draft document in the Bali Nebula™. It returns a citation
+to the saved document which is assigned to an optional recipient variable or
+attribute.
+
+>		$saveClause: "save" expression ("as" recipient)?
+>		
+>		$recipient: name | attribute
+>		
+>		$name: SYMBOL
+>		
+>		$attribute: variable "[" indices "]"
+>		
+>		$variable: IDENTIFIER
+>		
+>		$indices: expression ("," expression)*
+
+An example of this clause type is as follows:
+```
+save draft as $citation
+```
+
+#### Discard Clause
+A _discard clause_ tells the Bali Virtual Machine™ to evaluate an expression
+and discard the draft document from the Bali Nebula™ associated with the
+resulting citation.
+
+>		$discardClause: "discard" expression
+
+An example of this clause type is as follows:
+```
+discard $citation  ! The citation was to a draft document.
+```
+
+#### Notarize Clause
+A _notarize clause_ tells the Bali Virtual Machine™ to evaluate an expression,
+digitally notarize the resulting draft document, and save it permanently in the
+Bali Nebula™ as a signed document associated with a global moniker expression.
+
+>		$notarizeClause: "notarize" expression "as" expression
+
+An example of this clause type is as follows:
+```
+notarize report as /cool-things-R-us/reports/2020/Q3/v1.4
+```
+
+#### Checkout Clause
+A _checkout clause_ tells the Bali Virtual Machine™ to evaluate an expression
+for a citation to a signed document in the Bali Nebula™, checkout a new draft
+version of that document, assign the draft version of the document to a
+recipient variable or attribute. An optional version level can be specified as
+a separate expression.
+
+>		$checkoutClause: "checkout" recipient ("at" "level" expression)? "from" expression
+>		
+>		$recipient: name | attribute
+>		
+>		$name: SYMBOL
+>		
+>		$attribute: variable "[" indices "]"
+>		
+>		$variable: IDENTIFIER
+>		
+>		$indices: expression ("," expression)*
+
+Some examples of this clause type are as follows:
+```
+checkout $draft from /acme/products/WizBang1000/v1.2  ! Returns draft v1.3
+
+checkout $draft at level 1 from /acme/products/WizBang1000/v1.2  ! Returns draft v2
+
+checkout $draft at level 3 from /acme/products/WizBang1000/v1.2  ! Returns draft v1.2.1
+```
+
+Notice that there is never a value of 0 in a version level.
+
+#### Publish Clause
+A _publish clause_ tells the Bali Virtual Machine™ to evaluate an expression
+and publish it as a global event to the Bali Nebula™. Other processes that are
+interested in that type of event will be notified asynchronously of its
+occurrence.
+
+>		$publishClause: "publish" expression
+
+An example of this clause type is as follows:
+```
+publish [
+	$type: $update
+	$before: /bali/types/elements/Angle/v1
+    $after: /bali/types/elements/Angle/v1.1
+]
+```
+
+#### Post Clause
+A _post clause_ tells the Bali Virtual Machine™ to evaluate an expression
+and post it as a message to a shared message bag in the Bali Nebula™ referred
+to by another expression. Other processes can then retrieve the message from the
+same bag.
+
+>		$postClause: "post" expression "to" expression
+
+An example of this clause type is as follows:
+```
+post [
+	$question: "Why aren't the messages in message bags ordered?"
+	$answer: "
+		The messages are received and stored by servers that are distributed
+		across the Bali Nebula™ so the order that they are received is
+		meaningless, or at least "relative" according to Einstein.
+	"
+] to /bali/FAQs
+```
+
+#### Retrieve Clause
+A _retrieve clause_ tells the Bali Virtual Machine™ to evaluate an expression
+as a shared message bag in the Bali Nebula™ from which to select a random
+message to be _leased_ to the calling process until the lease runs out or the
+calling process accepts or rejects the message. If the message is accepted it is
+removed permanently from the message bag, otherwise the lease expires and the
+message is available to other processes that want to retrieve it. This messaging
+model is derived from the
+[tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
+
+>		$retrieveClause: "retrieve" recipient "from" expression
+>		
+>		$recipient: name | attribute
+>		
+>		$name: SYMBOL
+>		
+>		$attribute: variable "[" indices "]"
+>		
+>		$variable: IDENTIFIER
+>		
+>		$indices: expression ("," expression)*
+
+An example of this clause type is as follows:
+```
+retrieve $message from /acme/orders/new
+```
+
+#### Accept Clause
+An _accept clause_ tells the Bali Virtual Machine™ that the calling process has
+has successfully handled a message it retrieved from a shared message bag in the
+Bali Nebula™. This causes the message to be removed permanently from the shared
+bag.
+
+>		$acceptClause: "accept" expression
+
+An example of this clause type is as follows:
+```
+accept message
+```
+
+#### Reject Clause
+A _reject clause_ tells the Bali Virtual Machine™ that the calling process was
+unable to handle a message it retrieved from a shared message bag in the Bali
+Nebula™. This causes the lease on the message to expire and the message to be
+available to other processes for retrieval.
+
+>		$rejectClause: "reject" expression
+
+An example of this clause type is as follows:
+```
+reject message
+```
+
+#### Handle Clause
+A _handle clause_ is an optional clause following a main clause that tells the
+Bali Virtual Machine™ what to attempt to do when an exception is thrown during
+the execution of the main clause. It provides at least one pattern to compare
+the exception to and an associated statement block to be executed if the pattern
+matches.
+
+>		$handleClause: "handle" exception ("matching" expression "with" block)+
+>		
+>		$exception: SYMBOL
+>		
+>		$block: "{" statements "}"
+
+An example of this clause type is as follows:
+```
+handle $exception matching rangeException with {
+	! Handle a range exception.
+} matching typeException with {
+	! Handle a type exception.
+} matching systemException with {
+	! Handle a system exception.
+} matching any with {
+	! Handle anything else...
+}
+```
+
+### Expressions
+An expression is a fundamental building block for many of the statements defined
+above. Each expression type returns a value at run-time usually after completing
+some simple processing to determine the value.
+
+>		$expression:
+>			component |
+>			variable |
+>			functionExpression |
+>			precedenceExpression |
+>			dereferenceExpression |
+>			messageExpression |
+>			attributeExpression |
+>			chainExpression |
+>			powerExpression |
+>			inversionExpression |
+>			arithmeticExpression |
+>			magnitudeExpression |
+>			comparisonExpression |
+>			complementExpression |
+>			logicalExpression |
+>			defaultExpression
+
+The expression types listed above are in the order of their precedence. All
+expression types are **left** associative meaning that an expression like
+`x^y^z` will be interpreted as `(x^y)^z` rather than `x^(y^z)`. That being
+the case it is better to document the intended precedences explicitly using
+parentheses which results in clearer code anyway.
+
+The first two expressions types have been defined earlier in this document.
+Components make up nearly everything in BDN and variables refer to components.
+The value of the variable is returned when a variable is used in an expression.
+
+#### Function Expression
+A function expression calls a named intrinsic function with optional arguments
+and returns the result of the call as the value of the expression.
+
+>		$functionExpression: function "(" arguments? ")"
+>		
+>		$function: IDENTIFIER
+>		
+>		$arguments: expression ("," expression)*
+
+The name of the intrinsic function is just a token containing the identifier for
+the function. The arguments are expressions listed inline and separated by
+commas. The number of arguments may be zero but the round brackets in the
+function expression are required.
+
+Here are some simple examples of function expressions:
+```
+now()
+
+sine(~π / 2)
+
+sum(x, y)
+
+setAttribute(composite, key, value)
+```
+
+#### Precedence Expression
+When the default precedence ordering and associativity of the expression types
+listed above is not what is required, an explicit precedence can be stated by
+embedding it in round brackets.
+
+>		$precedenceExpression: "(" expression ")"
+
+Here are a few examples of explicit precedence expressions:
+```
+NOT (a AND b)
+
+x * (y + z)
+
+(z ^ n) + 1
+```
+
+#### Dereference Expression
+When the result of an expression references something else, it can be
+dereferenced by prepending an "@" to the expression.
+
+>		$dereferenceExpression: "@" expression
+
+Here are a few examples of dereferencing expressions:
+```
+@nextSymbol
+
+@<https://google.com>
+
+@/bali/types/Elements/Number/v1
+```
+
+#### Message Expression
+A message can be sent either synchronously (with a "." operator) or
+asynchronously (with a "<-" operator) to the result of an expression. The
+message may include arguments which are passed along with the message.  The
+component that receives the message then executes the method with the same name
+defined in the component"s type definition. The result of the method execution
+is returned as the result of the expression. If the message is sent
+asynchronously no result is returned.
+
+>		$messageExpression: expression ("." | "<-") message "(" arguments? ")"
+>		
+>		$message: IDENTIFIER
+>		
+>		$arguments: expression ("," expression)*
+
+The message itself is just a token containing the identifier for the message.
+The syntax for the arguments is the same as is defined above for function
+expressions.
+
+Here are a few examples of message expressions:
+```
+binary.getSize()
+
+list<-addItem(item)
+
+catalog.setValue(key, value)
+```
+
+#### Attribute Expression
+Sequential components like strings and collections have attributes that can be
+retrieved via implicit or explicit indices.
+
+>		$attributeExpression: expression "[" indices "]"
+>		
+>		$indices: expression ("," expression)*
+
+A sequence of index expressions is used to identify the location of an attribute
+within a composite component. The sequence must contain at least one index.
+Index types differ depending on the type of sequence to which the index is
+referring:
+ * For a string, list or slice, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, list or slice.
+ * For a catalog, the index must be a primitive entity type and must match one
+ of the keys in the catalog.
+
+In either case, the indices can be used to traverse a composite structure to
+retrieve a specific attribute value from the structure.
+
+Here are a few examples of attribute expressions:
+```
+colors[index]
+
+order[$address]
+
+customers[175, $firstName]
+```
+
+#### Chain Expression
+Sequential components can be chained together to form longer sequences using the
+chain operator.
+
+>		$chainExpression: expression "&" expression
+
+This operator results in a call to the intrinsic function `chain(first, second)`.
+
+Here are a few examples of chain expressions:
+```
+firstName & lastName
+
+[1, 2, 3] & [4, 5, 6]
+
+existingCustomers & newCustomers
+```
+
+#### Power Expression
+The mathematical operation of raising a base number to an exponential power is
+performed using a power operator.
+
+>		$powerExpression: expression "^" expression
+
+This operator results in a call to the intrinsic function `power(base, exponent)`.
+
+Remember that the syntax for this rule is **left** associative. This is different
+than some programming languages that make it **right** associative. Parentheses
+should be used to make clear the meaning.
+
+Here are a few examples of power expressions:
+```
+2^(n-1)
+
+e^x
+
+(a + b)^c
+```
+
+#### Inversion Expression
+BDN provides three different inversion operators.
+
+>		$inversionExpression: ("-" | "/" | "*") expression
+
+Each operator results in a call to an intrinsic function:
+ * "-" (additive) calls `inverse(number)`
+ * "/" (multiplicative) calls `reciprocal(number)`
+ * "\*" (complex) calls `conjugate(number)`
+
+Here are a few examples of inversion expressions:
+```
+-x
+
+/50%      ! This results in 200%
+
+*(3, 4i)  ! This results in (3, -4i)
+```
+
+#### Arithmetic Expression
+The standard arithmetic operations are supported using arithmetic operators.
+
+>		$arithmeticExpression: expression ("*" | "/" | "//" | "+" | "-") expression
+
+Each operator results in a call to an intrinsic function:
+ * "\*" calls `product(first, second)`
+ * "/" calls `quotient(first, second)`
+ * "//" calls `remainder(first, second)`
+ * "+" calls `sum(first, second)`
+ * "-" calls `difference(first, second)`
+
+Note that because each of these operators have the same precedence, and all
+expression types are **left** associative, the expression `a + b * c` is
+interpreted as `(a + b) * c` rather than `a + (b * c)` as it would be from a
+mathematical point-of-view. Therefore, we must make clear the intended
+precedences using **explicit** parentheses which is in general a good practice
+anyway.
+
+Here are a few examples of arithmetic expressions:
+```
+2 * ~π
+
+opposite / adjacent
+
+value // base
+
+(a * b) + (c * d)
+
+1 - x
+```
+
+#### Magnitude Expression
+The mathematical norm of a complex number is often known as its _magnitude_.
+
+>		$magnitudeExpression: "|" expression "|"
+
+The magnitude expression results in a call to the intrinsic function
+`magnitude(component)`
+
+Here are a few examples of magnitude expressions:
+```
+|x|
+
+|(3, -4i)|  ! The result is 5.
+
+|(1, ~πi)|   ! The result is 1.
+```
+
+#### Comparison Expression
+There are several ways to compare two expressions using a comparison operator.
+
+>		$comparisonExpression: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
+
+Each operator results in one or more calls to an intrinsic function:
+ * "<" calls `isLess(first, second)`
+ * "=" calls `areEqual(first, second)`
+ * ">" calls `isMore(first, second)`
+ * "≠" calls `not(areEqual(first, second))`
+ * "IS" calls `areSame(first, second)`
+ * "MATCHES" calls `doesMatch(component, pattern)`
+
+Here are a few examples of comparison expressions:
+```
+n < 0
+
+size = 0
+
+angle > ~π
+
+0 ≠ ∞
+
+@thisMoniker IS @thatMoniker  ! The two monikers reference the same component.
+
+string MATCHES pattern
+```
+
+#### Complement Expression
+A logical complement of an expression is supported using the complement operator.
+
+>		$complementExpression: "NOT" expression
+
+This operator results in a call to the intrinsic function `not(component)`.
+
+Here are a few examples of complement expressions:
+```
+NOT true
+
+NOT aBoolean
+
+NOT aProbability
+```
+
+#### Logical Expression
+The standard logic operations are supported using logical operators.
+
+>		$logicalExpression: expression ("AND" | "SANS" | "XOR" | "OR") expression
+
+Each operator results in a call to an intrinsic function:
+ * "AND" calls `and(first, second)`
+ * "SANS" calls `sans(first, second)`
+ * "XOR" calls `xor(first, second)`
+ * "OR" calls `or(first, second)`
+
+Note, the `a SANS b` operation is equivalent to `a AND NOT b`. And the `a XOR b`
+operation is equivalent to `(a SANS b) OR (b SANS a)`.
+
+#### Default Expression
+The ability to specify a default value for an expression is supported using the
+default operator.
+
+>		$defaultExpression: expression "?" expression
+
+If the first expression returns one of the following results, the result of the
+entire expression is the default expression:
+ * angle: `~0`
+ * binary: `''`
+ * boolean: `false`
+ * catalog: `[:]`
+ * duration: `~P0W`
+ * list: `[ ]`
+ * number: `0`
+ * pattern: `none`
+ * percentage: `0%`
+ * probability: `.0`
+ * quote: `""`
+
+The default operator results in a call to the intrinsic function `default(first, second)`
+
+### Etc.
+This final section documents the rest of the tokens and token fragments that are
+used to define the tokens and rules defined to this point. It completes the
+formal language specification.
+
+#### CHARACTER
+A character is a token fragment that is used to construct other tokens. It can
+be any unicode codepoint.
+
+>		$CHARACTER: .*
+
+#### DELIMITER
+A delimiter is a token that separates other tokens used during parsing. They are
+listed in reverse ASCII order so that the longer of two delimiters with the same
+starting characters is matched before the shorter.
+
+>		$DELIMITER: 
+>			"}" | "|" | "{" | "^" | "]" | "[" | "@" | "?" | ">" | "=" |
+>			"<..<" | "<.." | "<-" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
+>			"..<" | ".." | "." | "-=" | "-" | "," | "+=" | "+" | "*=" | "*" |
+>			")" | "(" | "&"
+
+#### DIGIT
+A digit is a token fragment that is used to construct other tokens. It can be
+any unicode number.
+
+>		$DIGIT: \p{Number}
+
+#### EOL
+An end-of-line character is a token that is used for separating multiline
+parameters, associations, components, and statements. It is also used as a token
+fragment for notes, narratives and comments.
+
+>		$EOL: "\n"
+
+#### FRACTION
+A fraction is a token fragment that is used to construct other numeric tokens.
+
+>		$FRACTION: .[0-9]+
+
+Note that a fraction with a value like `.000` is valid since it may be used to
+designate the number of significant digits in a floating point number.
+
+#### IDENTIFIER
+An identifier is a token that is used to represent the name of variables,
+functions, and messages. It is also used as a token fragment for symbols.
+
+>		$IDENTIFIER: LETTER (LETTER | DIGIT)*
+
+Here are a few examples of this token type:
+```
+base32
+
+世界
+
+sum
+
+getSize
+
+EOL
+```
+
+#### KEYWORD
+A keyword is a token that is used in the construction of statements and
+expressions. They are listed in reverse alphabetical order so that the longer of
+two keywords with the same starting characters is matched before the shorter.
+
+>		$KEYWORD:
+>			"with" | "while" | "to" | "throw" | "select" | "save" |
+>			"return" | "retrieve" | "reject" | "publish" | "post" |
+>			"notarize" | "matching" | "loop" | "level" | "in" | "if" |
+>			"handle" | "from" | "each" | "do" | "discard" | "continue" |
+>			"checkout" | "break" | "at" | "as" | "any" | "accept" |
+>			"XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
+
+#### LETTER
+A letter is a token fragment that is used to construct other tokens. It can be
+any unicode letter.
+
+>		$LETTER: \p{Letter}
+
+#### ORDINAL
+An ordinal is a token fragment that is used to construct other numeric tokens.
+It represents a positive integer so zero is not an ordinal.
+
+>		$ORDINAL: [1-9][0-9]*
+
+#### REAL
+A real is a token fragment that is used in various numeric token types. Note
+that this definition of real does **not** include zero but oh well... If you
+are curious why, think about where zero falls on the
+[Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere).
+
+>		$REAL: SIGN? (E | PI | PHI | TAU | SCALAR)
+>		
+>		$E: "e"
+>		
+>		$PI: "pi" | "π"
+>		
+>		$PHI: "phi" | "φ"
+>		
+>		$TAU: "tau" | "τ"
+>		
+>		$SCALAR: (ORDINAL FRACTION? | ZERO FRACTION) EXPONENT?
+>		
+>		$EXPONENT: "E" SIGN? ORDINAL
+
+#### RUNE
+A rune is a token fragment that represents any unicode character except an
+unescaped double quote or end-of-line character.
+
+>		$RUNE: ESCAPE | '\"' | !["\r\n]
+>		
+>		$ESCAPE: "\" (UNICODE | [bfrnt\])
+>		
+>		$UNICODE: "u" BASE16{4}
+>		
+>		$BASE16: [0-9a-f]
+
+#### SIGN
+A sign is a token fragment that is either a plus sign or minus sign. It is used
+in numeric tokens.
+
+>		$SIGN: [+-]
+
+#### TAB
+A tab is a token fragment that is used in the definition of the two multiline
+token types ([comment](#Comment) and [narrative](#Narrative)).
+
+>		$TAB: "\t"
+
+#### ZERO
+A zero is a token fragment that is used in numeric token types.
+
+>		$ZERO: "0"
+
