@@ -1,0 +1,23 @@
+[
+    $protocol: v2
+    $timestamp: <2022-10-02T20:58:37.795>
+    $account: #ZPHX0YZTDSL2QGD1C28W5RBYM29G18L3
+    $document: [
+        $publicKey: '4ASGVFL02GQ2W8WBHTZ75Y50DP3ZQYPC00WBFHN7ZC0BJ6R2A2AH'
+        $algorithms: [
+            $digest: "SHA512"
+            $signature: "ED25519"
+        ]
+    ](
+        $type: /nebula/notary/Certificate/v1
+        $tag: #ZF744BJBCM6Y723LH9TPW36D671XHT2X
+        $version: v1
+        $permissions: /nebula/permissions/public/v1
+        $previous: none
+    )
+    $certificate: none
+    $signature: '
+        DRLRFH69DWHNXA5TNAJ0YKFP1R8LDDDA29NMQ85HGSAC6C98VR8B6KHCRWK6
+        MCTHNT848Y0V573MH9ARM23Q5CQM5BBCTJCL8NF8008
+    '
+]($type: /nebula/notary/Contract/v1)

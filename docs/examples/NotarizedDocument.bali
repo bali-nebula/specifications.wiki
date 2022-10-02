@@ -1,0 +1,27 @@
+[
+    $protocol: v2
+    $timestamp: <2022-10-02T20:58:38.140>
+    $account: #ZPHX0YZTDSL2QGD1C28W5RBYM29G18L3
+    $document: [
+        $description: "This is an example bag."
+    ](
+        $type: /nebula/examples/Bag/v1
+        $tag: #LVH1QRQW2ZKSCCVBCSCZWXRRXJ6AJXDG
+        $version: v1
+        $permissions: /nebula/permissions/public/v1
+        $previous: none
+    )
+    $certificate: [
+        $protocol: v2
+        $tag: #ZF744BJBCM6Y723LH9TPW36D671XHT2X
+        $version: v1
+        $digest: '
+            TX1S2N3T70SSPW8HA27D13QJ325WSKHX32F2AZZHJ1H9Y7W26WF44TXZPQZV
+            N9MCR830Y652CA3AWKRSZS050VY82HAGFXYS0R25MXR
+        '
+    ]($type: /nebula/notary/Citation/v1)
+    $signature: '
+        2RTG8XL4TMTLNPQ7D9GSG7562DRZLDSSBQYJ57HB6HKSW6788M6A1B69FKCR
+        HV45P1H4GFXZYQ7R2AYKY8K0Y0RS0AHZS6FTQ2LCF08
+    '
+]($type: /nebula/notary/Contract/v1)
