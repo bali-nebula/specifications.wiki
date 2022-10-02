@@ -14,10 +14,13 @@ typical operating system:
 
 | A Typical Operating System   | The Bali Nebula™          |
 |:----------------------------:|:-------------------------:|
+| CPU registers                | local variables           |
 | interrupt handlers           | global event notification |
 | inter-process communication  | global messaging          |
 | memory management            | document management       |
 | file system                  | document repository       |
+| filename                     | global namespace          |
+| inode                        | document citation         |
 | access control               | digital notary            |
 | terminal windows             | browser interface         |
 
@@ -27,7 +30,8 @@ eliminate the possiblility of fraud. The documents are defined using
 [Bali Document Notation™](Language-Specification) (BDN) which provides a rich
 set of entity types that can be used to document information and processes.
 These "smart" documents can then be compiled, stored and executed in the Bali
-Nebula™.
+Nebula™. Documents are referenced using trusted document citations which are
+stored in a global namespace.
 
 The Bali Nebula™ uses instances of the Bali Virtual Machine™ (BVM) to execute
 the procedures defined in a compiled document. The instruction set for the BVM
@@ -36,7 +40,7 @@ Notation™ (BDN) was designed to be compiled to run directly on the BVM.
 
 ### An Example Document
 To whet your appetite, here is a short example document that demonstrates the
-use of some of the more common component types available in the framework:
+use of some of the more common component types available in BDN:
 ```
 [
     $transactionId: #LYZ6PJ9GBABSF18MQMBSJDV7KAPV4MS7
@@ -78,9 +82,12 @@ simplified a bit but gives you the gist of the rich component types available
 from this project.
 
 ### The Dependency Pyramid
-The Bali Nebula™ consists of the following modules:
+The Bali Nebula™ itself consists of the following modules:
 
 ![Pyramid](docs/images/Pyramid.jpg)
+
+The dependencies between modules in the pyramid are from top-to-bottom and from
+right-to-left. We will work through them in the reverse direction.
 
 ### Bali Document Notation
 The foundation of the pyramid is BDN itself. It defines the element, string and
@@ -90,26 +97,59 @@ into components and components rendered as documents.
 
 ![Lifecycle](docs/images/Lifecycle.jpg)
 
+No information is lost during these round-trip translations.
+
 #### Elements
+Each type of element is atomic and immutable. Elements are used as building
+blocks for composite components. The element types are as follows:
+ * Angle - mathematical angles in the range [0..2π) radians
+ * Boolean - the traditional boolean values of `true` and `false`
+ * Duration - a duration of time independent of date or location
+ * Moment - a moment in time relative to Greenwich, England
+ * Number - a mathematical number mapped to the complex Riemann sphere
+ * Pattern - a regular expression pattern used for matching text strings
+ * Percentage - a normal percentage value
+ * Probability - a mathematical probability in the range [0..1]
+ * Resource - a web resource (URI)
+ * Symbol - the identifying name for a variable, method, function, etc.
+ * Tag - a potentially galactically unique random identifier
 
 #### Strings
+Each type of string is also immutable but may be seen as a sequence of some
+more basic type of information that can be iterated over like bytes, ordinal
+numbers, unicode characters (runes), or names in a name space. The string types
+are as follows:
+ * Binary - an encoded string of binary bytes
+ * Moniker - an identifier referencing a citation in a global namespace
+ * Narrative - a multiline quoted text string
+ * Quote - a singleline quoted text string
+ * Version - a version string made of ordinal version numbers
 
 #### Collections
+Each type of collection is a sequence of components of any type. Collections are
+the only types that are mutable. The collection types are as follows:
+ * Catalog - a sequence of associations between keys and values
+ * List - a sortable sequence of items
+ * Queue - a sequence of items with first-in-first-out semantics
+ * Range - a sequence of items defined by its first and last item
+ * Set - an ordered sequence of unique items
+ * Stack - a sequence of items with last-in-first-out semantics
 
 ### Key Modules
 The modules listed on the second tier of the pyramid operate on documents that
-contain BDN. The dependencies for these modules go from right-to-left and from
-top-to-bottom.
+contain BDN. The dependencies for these modules go from right-to-left and each
+depends on BDN.
 
 #### Bali Digital Notary
-Next up is the digital notary. This module allows a person or process to
-digitally sign a document in a way that cannot be forged or changed without
-detection. The digital notary generates a notary key pair consisting of a
-private notary key and a corresponding public certificate. The private
-notary key is used to generate a notary seal on a document. The public
-notary certificate which resides is available to anyone can then be used to
-verify the notary seal on the document. If anything gets changed in the
-document after it was notarized the notary seal verification will fail.
+The first module on the second tier is the Bali Digital Notary. This module
+allows a person or process to digitally notarize a document in a way that cannot
+be forged or modified later without detection. The digital notary generates a
+cryptographic key pair consisting of a private notary key and its corresponding
+public certificate. The private notary key is used to generate a notary seal on
+a document. The public notary certificate which resides in the Bali Nebula™ and
+is available to anyone can then be used to verify the notary seal on the
+document. If the document gets modified in any way after it was notarized the
+notary seal verification will fail.
 
 #### Bali Document Storage
 All draft documents and notarized documents reside in a document repository in
