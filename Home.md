@@ -159,6 +159,17 @@ draft document has been notarized, that version of the document cannot be
 changed or deleted. This ensures that there is an audit trail of everything that
 goes on in the Bali Nebula™.
 
+Documents can also be used as messages between processes or to announce an event
+has occurred. These types of documents are placed in shared global message bags
+or in a single global event bag with which interested parties can register their
+interest in being notified when certain types of events occur.
+
+Bags are like shared queues but the order of the messages or events removed from
+a bag is random and may not be in the same as the order in which they were put
+into the bag. This is a requirement of a truly scalable shared collection of
+things. To badly paraphrase Einstein:
+> "The order in which things occur in a globally distributed system is relative."
+
 #### Bali Type Compiler
 BDN allows new component types to be defined including methods and functions
 associated with each type. The procedures defining what each method and fuction
