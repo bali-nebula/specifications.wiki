@@ -6,16 +6,33 @@ you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Welcome
-The _Bali Document Notation™_ project provides the foundation for the
-_Bali Nebula™_ cloud-based operating system. It defines a rich framework
-of component types which can be used to define "smart" documents capable of
-capturing structural information and processing behavior in a way that cannot be
-**forged** or **tampered** with later on.
+The _Bali Nebula™_ project defines a high level, secure, scalable cloud-based
+operating system, that is [currently](https://github.com/craterdog-bali/aws-bali-nebula/wiki)
+located in the [Amazon Web Services](https://aws.amazon.com/) (AWS) cloud. The
+Bali Nebula™ operating system significantly uplevels the concepts found in a
+typical operating system:
 
-![Pyramid](docs/images/Pyramid.jpg)
+| A Typical Operating System   | The Bali Nebula™          |
+|:----------------------------:|:-------------------------:|
+| interrupt handlers           | global event notification |
+| inter-process communication  | global messaging          |
+| memory management            | document management       |
+| file system                  | document repository       |
+| access control               | digital notary            |
+| terminal windows             | browser interface         |
 
-Smart documents can be compiled and executed by the Bali Nebula™ which resides
-in a secure, highly scaleable cloud environment. 
+As shown in the table above, the Bali Nebula™ is _document_ based rather than
+file based. Each document is digitally notarized to prove ownership and
+eliminate the possiblility of fraud. The documents are defined using
+[Bali Document Notation™](Language-Specification) (BDN) which provides a rich
+set of entity types that can be used to document information and processes.
+These "smart" documents can then be compiled, stored and executed in the Bali
+Nebula™.
+
+The Bali Nebula™ uses instances of the Bali Virtual Machine™ (BVM) to execute
+the procedures defined in a compiled document. The instruction set for the BVM
+deals with things in the right hand column above, not the left. Bali Document
+Notation™ (BDN) was designed to be compiled to run directly on the BVM.
 
 ### An Example Document
 To whet your appetite, here is a short example document that demonstrates the
@@ -54,11 +71,106 @@ use of some of the more common component types available in the framework:
 ]($type: /acme/accounting/Transaction/v3.4)
 ```
 
-The document uses [Bali Document Notation™](Language-Specification) and is
-fairly self explanatory. It captures the transaction information associated with
-a payment from a consumer to a merchant. The example has been simplified a bit
-but gives you the gist of the rich component types available from this project.
+The document was defined using [Bali Document Notation™](Language-Specification)
+(BDN) and is fairly self explanatory. It captures the transaction information
+associated with a payment from a consumer to a merchant. The example has been
+simplified a bit but gives you the gist of the rich component types available
+from this project.
 
+### The Dependency Pyramid
+The Bali Nebula™ consists of the following modules:
+
+![Pyramid](docs/images/Pyramid.jpg)
+
+### Bali Document Notation
+The foundation of the pyramid is BDN itself. It defines the element, string and
+collection types that are used to construct all documents. It also provides
+round-trip parsing and formatting capabilities to allow documents to be turned
+into components and components rendered as documents.
+
+![Lifecycle](docs/images/Lifecycle.jpg)
+
+#### Elements
+
+#### Strings
+
+#### Collections
+
+### Key Modules
+The modules listed on the second tier of the pyramid operate on documents that
+contain BDN. The dependencies for these modules go from right-to-left and from
+top-to-bottom.
+
+#### Bali Digital Notary
+Next up is the digital notary. This module allows a person or process to
+digitally sign a document in a way that cannot be forged or changed without
+detection. The digital notary generates a notary key pair consisting of a
+private notary key and a corresponding public certificate. The private
+notary key is used to generate a notary seal on a document. The public
+notary certificate which resides is available to anyone can then be used to
+verify the notary seal on the document. If anything gets changed in the
+document after it was notarized the notary seal verification will fail.
+
+#### Bali Document Storage
+All draft documents and notarized documents reside in a document repository in
+the Bali Nebula™. This repository verifies any notary seals prior to storing a
+document away. Draft documents may be changed and deleted at will. But once a
+draft document has been notarized, that version of the document cannot be
+changed or deleted. This ensures that there is an audit trail of everything that
+goes on in the Bali Nebula™.
+
+#### Bali Type Compiler
+BDN allows new component types to be defined including methods and functions
+associated with each type. The procedures defining what each method and fuction
+does may be compiled using the Bali Type Compiler. The compiler adds to the type
+document the assembly instructions for each procedure. The assembler then adds
+the bytecodes for each procedure to complete the compiled type document. A
+compiled document is notarized and cannot be changed once it has been compiled.
+This allows it to be run on an instance of the Bali Virtual Machine™ (BVM) in
+the Bali Nebula™ without first requiring any code validation checks.
+
+#### Bali Virtual Machine
+The Bali Virtual Machine™ (BVM) is a simple high level virtual processor with
+only eight instruction types each with four modifiers for a total of 32 possible
+instructions. The assembly instructions generated by the compiler are easy to
+read and available in each compiled type document. They work with the
+higher-level concepts listed in the right hand column of the table above. Here
+is a quick example of the instructions for the
+/bali/types/abstractions/Collection $addItems method:
+```
+	1.WithStatement:
+	PUSH ARGUMENT $items
+	SEND $iterator TO COMPONENT
+	SAVE VARIABLE $iterator-2
+	
+	1.1.ConditionClause:
+	LOAD VARIABLE $iterator-2
+	SEND $hasNext TO COMPONENT
+	JUMP TO 1.WithStatementDone ON FALSE
+	LOAD VARIABLE $iterator-2
+	SEND $next TO COMPONENT
+	SAVE VARIABLE $item
+	
+	1.1.1.EvaluateStatement:
+	PUSH ARGUMENT $target
+	LOAD VARIABLE $item
+	CALL $addItem WITH 2 ARGUMENTS
+	SAVE VARIABLE $result-1
+	
+	1.ConditionRepeat:
+	JUMP TO 1.1.ConditionClause
+	
+	1.WithStatementDone:
+	JUMP TO NEXT INSTRUCTION
+	
+	2.ReturnStatement:
+	PUSH ARGUMENT $target
+	PULL RESULT
+```
+
+### Nebula Service
+
+### Nebula Applications
 
 ### In Summary
 Bali Document Notation™ is a bit like [JSON](https://www.json.org/) on steroids.
