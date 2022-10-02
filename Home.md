@@ -149,7 +149,8 @@ cryptographic key pair consisting of a
 [public notary certificate](docs/examples/NotaryCertificate.bali). The private
 notary key is used to generate a notary seal on a
 [notarized document](docs/examples/NotarizedDocument.bali). The public notary
-certificate which resides in the Bali Nebula™ is available to anyone and can
+certificate which resides in the Bali Nebula™ is available to anyone with a
+[document citation](docs/examples/DocumentCitation.bali) to the certificate can
 be used to verify the notary seal on the document. If the document gets modified
 in any way after it was notarized the notary seal verification will fail.
 
