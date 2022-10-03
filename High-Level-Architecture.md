@@ -7,7 +7,7 @@ free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Dependency Pyramid
 With the [use cases](Use-Case-Model) in mind we can define a high level architecture
-for the Bali Nebula™ consisting of the following layers:
+for the Bali Nebula™ consisting of the following pyramid of tiered dependencies:
 
 ![Pyramid](docs/images/Pyramid.jpg)
 
@@ -16,7 +16,7 @@ from right-to-left. We will walk through them in the reverse direction of
 dependency from bottom-up.
 
 ### Bali Document Notation
-The foundation layer of the pyramid is BDN itself. It defines the element, string
+The foundation tier of the pyramid is BDN itself. It defines the element, string
 and collection types that are used to construct all documents. It also provides
 round-trip parsing and formatting capabilities to allow documents to be turned
 into components and components rendered as documents.
@@ -62,12 +62,12 @@ the only types that are mutable. The collection types are as follows:
  * Stack - a sequence of items with last-in-first-out semantics
 
 ### Key Modules
-The modules listed on the second layer of the pyramid operate on documents that
+The modules listed on the second tier of the pyramid operate on documents that
 contain BDN. The dependencies for these modules go from right-to-left and each
 depends on BDN.
 
 #### Bali Digital Notary
-The first module on the second layer of the pyramid is the Bali Digital Notary.
+The first module on the second tier of the pyramid is the Bali Digital Notary.
 This module allows a person or process to digitally notarize a document in a way
 that cannot be forged or modified later without detection.
 
@@ -174,13 +174,13 @@ with only eight instruction types each with four modifiers:
 With these eight instruction types the compiler can implement any procedure
 defined using BDN.
 
-### Bali Nebula Service
-The third layer of the pyramid is the actual Bali Nebula™ service running in
-the cloud. It depends on all modules in the layers below it in the pyramid.
-The Bali Nebula Service provides three main functions.
+### Bali Nebula™ Service
+The third tier of the pyramid is the actual Bali Nebula™ service running in
+the cloud. It depends on all modules in the tiers below it in the pyramid.
+The Bali Nebula™ Service provides three main functions.
 
 #### Account Management
-The Bali Nebula Service provides everything needed to enable trusted
+The Bali Nebula™ Service provides everything needed to enable trusted
 identities. People and processes can create accounts with the Bali Nebula™
 giving them access to the documents managed by the Bali Nebula™ as well as
 processing time on the Bali Virtual Machine™ instances.
@@ -193,9 +193,9 @@ with the Bali Nebula™ with very low overhead costs. It also allows the Bali
 Nebula™ to be self-funding.
 
 The person or process accessing the Bali Nebula™ authenticates themselves with
-the Bali Nebula Service each time they make a web request on it by digitally
+the Bali Nebula™ Service each time they make a web request on it by digitally
 notarizing the request (which is a BDN document) using their private notary
-key. All documents and message bags managed by the Bali Nebula Service are
+key. All documents and message bags managed by the Bali Nebula™ Service are
 protected using _role based access control_ (RBAC). Because the service ensures
 trusted identities the access control is very secure.
 
@@ -203,18 +203,62 @@ And finally, every request that is made by an account is stored in a transaction
 ledger that captures what was requested and how many digital tokens it cost the
 account. This audit trail is permanent and irrefutable.
 
-For more details on the account management aspects of the Bali Nebula Service
-see the related [use cases](Use-Case-Model#Account-Management).
+For more details on the account management aspects of the Bali Nebula™ Service
+see the relevant [use cases](Use-Case-Model#Account-Management).
 
 #### Document Management
+The Bali Nebula™ Service provides a document repository in which all draft and
+[notarized documents](docs/examples/NotarizedDocument.bali) are stored.
+[Citations](docs/examples/DocumentCitation.bali) to specific versions of
+notarized documents are stored in a global namespace and can be used to
+reference and retrieve these documents.
 
-For more details on the document management aspects of the Bali Nebula Service
-see the related [use cases](Use-Case-Model#Document-Management).
+Messages and events are special types of notarized documents that are stored and
+retrieve from the document repository. Unlike normal notarized documents,
+messages and events are not directly accessable and are managed by the Bali
+Nebula™ Service as part of the message processing activities.
+
+For more details on the document management aspects of the Bali Nebula™ Service
+see the relevant [use cases](Use-Case-Model#Document-Management).
 
 #### Message Processing
+Clients, using their browsers, and processes running in the Bali Nebula™ can
+post messages to and retrieve messages from shared message bags. Messages can
+also be sent to a document causing the Bali Nebula™ Service to execute the
+method associated with the message in the type definition for that document.
 
-For more details on the message processing aspects of the Bali Nebula Service
-see the related [use cases](Use-Case-Model#Message-Processing).
+Clients and processes can also post events to the global event bag and the Bali
+Nebula™ Service will notify all interested clients and processes that the event
+has occurred.
+
+For more details on the message processing aspects of the Bali Nebula™ Service
+see the relevant [use cases](Use-Case-Model#Message-Processing).
 
 ### Nebula Applications
+The top tier of the pyramid shows a few of the next generation applications that
+the Bali Nebula™ was designed to enable. Each addresses current needs in our
+society and its systems:
+ * trusted identities - Once we have a way to prove we are who we say we are, we
+ no longer need to protect things like our birth date, tax identification
+ number, credit card numbers, bank account numbers, etc.
+ * digital elections - When we can prove who someone is and prove that they only
+ voted once on a given issue in an election, the results of an election are
+ irrefutable.
+ * cryptocurrencies - Scalable cryptocurrencies (real ones, not imaginary ones
+ like BitCoin) with unimpeachable transaction logs attached to each account will
+ virtually eliminate all fraud (today a trillion dollar business) and simplify
+ the preparation and filing of taxes to the point where organizations like the
+ IRS are no longer needed.
+ * digital banking - With trusted identities and cryptocurrencies the role of a
+ bank is reduced to the handling of loans. And even that gets much simpler when
+ unimpeachable transaction logs are available for the people and organizations
+ that are seeking a loan.
+ * secure messaging - Adding in point-to-point encryption to the Bali Nebula™
+ provides everything needed to implement secure messaging apps like Signal.
+ * virtual marketplaces - Put all these things together and we arrive at a next
+ generation virtual marketplace where the pay-per-use model pays the author of
+ a popular component type a percentage of the digital tokens that are charged
+ each user of the component type, all automatically.
 
+The scope of these possible next generation applications is astonishing. They
+will change everything about how we live and think.
