@@ -1,4 +1,4 @@
-<img src="https://craterdog.com/images/CraterDogLogo.png" width="50%">
+<img src="https://craterdog.com/images/CraterDog.png" width="50%">
 
 ### _\* \* \* NOTICE \* \* \*_
 _This project is still under development and is for reference purposes only. If
