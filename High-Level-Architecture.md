@@ -28,38 +28,38 @@ No information is lost during these round-trip translations.
 #### Elements
 Each type of element is atomic and immutable. Elements are used as building
 blocks for composite components. The element types are as follows:
- * Angle - mathematical angles in the range [0..2π) radians
- * Boolean - the traditional boolean values of `true` and `false`
- * Duration - a duration of time independent of date or location
- * Moment - a moment in time relative to Greenwich, England
- * Number - a mathematical number mapped to the complex Riemann sphere
- * Pattern - a regular expression pattern used for matching text strings
- * Percentage - a normal percentage value
- * Probability - a mathematical probability in the range [0..1]
- * Resource - a web resource (URI)
- * Symbol - the identifying name for a variable, method, function, etc.
- * Tag - a potentially galactically unique random identifier
+ * **Angle** - mathematical angles in the range [0..2π) radians
+ * **Boolean** - the traditional boolean values of `true` and `false`
+ * **Duration** - a duration of time independent of date or location
+ * **Moment** - a moment in time relative to Greenwich, England
+ * **Number** - a mathematical number mapped to the complex Riemann sphere
+ * **Pattern** - a regular expression pattern used for matching text strings
+ * **Percentage** - a normal percentage value
+ * **Probability** - a mathematical probability in the range [0..1]
+ * **Resource** - a web resource (URI)
+ * **Symbol** - the identifying name for a variable, method, function, etc.
+ * **Tag** - a potentially galactically unique random identifier
 
 #### Strings
 Each type of string is also immutable but may be seen as a sequence of some
 more basic type of information that can be iterated over like bytes, ordinal
 numbers, unicode characters (runes), or names in a name space. The string types
 are as follows:
- * Binary - an encoded string of binary bytes
- * Moniker - an identifier referencing a citation in a global namespace
- * Narrative - a multiline quoted text string
- * Quote - a singleline quoted text string
- * Version - a version string made of ordinal version numbers
+ * **Binary** - an encoded string of binary bytes
+ * **Moniker** - an identifier referencing a citation in a global namespace
+ * **Narrative** - a multiline quoted text string
+ * **Quote** - a singleline quoted text string
+ * **Version** - a version string made of ordinal version numbers
 
 #### Collections
 Each type of collection is a sequence of components of any type. Collections are
 the only types that are mutable. The collection types are as follows:
- * Catalog - a sequence of associations between keys and values
- * List - a sortable sequence of items
- * Queue - a sequence of items with first-in-first-out semantics
- * Range - a sequence of items defined by its first and last item
- * Set - an ordered sequence of unique items
- * Stack - a sequence of items with last-in-first-out semantics
+ * **Catalog** - a sequence of associations between keys and values
+ * **List** - a sortable sequence of items
+ * **Queue** - a sequence of items with first-in-first-out semantics
+ * **Range** - a sequence of items defined by its first and last item
+ * **Set** - an ordered sequence of unique items
+ * **Stack** - a sequence of items with last-in-first-out semantics
 
 ### Key Modules
 The modules listed on the second tier of the pyramid operate on documents that
@@ -238,24 +238,24 @@ see the relevant [use cases](Use-Case-Model#Message-Processing).
 The top tier of the pyramid shows a few of the next generation applications that
 the Bali Nebula™ was designed to enable. Each addresses current needs in our
 society and its systems:
- * trusted identities - Once we have a way to prove we are who we say we are, we
+ * **Trusted Identities** - Once we have a way to prove we are who we say we are, we
  no longer need to protect things like our birth date, tax identification
  number, credit card numbers, bank account numbers, etc.
- * digital elections - When we can prove who someone is and prove that they only
+ * **Digital Elections** - When we can prove who someone is and prove that they only
  voted once on a given issue in an election, the results of an election are
  irrefutable.
- * cryptocurrencies - Scalable cryptocurrencies (real ones, not imaginary ones
+ * **Cryptocurrencies** - Scalable cryptocurrencies (real ones, not imaginary ones
  like BitCoin) with unimpeachable transaction logs attached to each account will
  virtually eliminate all fraud (today a trillion dollar business) and simplify
  the preparation and filing of taxes to the point where organizations like the
  IRS are no longer needed.
- * digital banking - With trusted identities and cryptocurrencies the role of a
+ * **Digital Banking** - With trusted identities and cryptocurrencies the role of a
  bank is reduced to the handling of loans. And even that gets much simpler when
  unimpeachable transaction logs are available for the people and organizations
  that are seeking a loan.
- * secure messaging - Adding in point-to-point encryption to the Bali Nebula™
+ * **Secure Messaging** - Adding in point-to-point encryption to the Bali Nebula™
  provides everything needed to implement secure messaging apps like Signal.
- * virtual marketplaces - Put all these things together and we arrive at a next
+ * **Virtual Marketplaces** - Put all these things together and we arrive at a next
  generation virtual marketplace where the pay-per-use model pays the author of
  a popular component type a percentage of the digital tokens that are charged
  each user of the component type, all automatically.
