@@ -245,7 +245,7 @@ society and its systems:
  voted once on a given issue in an election, the results of an election are
  irrefutable.
  * **Cryptocurrencies** - Scalable cryptocurrencies (real ones, not imaginary ones
- like BitCoin) with unimpeachable transaction logs attached to each account will
+ like Bitcoin) with unimpeachable transaction logs attached to each account will
  virtually eliminate all fraud (today a trillion dollar business) and simplify
  the preparation and filing of taxes to the point where organizations like the
  IRS are no longer needed.
