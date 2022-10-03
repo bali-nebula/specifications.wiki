@@ -64,7 +64,7 @@ and notarized.
 
 ![Document Management](docs/images/DocumentManagement.jpg)
 
-### Message Management
+### Message Processing
 Notarized documents can be passed around as trusted messages in a way that
 assures the receiver of a message that it really came from the sender and has
 not been modified after it was sent.  Or a notarized document may be published
@@ -72,15 +72,12 @@ as an event of potential interest to multiple trusted people or other processes
 controlled by the Bali Nebula™.  In either case, the notarized documents are
 placed into bags where they can be retrieved and processed accordingly.
 
-![Message Management](docs/images/MessageManagement.jpg)
-
-### Process Management
 The sender and receiver of a message or event can be a trusted person or a
 notarized document residing in the Bali Nebula™.  In either case, the arrival of
 a message or event in a bag triggers a process running in the Bali Nebula™ to
 handle it.
 
-![Process Management](docs/images/ProcessManagement.jpg)
+![Message Processing](docs/images/MessageProcessing.jpg)
 
 For a detailed description of each of the use cases shown in the above diagrams
-click [here](UseCases).
+click [here](Use-Case-Model).

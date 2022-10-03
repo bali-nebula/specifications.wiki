@@ -30,8 +30,8 @@ version of the document cannot be modified or deleted.
  * [Retrieve Document](docs/images/RetrieveDocument.jpg)
  * [Checkout Document](docs/images/CheckoutDocument.jpg)
 
-### Message Management
-The message management use cases allow a trusted person or other process managed
+### Message Processing
+The message processing use cases allow a trusted person or other process managed
 by the Bali Nebula™ to post messages to other people or processes, and to
 publish events of interest to any potentially interested party.  When a message
 is removed from a message bag, a lease time for that message is set.  If the
@@ -44,11 +44,10 @@ is placed back onto the bag for processing by another process.
  * [Reject Message](docs/images/RejectMessage.jpg)
  * [Expire Lease](docs/images/ExpireLease.jpg)
 
-### Process Management
-The process management use cases cover how the Bali Nebula™ reacts when a new
-event or message is placed into a bag.  For an event, all interested parties are
-notified by a separate message being sent to each party.  For a message, if the
-target of the message is a notarized document then the method of dealing with
-the message is defined in the type document for the target document.
+The use cases also cover how the Bali Nebula™ reacts when a new event or message
+is placed into a bag.  For an event, all interested parties are notified by a
+separate message being sent to each party.  For a message, if the target of the
+message is a notarized document then the method of dealing with the message is
+defined in the type document for the target document.
  * [Process Event](docs/images/ProcessEvent.jpg)
  * [Process Message](docs/images/ProcessMessage.jpg)
