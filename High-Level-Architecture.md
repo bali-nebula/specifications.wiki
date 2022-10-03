@@ -5,19 +5,19 @@ _This project is still under development and is for reference purposes only. If
 you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
-### Key Modules
-With the use cases in mind we can define a high level architecture
-for the Bali Nebula™ consisting of the following key modules:
+### Dependency Pyramid
+With the [use cases](Use-Case-Model) in mind we can define a high level architecture
+for the Bali Nebula™ consisting of the following layers:
 
 ![Pyramid](docs/images/Pyramid.jpg)
 
 The dependencies between modules in the pyramid above are from top-to-bottom and
 from right-to-left. We will walk through them in the reverse direction of
-dependency bottom-up.
+dependency from bottom-up.
 
 ### Bali Document Notation
-The foundation of the pyramid is BDN itself. It defines the element, string and
-collection types that are used to construct all documents. It also provides
+The foundation layer of the pyramid is BDN itself. It defines the element, string
+and collection types that are used to construct all documents. It also provides
 round-trip parsing and formatting capabilities to allow documents to be turned
 into components and components rendered as documents.
 
@@ -62,14 +62,14 @@ the only types that are mutable. The collection types are as follows:
  * Stack - a sequence of items with last-in-first-out semantics
 
 ### Key Modules
-The modules listed on the second tier of the pyramid operate on documents that
+The modules listed on the second layer of the pyramid operate on documents that
 contain BDN. The dependencies for these modules go from right-to-left and each
 depends on BDN.
 
 #### Bali Digital Notary
-The first module on the second tier is the Bali Digital Notary. This module
-allows a person or process to digitally notarize a document in a way that cannot
-be forged or modified later without detection.
+The first module on the second layer of the pyramid is the Bali Digital Notary.
+This module allows a person or process to digitally notarize a document in a way
+that cannot be forged or modified later without detection.
 
 The digital notary generates a cryptographic key pair consisting of a
 [private notary key](docs/examples/NotaryKey.bali) and its corresponding
@@ -174,7 +174,41 @@ with only eight instruction types each with four modifiers:
 With these eight instruction types the compiler can implement any procedure
 defined using BDN.
 
-### Nebula Service
+### Bali Nebula Service
+The third layer of the pyramid is the actual Bali Nebula™ service running in
+the cloud. It depends on all modules in the layers below it in the pyramid.
+The Bali Nebula Service provides three main functions.
+
+#### Account Management
+The Bali Nebula Service provides everything needed to enable trusted
+identities. People and processes can create accounts with the Bali Nebula™
+giving them access to the documents managed by the Bali Nebula™ as well as
+processing time on the Bali Virtual Machine™ instances.
+
+Each account maintains a balance of digital tokens that are used to pay for
+access to documents and processing time. This is reminiscent of the old
+(ancient?) mainframe time-sharing model for computing. But the pay-per-use
+cloud model is very efficient and allows people and companies to get started
+with the Bali Nebula™ with very low overhead costs. It also allows the Bali
+Nebula™ to be self-funding.
+
+The person or process accessing the Bali Nebula™ authenticates themselves with
+the Bali Nebula Service each time they make a web request on it by digitally
+notarizing the request (which is a BDN document) using their private notary
+key. All documents and message bags managed by the Bali Nebula Service are
+protected using _role based access control_ (RBAC). Because the service ensures
+trusted identities the access control is very secure.
+
+And finally, every request that is made by an account is stored in a transaction
+ledger that captures what was requested and how many digital tokens it cost the
+account. This audit trail is permanent and irrefutable.
+
+For more details on the account management aspects of the Bali Nebula Service
+see the related [use cases](Use-Case-Model#Account-Management).
+
+#### Document Management
+
+#### Message Processing
 
 ### Nebula Applications
 
