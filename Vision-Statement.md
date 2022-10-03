@@ -30,7 +30,7 @@ free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 The bottom line is that we need to humanize our digital lives in a way that does
 not require a PhD in AI and Computer Engineering to do our every day tasks.
 
-|     Human Concept   |    Operating System    |         Geek Speak        |
+|    Human Concept    |    Operating System    |         Geek Speak        |
 |:-------------------:|:----------------------:|:-------------------------:|
 |trusted person       | login account          | security principal        |
 |document             | file                   | inode                     |
@@ -38,7 +38,7 @@ not require a PhD in AI and Computer Engineering to do our every day tasks.
 |document repository  | filesystem             | database                  |
 |controlled access    | file permissions       | role based access control |
 |notary key           | private key            | large prime number        |
-|notary certificate   | public certificate     | large composite prime     |
+|notary certificate   | public key certificate | X.509 cert                |
 |notarized document   | digitally signed file  | public key cryptography   |
 |notary seal          | digital signature      | secure hash               |
 
