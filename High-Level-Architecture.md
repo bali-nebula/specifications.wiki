@@ -208,7 +208,13 @@ see the related [use cases](Use-Case-Model#Account-Management).
 
 #### Document Management
 
+For more details on the document management aspects of the Bali Nebula Service
+see the related [use cases](Use-Case-Model#Document-Management).
+
 #### Message Processing
+
+For more details on the message processing aspects of the Bali Nebula Service
+see the related [use cases](Use-Case-Model#Message-Processing).
 
 ### Nebula Applications
 
