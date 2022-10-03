@@ -9,22 +9,8 @@ free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 Bali Document Notation™ (BDN) is a formal programming language. It provides a
 rich set of entity types with which to document information and processes.
 Documents of this type can be compiled, stored and executed in the
-[Bali Nebula™](https://github.com/craterdog-bali/bali-nebula/wiki)
-on the Bali Virtual Machine™ (BVM). The Bali Nebula™ is a higher level,
-cloud-base operating system that uses instances of the BVM for its processors.
-
-| A Typical Operating System   | The Bali Nebula™          |
-|:----------------------------:|:-------------------------:|
-| interrupt handlers           | global event notification |
-| inter-process communication  | global messaging          |
-| memory management            | document management       |
-| file system                  | document repository       |
-| access control               | digital notary            |
-| terminal windows             | browser interface         |
-
-The instruction set for the Bali Virtual Machine™ (BVM) deals with things in the
-right column above, not the left. The Bali Document Notation™ (BDN) was designed
-to be compiled to run directly on the BVM.
+[Bali Nebula™](Home) on the [Bali Virtual Machine™](Machine-Specification)
+(BVM).
 
 #### Contents
 This language specification is organized by entity type. Each section provides
@@ -46,17 +32,37 @@ There are only a few notational conventions to be aware of when reading this
 document.
 
 All rule definitions and token regular expressions for the language grammar will
-be shown as quoted blocks with a vertical line to the left of it like this:
+be shown using an EBNF-like notation in quoted blocks with a vertical line to
+the left of it like this:
 >		
->		$rule: definition
+>		$rule: SYMBOL ":" expression
 >		
->		$TOKEN: regular expression
+>		$expression: term ("|" term)*
+>		
+>		$term: factor (factor)*
+>		
+>		$factor:
+>			IDENTIFIER |
+>			literal (".." literal)? |
+>			expression "?" |
+>			expression "+" |
+>			expression "*" |
+>			"(" expression ")"
+>		
+>		$literal: "'" CHARACTER+ "'" | '"' CHARACTER+ '"'
+>		
+>		$SYMBOL: "$" IDENTIFIER
+>		
+>		$IDENTIFIER: LETTER (LETTER | DIGIT)*
+>		
+>		$LETTER: "a" .. "z" | "A" .. "Z"
+>		
+>		$DIGIT: "0" .. "9"
 
 The rule names are in **lowerCamelCase** and the token names are in **UPPERCASE**.
 As with BDN a rule or token name being defined has a "$" prepended to it, and
-when it is used in a definition it does not have the "$" prepended. This allows
-the same scanner that is used to scan BDN to be used to scan the language
-grammar itself.
+when it is used in a definition it does not have the "$" prepended. This follows
+the same convention that BDN uses for symbols and identifiers.
 
 All example code is either shown as inline code like `true`, or as a block of
 code like this:
