@@ -873,7 +873,7 @@ An _evaluate clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
 
 >		
->		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*="))? expression
+>		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*=" | "/="))? expression
 
 Each assignment operator has different symantics associated with it:
  * ":=" The recipient is **assigned** the value of the expression.
