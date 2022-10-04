@@ -478,7 +478,7 @@ infinity
 
 (-3, 4i)  ! In rectangular form.
 
-(1.23E45e^~-πi)  ! In polar form.
+(1.23E45e^~πi)  ! In polar form.
 ```
 
 #### Pattern
@@ -894,30 +894,30 @@ attribute of the composite component is updated in place by the assignment.
 >		$recipient: name | attribute
 >		
 >		$name: SYMBOL
->		
->		$variable: IDENTIFIER
 
-The name of a variable is the symbol for that variable. Symbols are prefixed
-with the a "$" character. The variable itself is just a token containing the
-identifier for the attribute. Identifiers have no "$" prefix.
+The _name_ of a variable is the symbol for that variable. Symbols are prefixed
+with the a "$" character. The _variable_ itself is just a token containing the
+identifier for the variable without the "$" prefix.
 
 The name (symbol) of a variable is used when a value is being assigned to it,
 either using an evaluate clause or in an explicit catalog declaration. The
-identifier for a variable is used when accessing the value associated with it.
-Most programming languages don't make this symantic distinction visible, but
-by doing so, BDN allows symbols to be assigned as the value of other symbols
-which is very powerful for certain applications.
+variable is used when accessing the value associated with it. Most programming
+languages don't make this symantic distinction visible, but by doing so, BDN
+allows symbols to be assigned as the value of other symbols which is very
+powerful for certain applications.
 
-An attribute is a component within a named composite component.
+An attribute is a component within a composite component assigned to a variable.
 
 >		
 >		$attribute: variable "[" indices "]"
 >		
+>		$variable: IDENTIFIER
+>		
 >		$indices: expression ("," expression)*
 
 A sequence of indices is used to identify the location of an attribute within
-a named composite component. Since we are accessing the value of the variable
-its identifier is used rather than its name (symbol). The sequence must contain
+a composite component. Since we are accessing the value of the variable its
+identifier is used rather than its name (symbol). The sequence must contain
 at least one index.
 
 Index types differ depending on the type of collection to which the index is
