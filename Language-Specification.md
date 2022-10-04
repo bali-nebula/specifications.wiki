@@ -199,7 +199,7 @@ true  ! This is an element.
 
 ### Documentation
 The above examples introduce the concept of documentation. All documentation is
-represented as tokens that begin with a "!" character, reminiscent of the "⚠"
+represented as tokens that begin with a "!" character, reminiscent of the ⚠
 symbol to get your attention.
 
 >		
