@@ -876,11 +876,11 @@ assign the result to a recipient in various ways.
 >		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*=" | "/="))? expression
 
 Each assignment operator has different symantics associated with it:
- * ":=" The recipient is **assigned** the value of the expression.
- * "+=" The recipient is assigned the value of the recipient **plus** the expression.
- * "-=" The recipient is assigned the value of the recipient **minus** the expression.
- * "\*=" The recipient is assigned the value of the recipient **times** the expression.
- * "/=" The recipient is assigned the value of the recipient **divided by** the expression.
+ * `":="` The recipient is **assigned** the value of the expression.
+ * `"+="` The recipient is assigned the value of the recipient **plus** the expression.
+ * `"-="` The recipient is assigned the value of the recipient **minus** the expression.
+ * `"*="` The recipient is assigned the value of the recipient **times** the expression.
+ * `"/="` The recipient is assigned the value of the recipient **divided by** the expression.
 
 The symantics of the characters preceding the equals sign are consistent
 throughout BDN, A colon is always used for assignment, and the arithmetic
