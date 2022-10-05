@@ -105,7 +105,7 @@ A note is a type of commentary that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 
 >		
->		$NOTE: "! " {!EOL}
+>		$NOTE: "! " {~EOL}
 
 A space is required between the exclamation mark and the first character of the
 actual note. This enhances readablility and promotes consistency.
