@@ -537,6 +537,17 @@ the Bali Nebula™.
 >		
 >		$SYMBOL: "$" IDENTIFIER+ ("-" ORDINAL)?
 
+The _name_ of a variable is the symbol for that variable. Symbols are prefixed
+with the a "$" character. The _variable_ itself is just a token containing the
+identifier for the variable without the "$" prefix.
+
+The name (symbol) of a variable is used when a value is being assigned to it,
+either using a statement clause or in an explicit attribute or parameter
+declaration. The variable is used when accessing the value associated with it.
+Most programming languages don't make this symantic distinction visible, but by
+doing so, BDN allows symbols to be assigned as the value of other symbols which
+is very powerful for certain applications.
+
 #### Tag
 A tag element represents a unique random identifier that is guaranteed to be
 unique within a sample space that is much smaller than the square root of the
@@ -846,7 +857,6 @@ The main clause types provide the majority of the **procedural** aspects of BDN.
 
 >		
 >		$mainClause:
->			evaluateClause |
 >			onClause |
 >			ifClause |
 >			withClause |
@@ -863,92 +873,11 @@ The main clause types provide the majority of the **procedural** aspects of BDN.
 >			postClause |
 >			retrieveClause |
 >			acceptClause |
->			rejectClause
+>			rejectClause |
+>			evaluateClause
 
 The remainder of this section will focus on the syntax rules for each type of
 clause.
-
-#### Evaluate Clause
-An _evaluate clause_ tells the BVM to evaluate an expression and optionally
-assign the result to a recipient in various ways.
-
->		
->		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*=" | "/="))? expression
-
-Each assignment operator has different symantics associated with it:
- * `":="` The recipient is **assigned** the value of the expression.
- * `"+="` The recipient is assigned the value of the recipient **plus** the expression.
- * `"-="` The recipient is assigned the value of the recipient **minus** the expression.
- * `"*="` The recipient is assigned the value of the recipient **times** the expression.
- * `"/="` The recipient is assigned the value of the recipient **divided by** the expression.
-
-The symantics of the characters preceding the equals sign are consistent
-throughout BDN, A colon is always used for assignment, and the arithmetic
-operators are always used for arithmetic.
-
-The recipient of an assignment can be either the name of a variable or an
-indexed attribute within a named composite component. If the latter, the
-attribute of the composite component is updated in place by the assignment.
-
->		
->		$recipient: name | attribute
->		
->		$name: SYMBOL
-
-The _name_ of a variable is the symbol for that variable. Symbols are prefixed
-with the a "$" character. The _variable_ itself is just a token containing the
-identifier for the variable without the "$" prefix.
-
-The name (symbol) of a variable is used when a value is being assigned to it,
-either using an evaluate clause or in an explicit catalog declaration. The
-variable is used when accessing the value associated with it. Most programming
-languages don't make this symantic distinction visible, but by doing so, BDN
-allows symbols to be assigned as the value of other symbols which is very
-powerful for certain applications.
-
-An attribute is a component within a composite component assigned to a variable.
-
->		
->		$attribute: variable "[" indices "]"
->		
->		$variable: IDENTIFIER
->		
->		$indices: expression ("," expression)*
-
-A sequence of indices is used to identify the location of an attribute within
-a composite component. Since we are accessing the value of the variable its
-identifier is used rather than its name (symbol). The sequence must contain
-at least one index.
-
-Index types differ depending on the type of collection to which the index is
-referring:
- * For a list or string, the index must be an **ordinal** number in the range
- `[1..size]` of the list or string.
- * For a catalog, the index must be a primitive entity type and must match one
- of the keys in the catalog.
-
-Here is an example of updating some attributes of a named composite component
-using evaluate statements:
-```
-$heroine: [
-	$firstName: "Elizabeth"
-	$lastName: "Bennet"
-	$address: [
-		"Longbourn Estate"
-		"Hertfordshire"
-		"England"
-	]
-]
-
-heroine[$lastName] := "Darcy"
-heroine[$address, 1] := "Pemberley Estate"
-heroine[$address, 2] := "Derbyshire"
-```
-
-Notice that using a sequence of indices it is possible to access any depth of
-attribute within a named composite component. Also, when declaring the `$heroine`
-variable a **symbol** (with a "$") is used but when accessing its attributes an
-**identifier** (no "$") is used.
 
 #### On Clause
 An _on clause_ tells the BVM to evaluate an expression and then execute the
@@ -1127,6 +1056,20 @@ which is assigned to an optional recipient variable or attribute.
 >		
 >		$indices: expression ("," expression)*
 
+An attribute is a component within a composite component assigned to a variable.
+
+A sequence of indices is used to identify the location of an attribute within
+a composite component. Since we are accessing the value of the variable its
+identifier is used rather than its name (symbol). The sequence must contain
+at least one index.
+
+Index types differ depending on the type of collection to which the index is
+referring:
+ * For a list or string, the index must be an **ordinal** number in the range
+ `[1..size]` of the list or string.
+ * For a catalog, the index must be a primitive entity type and must match one
+ of the keys in the catalog.
+
 An example of this clause type is as follows:
 ```
 save draft as $citation
@@ -1277,6 +1220,62 @@ An example of this clause type is as follows:
 ```
 reject message
 ```
+
+#### Evaluate Clause
+An _evaluate clause_ tells the BVM to evaluate an expression and optionally
+assign the result to a recipient in various ways.
+
+>		
+>		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*=" | "/="))? expression
+
+Each assignment operator has different symantics associated with it:
+ * `":="` The recipient is **assigned** the value of the expression.
+ * `"+="` The recipient is assigned the value of the recipient **plus** the expression.
+ * `"-="` The recipient is assigned the value of the recipient **minus** the expression.
+ * `"*="` The recipient is assigned the value of the recipient **times** the expression.
+ * `"/="` The recipient is assigned the value of the recipient **divided by** the expression.
+
+The symantics of the characters preceding the equals sign are consistent
+throughout BDN, A colon is always used for assignment, and the arithmetic
+operators are always used for arithmetic.
+
+The recipient of an assignment can be either the name of a variable or an
+indexed attribute within a named composite component. If the latter, the
+attribute of the composite component is updated in place by the assignment.
+
+>		
+>		$recipient: name | attribute
+>		
+>		$name: SYMBOL
+>		
+>		$attribute: variable "[" indices "]"
+>		
+>		$variable: IDENTIFIER
+>		
+>		$indices: expression ("," expression)*
+
+Here is an example of updating some attributes of a named composite component
+using evaluate statements:
+```
+$heroine: [
+	$firstName: "Elizabeth"
+	$lastName: "Bennet"
+	$address: [
+		"Longbourn Estate"
+		"Hertfordshire"
+		"England"
+	]
+]
+
+heroine[$lastName] := "Darcy"
+heroine[$address, 1] := "Pemberley Estate"
+heroine[$address, 2] := "Derbyshire"
+```
+
+Notice that using a sequence of indices it is possible to access any depth of
+attribute within a named composite component. Also, when declaring the `$heroine`
+variable a **symbol** (with a "$") is used but when accessing its attributes an
+**identifier** (no "$") is used.
 
 #### Handle Clause
 A _handle clause_ is an optional clause following a main clause that tells the
