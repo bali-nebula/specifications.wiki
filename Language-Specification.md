@@ -16,10 +16,9 @@ Documents of this type can be compiled, stored and executed in the
 This language specification is organized by entity type. Each section provides
 a formal definition of the syntax rules for each entity type (or regular
 expressions for each token type) as well as an informal description along with
-some simple examples. All syntax rules are lowerCamelCase and all token
-expressions are UPPERCASE.
- * [Lifecycle](#Lifecycle)
+some simple examples.
  * [Commentary](#Commentary)
+ * [Components](#Components)
  * [Elements](#Elements)
  * [Strings](#Strings)
  * [Collections](#Collections)
@@ -33,7 +32,9 @@ document.
 
 All rule definitions and token regular expressions for the language grammar will
 be shown using an EBNF-like notation in quoted blocks with a vertical line to
-the left of it like this:
+the left of it. For example, here is the definition of the EBNF-like notation
+itself, in homage to
+[Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
 >		
 >		$rule: SYMBOL ":" expression
 >		
@@ -44,9 +45,9 @@ the left of it like this:
 >		$factor:
 >			IDENTIFIER |
 >			literal (".." literal)? |
->			expression "?" |
->			expression "+" |
->			expression "*" |
+>			expression "?" |  ! Indicates zero or one repetition of the expression.
+>			expression "+" |  ! Indicates one or more repetition of the expression.
+>			expression "*" |  ! Indicates zero or more repetition of the expression.
 >			"(" expression ")"
 >		
 >		$literal: "'" CHARACTER+ "'" | '"' CHARACTER+ '"'
@@ -71,11 +72,81 @@ code like this:
 	$firstName: "Hercule"
 	$lastName: "Poirot"
 	$born: <1861-02-25>
-	$died: <1946-08-12>
+	$died: <1946-08-12>  ! Spoiler Alert: It was suicide.
 ]($type: /history/detectives/Headstones)
 ```
 
-### Lifecycle
+### Commentary
+The above examples introduce the concept of commentary. All commentary is
+represented as tokens that begin with a "!" character, reminiscent of the ⚠
+symbol to get your attention.
+
+>		
+>		$commentary: NOTE | COMMENT
+
+Commentary is like comments in other programming languages except that it is
+**not** ignored. All commentary is accessible at run-time and is preserved
+during parsing and formatting round-trip processing of documents.
+
+#### Note
+A note is a type of commentary that is represented by a token. A note begins
+with an exclamation mark and ends at the end of the same line.
+
+>		
+>		$NOTE: "! " (!EOL)*
+
+A space is required between the exclamation mark and the first character of the
+actual note. This enhances readablility and promotes consistency.
+
+Here is another example of a note:
+```
+~1234  ! This angle will be normalized to the range [0..<tau].
+```
+
+#### Comment
+A comment is a more complex type of commentary that is also represented by a
+token. Comments are delimited by exclamation marks and span multiple lines.
+
+>		
+>		$COMMENT: "!>" EOL (COMMENT | CHARACTER)*? EOL TAB* "<!"
+
+Comments may be nested allowing a block of code already containing comments to
+be commented out for testing purposes.
+
+The comment token type is the first of two token types that span multiple lines
+(the second being [narratives](#Narrative)). To make this clear we include in
+the delimiters angle brackets that point in the direction of the multiline
+comment. This makes it easy to distinguish between a single line note and a
+multiline comment.
+
+Here are a couple examples of comment tokens:
+```
+!>
+This is a very simple comment.
+<!
+
+	!>
+	Here is a more complex comment that spans
+	multiple lines and is indented.
+	<!
+
+!>
+This block of code is commented out for testing purposes:
+if size < maximum do {
+	!>
+	Use the flooglehicky algorithm to adjust
+	the size as needed.
+	<!
+	with each $item in list do {
+		! Insert the flooglehicky code here...
+	}
+}
+<!
+```
+
+The last example shows the use of a nested comment.
+
+### Components
 BDN is a component-based language. Primitive component types and collections of
 components are used to build up larger components. Components can then be
 formatted as documents in a canonical way using BDN.
@@ -196,76 +267,6 @@ true  ! This is an element.
 	return list
 }  ! This is a procedure.
 ```
-
-### Commentary
-The above examples introduce the concept of commentary. All commentary is
-represented as tokens that begin with a "!" character, reminiscent of the ⚠
-symbol to get your attention.
-
->		
->		$commentary: NOTE | COMMENT
-
-Commentary is like comments in other programming languages except that it is
-**not** ignored. All commentary is accessible at run-time and is preserved
-during parse-format round-trip processing of documents.
-
-#### Note
-A note is a type of commentary that is represented by a token. A note begins
-with an exclamation mark and ends at the end of the same line.
-
->		
->		$NOTE: "! " (!EOL)*
-
-A space is required between the exclamation mark and the first character of the
-actual note. This enhances readablility and promotes consistency.
-
-Here is another example of a note:
-```
-~1234  ! This angle will be normalized to the range [0..<tau].
-```
-
-#### Comment
-A comment is a more complex type of commentary that is also represented by a
-token. Comments are delimited by exclamation marks and span multiple lines.
-
->		
->		$COMMENT: "!>" EOL (COMMENT | CHARACTER)*? EOL TAB* "<!"
-
-Comments may be nested allowing a block of code already containing comments to
-be commented out for testing purposes.
-
-The comment token type is the first of two token types that span multiple lines
-(the second being [narratives](#Narrative)). To make this clear we include in
-the delimiters angle brackets that point in the direction of the multiline
-comment. This makes it easy to distinguish between a single line note and a
-multiline comment.
-
-Here are a couple examples of comment tokens:
-```
-!>
-This is a very simple comment.
-<!
-
-	!>
-	Here is a more complex comment that spans
-	multiple lines and is indented.
-	<!
-
-!>
-This block of code is commented out for testing purposes:
-if size < maximum do {
-	!>
-	Use the flooglehicky algorithm to adjust
-	the size as needed.
-	<!
-	with each $item in list do {
-		! Insert the flooglehicky code here...
-	}
-}
-<!
-```
-
-The last example shows the use of a nested comment.
 
 ### Elements
 Each type of element entity is truly atomic and immutable.
