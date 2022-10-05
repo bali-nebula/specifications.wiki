@@ -46,8 +46,8 @@ itself, in homage to
 >			IDENTIFIER |
 >			literal (".." literal)? |
 >			expression "?" |  ! Indicates zero or one repetition of the expression.
->			expression "+" |  ! Indicates one or more repetition of the expression.
 >			expression "*" |  ! Indicates zero or more repetition of the expression.
+>			expression "+" |  ! Indicates one or more repetition of the expression.
 >			"(" expression ")"
 >		
 >		$literal: "'" CHARACTER+ "'" | '"' CHARACTER+ '"'
