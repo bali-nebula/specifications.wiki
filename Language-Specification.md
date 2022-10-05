@@ -31,39 +31,51 @@ There are only a few notational conventions to be aware of when reading this
 document.
 
 All rule definitions and token regular expressions for the language grammar will
-be shown using an EBNF-like notation in quoted blocks with a vertical line to
-the left of it. For example, here is the definition of the EBNF-like notation
-itself, in homage to
+be shown using a
+[WSN](https://en.wikipedia.org/wiki/Wirth_syntax_notation#WSN_defined_in_itself)-like
+notation in quoted blocks with a vertical line to the left of it. For example,
+here is the definition of the notation itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
+>		
+>		$syntax: <rule>
 >		
 >		$rule: SYMBOL ":" expression
 >		
->		$expression: term ("|" term)*
+>		$expression: term {"|" term}
 >		
->		$term: factor (factor)*
+>		$term: <factor>
 >		
 >		$factor:
 >			IDENTIFIER |
->			literal (".." literal)? |
->			expression "?" |  ! Indicates zero or one repetition of the expression.
->			expression "*" |  ! Indicates zero or more repetition of the expression.
->			expression "+" |  ! Indicates one or more repetition of the expression.
->			"(" expression ")"
+>			CATAGORY   |
+>			literal [".." literal] |
+>			"~" expression     |  ! Indicates NOT the expression
+>			"(" expression ")" |  ! Indicates that the expression is evaluated first.
+>			"[' expression "]" |  ! Indicates zero or one repetition of the expression.
+>			"{" expression "}" |  ! Indicates zero or more repetition of the expression.
+>			"<' expression ">"    ! Indicates one or more repetition of the expression.
 >		
->		$literal: "'" CHARACTER+ "'" | '"' CHARACTER+ '"'
+>		$literal: "'" <UNICODE_CHARACTER> "'" | '"' <UNICODE_CHARACTER> '"'
 >		
 >		$SYMBOL: "$" IDENTIFIER
 >		
->		$IDENTIFIER: LETTER (LETTER | DIGIT)*
+>		$IDENTIFIER: LETTER {LETTER | DIGIT}
 >		
->		$LETTER: "a" .. "z" | "A" .. "Z"
+>		$LETTER: "a".."z" | "A".."Z"
 >		
->		$DIGIT: "0" .. "9"
+>		$DIGIT: "0".."9"
+>		
+>		$CATAGORY:
+>			"UNICODE_LETTER"    |
+>			"UNICODE_DIGIT"     |
+>			"UNICODE_SEPARATOR" |
+>			"UNICODE_CHARACTER"
 
-The rule names are in **lowerCamelCase** and the token names are in **UPPERCASE**.
-As with BDN a rule or token name being defined has a "$" prepended to it, and
-when it is used in a definition it does not have the "$" prepended. This follows
-the same convention that BDN uses for symbols and identifiers.
+The rule names are in **lowerCamelCase** and the token names are in
+**UPPERCASE**. As with BDN a rule or token name being defined has a "$"
+prepended to it, and when it is used in a definition it does not have the
+leading "$". One side benefit to this approach is that no terminating "." is
+needed at the end of a rule definition.
 
 All example code is either shown as inline code like `true`, or as a block of
 code like this:
@@ -93,7 +105,7 @@ A note is a type of commentary that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 
 >		
->		$NOTE: "! " (!EOL)*
+>		$NOTE: "! " {!EOL}
 
 A space is required between the exclamation mark and the first character of the
 actual note. This enhances readablility and promotes consistency.
@@ -110,7 +122,7 @@ A comment is a more complex type of commentary that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 
 >		
->		$COMMENT: "!>" EOL (COMMENT | CHARACTER)*? EOL TAB* "<!"
+>		$COMMENT: "!>" EOL  {COMMENT | CHARACTER} EOL {TAB} "<!"
 
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
@@ -176,7 +188,7 @@ Each component must have a main entity that defines the state of the component.
 It may also have a context that is used to parameterize the state.
 
 >		
->		$component: entity context?
+>		$component: entity [context]
 
 Here are several simple examples of components with and without contexts:
 ```
@@ -196,8 +208,8 @@ type or simply as supporting "generics".
 >		$context: "(" parameters ")"
 >		
 >		$parameters:
->			parameter ("," parameter)* |
->			EOL (parameter EOL)+
+>			parameter {"," parameter} |
+>			EOL <parameter EOL>
 >		
 >		$parameter: name ":" component
 >		
@@ -315,15 +327,15 @@ A duration element represents a positive or negative duration of time. It is
 independent of location and of any particular date in time.
 
 >		
->		$DURATION: "~" SIGN? "P" (WEEKS | DATES TIMES?)
+>		$DURATION: "~" [SIGN] "P" (WEEKS | DATES [TIMES])
 >		
 >		$WEEKS: TSPAN "W"
 >		
->		$DATES: (TSPAN "Y")? (TSPAN "M")? (TSPAN "D")?
+>		$DATES: [TSPAN "Y"] [TSPAN "M"] [TSPAN "D"]
 >		
->		$TIMES: "T" (TSPAN "H")? (TSPAN "M")? (TSPAN "S")?
+>		$TIMES: "T" [TSPAN "H"] [TSPAN "M"] [TSPAN "S"]
 >		
->		$TSPAN: ZERO | ORDINAL FRACTION?
+>		$TSPAN: ZERO | ORDINAL [FRACTION]
 
 A duration element is represented by a token. All durations begin with a "~"
 character followed by an optional sign and then a timespan of weeks, or a
@@ -348,19 +360,19 @@ respect to Greenwich, England. It can be parameterized to refer to a different
 location by appending the appropriate context.
 
 >		
->		$MOMENT: "<" YEAR ("-" MONTH ("-" DAY ("T" HOUR (":" MINUTE (":" SECOND FRACTION?)?)?)?)?)? ">"
+>		$MOMENT: "<" YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
 >		
->		$YEAR: SIGN? ORDINAL
+>		$YEAR: [SIGN] ORDINAL
 >		
->		$MONTH: [0][1-9] | [1][012]
+>		$MONTH: "0" "1".."9" | "1" "0".."2"
 >		
->		$DAY: [012][1-9] | [3][01]
+>		$DAY: "0".."2" "1".."9" | "3" "0".."1"
 >		
->		$HOUR: [01][0-9] | [2][0-3]
+>		$HOUR: "0".."1" "0".."9" | "2" "0".."3"
 >		
->		$MINUTE: [0-5][0-9]
+>		$MINUTE: "0".."5" "0".."9"
 >		
->		$SECOND: [0-5][0-9] | [6][01]
+>		$SECOND: "0".."5" "0".."9" | "6" "0".."1"
 
 A moment element is represented by a token. All moments in time are delimited by
 angle brackets. A moment must have a year followed by optional month, day, hour,
@@ -391,7 +403,7 @@ other numbers map somewhere onto the surface of the sphere.
 >		
 >		$UNDEFINED: "undefined"
 >		
->		$IMAGINARY:  (SIGN | REAL)? "i"
+>		$IMAGINARY:  [SIGN | REAL] "i"
 >		
 >		$RECTANGULAR:  REAL ", " IMAGINARY
 >		
@@ -494,7 +506,7 @@ to match the text string patterns in other elements.
 >		
 >		$NONE: "none"
 >		
->		$REGEX: '"' RUNE+ '"?'
+>		$REGEX: '"' <RUNE> '"?'
 >		
 >		$ANY: "any"
 
@@ -520,17 +532,17 @@ A resource element represents a universal resource identifier
 refer to and access anything on the web.
 
 >		
->		$RESOURCE: "<" SCHEME ":" ("//" AUTHORITY)? "/" PATH ("?" QUERY)? ("#" FRAGMENT)? ">"
+>		$RESOURCE: "<" SCHEME ":" ["//" AUTHORITY] "/" PATH ["?" QUERY] ["#" FRAGMENT] ">"
 >		
->		$SCHEME: [a-zA-Z][0-9a-zA-Z+-.]*
+>		$SCHEME: ("a".."z" | "A".."Z") {"a".."z" | "A".."Z" | "0".."9" | "+" | "-" | "."}
 >		
->		$AUTHORITY: (![/])+
+>		$AUTHORITY: <~"/">
 >		
->		$PATH: (![?#])*
+>		$PATH: {~("?" | "#" | ">")}
 >		
->		$QUERY: (![#>])*
+>		$QUERY: {~("#" | ">")}
 >		
->		$FRAGMENT: (![>])+
+>		$FRAGMENT: {~">"}
 
 #### Symbol
 A symbol element represents the name of a local component value as compared with
@@ -538,7 +550,7 @@ a [Moniker](#Moniker) string which represents the name of a global component in
 the Bali Nebula™.
 
 >		
->		$SYMBOL: "$" IDENTIFIER+ ("-" ORDINAL)?
+>		$SYMBOL: "$" <IDENTIFIER> {"-" ORDINAL}
 
 The _name_ of a variable is the symbol for that variable. Symbols are prefixed
 with the a "$" character. The _variable_ itself is just a token containing the
@@ -558,9 +570,13 @@ number of tags with the same number of bytes. This eliminates the need for a
 central service to generate unique identifiers.
 
 >		
->		$TAG: "#" BASE32+
+>		$TAG: "#" <BASE32>
 >		
->		$BASE32: [0-9A-DF-HJ-NP-TV-Z]
+>		$BASE32: "0".."9" | "A".."D" | "F".."H" | "J".."N" | "P".."T" | "V".."Z"
+
+The characters used for the base 32 encoding eliminate the vowels "E", "I", "O"
+and "U" to avoid confusion with zero and one and to help avoid random offensive
+words occurring.
 
 ### Strings
 Each type of string entity is made up of a sequence of more basic values that is
@@ -582,11 +598,11 @@ A binary string represents a sequence of bytes that have been encoded using base
 2, 16, 32, or 64 encoding.
 
 >		
->		$BINARY: "'" (BASE64 | WHITESPACE)* "'"
+>		$BINARY: "'" {BASE64 | WHITESPACE} "'"
 >		
->		$WHITESPACE: \p{Separator}
+>		$WHITESPACE: UNICODE_SEPARATOR
 >		
->		$BASE64: [A-Za-z0-9+/]
+>		$BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
 A binary string is represented by a token. Binary strings are delimited by
 single quotes and may contain any number of base 64 or whitespace characters.
@@ -612,11 +628,11 @@ A moniker string represents a sequence of names in the global name space for
 components residing in the Bali Nebula™.
 
 >		
->		$MONIKER: ("/" NAME)+
+>		$MONIKER: <"/" NAME>
 >		
->		$SEPARATOR: [-+.]
+>		$SEPARATOR: "-" | "+" | "."
 >		
->		$NAME: LETTER (SEPARATOR? (LETTER | DIGIT))*
+>		$NAME: LETTER {[SEPARATOR] (LETTER | DIGIT)}
 
 A moniker string is represented by a token. Monikers are a string of names each
 beginning with a "/" character. It represents a unique identifier in the global
@@ -637,7 +653,7 @@ lines. It is useful for capturing a narrative without having to escape special
 characters like quotes and end-of-line markers.
 
 >		
->		$NARRATIVE: '">' EOL (NARRATIVE | CHARACTER)* EOL TAB* '<"'
+>		$NARRATIVE: '">' EOL {NARRATIVE | CHARACTER} EOL {TAB} '<"'
 
 A narrative string is represented by a token. Each narrative is delimited by
 double quotes and spans multiple lines. Narratives can embed other narratives.
@@ -669,7 +685,7 @@ pair of double quotes. It is useful for capturing information about things that
 doesn't take up more than one line.
 
 >		
->		$QUOTE: '"' RUNE* '"'
+>		$QUOTE: '"' {RUNE} '"'
 
 Here are a few examples of quote tokens:
 ```
@@ -685,7 +701,7 @@ A version string represents a sequence of ordinal numbers that specify the
 different version levels for a version number.
 
 >		
->		$VERSION: "v" ORDINAL ("." ORDINAL)*
+>		$VERSION: "v" ORDINAL {"." ORDINAL}
 
 Since an ordinal number cannot be zero, none of the version levels can be zero.
 What is the "zeroth" version of something anyway? It causes endless confusion
@@ -720,9 +736,9 @@ A list entity maintains a sequence of items that are components.
 
 >		
 >		$list:
->			component ("," component)* |
->			EOL (component NOTE? EOL)* |
->			/* no items */
+>			component {"," component} |
+>			EOL <component [NOTE] EOL> |
+>			! An empty list.
 
 The components can be listed inline (separated by commas) or on separate lines. If
 the items are on separate lines they may include a trailing note. Here are some
@@ -754,9 +770,9 @@ are on separate lines they may each include a trailing note.
 
 >		
 >		$catalog:
->			association ("," association)* |
->			EOL (association NOTE? EOL)* |
->			":" /* no associations */
+>			association {"," association} |
+>			EOL <association [NOTE] EOL> |
+>			":"  ! An empty catalog.
 >		
 >		$association: primitive ":" component
 >		
@@ -790,7 +806,7 @@ real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
 
 >		
->		$slice: value? (".." | "..<" | "<..<" | "<..") value?
+>		$slice: [value] (".." | "..<" | "<..<" | "<..") [value]
 >		
 >		$value: element | string | variable
 >		
@@ -803,10 +819,10 @@ with the same name (minus the leading "$") as the variable.
 
 The connector for the slice determines whether or not the endpoints specified
 are included in the range of values:
- * ".." - Both endpoints are included.
- * "..<" - Only the left endpoint is included.
- * "<..<" - Neither endpoint is included.
- * "<.." - Only the right endpoint is included.
+ * `".."` - Both endpoints are included.
+ * `"..<"` - Only the left endpoint is included.
+ * `"<..<"` - Neither endpoint is included.
+ * `"<.."` - Only the right endpoint is included.
 
 Here are some collections showing example slices:
 ```
@@ -838,9 +854,9 @@ algorithms.
 >		$procedure: "{" statements "}"
 >		
 >		$statements:
->			statement (";" statement)* |
->			EOL ((commentary | statement) EOL)* |
->			/* no statements */
+>			statement {";" statement} |
+>			EOL {(commentary | statement) EOL} |
+>			! An empty procedure.
 
 Statements can be listed inline (separated by semicolons) or on separate lines.
 When statements are on separate lines, additional commentary may be included.
@@ -853,7 +869,7 @@ clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
 
 >		
->		$statement: mainClause handleClause?
+>		$statement: mainClause [handleClause]
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
@@ -888,7 +904,7 @@ statement block associated with the first matching expression in a sequence of
 possible matches.
 
 >		
->		$onClause: "on" expression ("matching" expression "do" block)+
+>		$onClause: "on" expression <"matching" expression "do" block>
 >		
 >		$block: "{" statements "}"
 
@@ -913,7 +929,7 @@ An _if clause_ tells the BVM to execute the statement block associated with the
 first true boolean expression in a sequence of boolean expressions.
 
 >		
->		$ifClause: "if" (expression "do" block)+
+>		$ifClause: "if" <expression "do" block>
 >		
 >		$block: "{" statements "}"
 
@@ -936,7 +952,7 @@ A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 
 >		
->		$withClause: "with" ("each" item "in")? expression "do" block
+>		$withClause: "with" ["each" item "in"] expression "do" block
 >		
 >		$item: SYMBOL
 >		
@@ -1020,7 +1036,7 @@ procedure with an optional expression as the result. The calling procedure may
 be a method or function.
 
 >		
->		$returnClause: "return" expression?
+>		$returnClause: "return" [expression]
 
 An example of this clause type is as follows:
 ```
@@ -1047,7 +1063,7 @@ draft document in the Bali Nebula™. It returns a citation to the saved documen
 which is assigned to an optional recipient variable or attribute.
 
 >		
->		$saveClause: "save" expression ("as" recipient)?
+>		$saveClause: "save" expression ["as" recipient]
 >		
 >		$recipient: name | attribute
 >		
@@ -1057,7 +1073,7 @@ which is assigned to an optional recipient variable or attribute.
 >		
 >		$variable: IDENTIFIER
 >		
->		$indices: expression ("," expression)*
+>		$indices: expression {"," expression}
 
 An attribute is a component within a composite component assigned to a variable.
 
@@ -1110,7 +1126,7 @@ document, assign the draft version of the document to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
 
 >		
->		$checkoutClause: "checkout" recipient ("at" "level" expression)? "from" expression
+>		$checkoutClause: "checkout" recipient ["at" "level" expression] "from" expression
 >		
 >		$recipient: name | attribute
 >		
@@ -1120,7 +1136,7 @@ attribute. An optional version level can be specified as a separate expression.
 >		
 >		$variable: IDENTIFIER
 >		
->		$indices: expression ("," expression)*
+>		$indices: expression {"," expression}
 
 Some examples of this clause type are as follows:
 ```
@@ -1190,7 +1206,7 @@ the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >		
 >		$variable: IDENTIFIER
 >		
->		$indices: expression ("," expression)*
+>		$indices: expression {"," expression}
 
 An example of this clause type is as follows:
 ```
@@ -1229,7 +1245,7 @@ An _evaluate clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
 
 >		
->		$evaluateClause: (recipient (":=" | "+=" | "-=" | "*=" | "/="))? expression
+>		$evaluateClause: [recipient (":=" | "+=" | "-=" | "*=" | "/=")] expression
 
 Each assignment operator has different symantics associated with it:
  * `":="` The recipient is **assigned** the value of the expression.
@@ -1255,7 +1271,7 @@ attribute of the composite component is updated in place by the assignment.
 >		
 >		$variable: IDENTIFIER
 >		
->		$indices: expression ("," expression)*
+>		$indices: expression {"," expression}
 
 Here is an example of updating some attributes of a named composite component
 using evaluate statements:
@@ -1287,7 +1303,7 @@ the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 
 >		
->		$handleClause: "handle" exception ("matching" expression "with" block)+
+>		$handleClause: "handle" exception <"matching" expression "with" block>
 >		
 >		$exception: SYMBOL
 >		
@@ -1345,11 +1361,11 @@ A function expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
 
 >		
->		$functionExpression: function "(" arguments? ")"
+>		$functionExpression: function "(" [arguments] ")"
 >		
 >		$function: IDENTIFIER
 >		
->		$arguments: expression ("," expression)*
+>		$arguments: expression {"," expression}
 
 The name of the intrinsic function is just a token containing the identifier for
 the function. The arguments are expressions listed inline and separated by
@@ -1410,11 +1426,11 @@ is returned as the result of the expression. If the message is sent
 asynchronously no result is returned.
 
 >		
->		$messageExpression: expression ("." | "<-") message "(" arguments? ")"
+>		$messageExpression: expression ("." | "<-") message "(" [arguments] ")"
 >		
 >		$message: IDENTIFIER
 >		
->		$arguments: expression ("," expression)*
+>		$arguments: expression {"," expression}
 
 The message itself is just a token containing the identifier for the message.
 The syntax for the arguments is the same as is defined above for function
@@ -1436,7 +1452,7 @@ retrieved via implicit or explicit indices.
 >		
 >		$attributeExpression: expression "[" indices "]"
 >		
->		$indices: expression ("," expression)*
+>		$indices: expression {"," expression}
 
 A sequence of index expressions is used to identify the location of an attribute
 within a composite component. The sequence must contain at least one index.
@@ -1664,7 +1680,7 @@ A character is a token fragment that is used to construct other tokens. It can
 be any unicode codepoint.
 
 >		
->		$CHARACTER: .*
+>		$CHARACTER: UNICODE_CHARACTER
 
 #### DELIMITER
 A delimiter is a token that separates other tokens used during parsing. They are
@@ -1683,7 +1699,7 @@ A digit is a token fragment that is used to construct other tokens. It can be
 any unicode number.
 
 >		
->		$DIGIT: \p{Number}
+>		$DIGIT: UNICODE_DIGIT
 
 #### EOL
 An end-of-line character is a token that is used for separating multiline
@@ -1697,7 +1713,7 @@ fragment for notes, narratives and comments.
 A fraction is a token fragment that is used to construct other numeric tokens.
 
 >		
->		$FRACTION: .[0-9]+
+>		$FRACTION: "." <"0".."9">
 
 Note that a fraction with a value like `.000` is valid since it may be used to
 designate the number of significant digits in a floating point number.
@@ -1707,7 +1723,7 @@ An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
 
 >		
->		$IDENTIFIER: LETTER (LETTER | DIGIT)*
+>		$IDENTIFIER: LETTER {LETTER | DIGIT}
 
 Here are a few examples of this token type:
 ```
@@ -1741,14 +1757,14 @@ A letter is a token fragment that is used to construct other tokens. It can be
 any unicode letter.
 
 >		
->		$LETTER: \p{Letter}
+>		$LETTER: UNICODE_LETTER
 
 #### ORDINAL
 An ordinal is a token fragment that is used to construct other numeric tokens.
 It represents a positive integer so zero is not an ordinal.
 
 >		
->		$ORDINAL: [1-9][0-9]*
+>		$ORDINAL: "1".."9" {"0".."9"}
 
 #### REAL
 A real is a token fragment that is used in various numeric token types. Note
@@ -1757,7 +1773,7 @@ are curious why, think about where zero falls on the
 [Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere).
 
 >		
->		$REAL: SIGN? (E | PI | PHI | TAU | SCALAR)
+>		$REAL: [SIGN] (E | PI | PHI | TAU | SCALAR)
 >		
 >		$E: "e"
 >		
@@ -1767,29 +1783,29 @@ are curious why, think about where zero falls on the
 >		
 >		$TAU: "tau" | "τ"
 >		
->		$SCALAR: (ORDINAL FRACTION? | ZERO FRACTION) EXPONENT?
+>		$SCALAR: (ORDINAL [FRACTION] | ZERO FRACTION) [EXPONENT]
 >		
->		$EXPONENT: "E" SIGN? ORDINAL
+>		$EXPONENT: "E" [SIGN] ORDINAL
 
 #### RUNE
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or end-of-line character.
 
 >		
->		$RUNE: ESCAPE | '\"' | !["\r\n]
+>		$RUNE: ESCAPE | '\"' | ~("\r" | "\n)
 >		
->		$ESCAPE: "\" (UNICODE | [bfrnt\])
+>		$ESCAPE: "\" ("\" | "b" | "f" | "n" | "r" | "t" | UNICODE)
 >		
->		$UNICODE: "u" BASE16{4}
+>		$UNICODE: "u" BASE16 BASE16 BASE16 BASE16
 >		
->		$BASE16: [0-9a-f]
+>		$BASE16: "0".."9" | "a".."f"
 
 #### SIGN
 A sign is a token fragment that is either a plus sign or minus sign. It is used
 in numeric tokens.
 
 >		
->		$SIGN: [+-]
+>		$SIGN: "+" | "-"
 
 #### TAB
 A tab is a token fragment that is used in the definition of the two multiline
