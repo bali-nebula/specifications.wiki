@@ -100,8 +100,10 @@ actual note. This enhances readablility and promotes consistency.
 
 Here is another example of a note:
 ```
-~1234  ! This angle will be normalized to the range [0..<tau].
+~1234  ! This angle will be normalized to the range [0..<τ].
 ```
+
+[Why tau?](https://tauday.com/tau-manifesto)
 
 #### Comment
 A comment is a more complex type of commentary that is also represented by a
@@ -812,7 +814,7 @@ Here are some collections showing example slices:
 
 [0<..]  ! All positive numbers.
 
-[~0..<tau]  ! All legal angles where tau has the value 2π.
+[0..<tau]  ! All legal angle values where tau has the value 2π.
 
 ["a".."z"]  ! All ASCII lowercase letters.
 
