@@ -37,39 +37,31 @@ notation in quoted blocks with a vertical line to the left of it. For example,
 here is the definition of the notation itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
 >		
->		$syntax: <rule>
+>		$syntax: <production>
 >		
->		$rule: SYMBOL ":" expression
+>		$production: SYMBOL ":" rule
 >		
->		$expression: term {"|" term}
+>		$rule: term {"|" term}
 >		
 >		$term: <factor>
 >		
 >		$factor:
->			IDENTIFIER |
->			CATAGORY   |
+>			CATAGORY               |
+>			IDENTIFIER             |
 >			literal [".." literal] |
->			"~" expression     |  ! Indicates NOT the expression
->			"(" expression ")" |  ! Indicates that the expression is evaluated first.
->			"[' expression "]" |  ! Indicates zero or one repetition of the expression.
->			"{" expression "}" |  ! Indicates zero or more repetition of the expression.
->			"<' expression ">"    ! Indicates one or more repetition of the expression.
+>			"~" rule               |  ! Indicates NOT the rule
+>			"(" rule ")"           |  ! Indicates that the rule is evaluated first.
+>			"[' rule "]"           |  ! Indicates zero or one repetition of the rule.
+>			"{" rule "}"           |  ! Indicates zero or more repetition of the rule.
+>			"<' rule ">"              ! Indicates one or more repetition of the rule.
 >		
->		$literal: "'" <UNICODE_CHARACTER> "'" | '"' <UNICODE_CHARACTER> '"'
+>		$literal: "'" <~"'"> "'" | '"' <~'"'> '"'
 >		
->		$SYMBOL: "$" IDENTIFIER
+>		$CATAGORY: "LETTER" | "DIGIT"  ! Indicates the Unicode codepoint catagory.
 >		
 >		$IDENTIFIER: LETTER {LETTER | DIGIT}
 >		
->		$LETTER: "a".."z" | "A".."Z"
->		
->		$DIGIT: "0".."9"
->		
->		$CATAGORY:
->			"UNICODE_LETTER"    |
->			"UNICODE_DIGIT"     |
->			"UNICODE_SEPARATOR" |
->			"UNICODE_CHARACTER"
+>		$SYMBOL: "$" IDENTIFIER
 
 The rule names are in **lowerCamelCase** and the token names are in
 **UPPERCASE**. As with BDN a rule or token name being defined has a "$"
@@ -122,7 +114,7 @@ A comment is a more complex type of commentary that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 
 >		
->		$COMMENT: "!>" EOL  {COMMENT | CHARACTER} EOL {TAB} "<!"
+>		$COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {TAB} "<!"
 
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
@@ -600,9 +592,9 @@ A binary string represents a sequence of bytes that have been encoded using base
 >		
 >		$BINARY: "'" {BASE64 | WHITESPACE} "'"
 >		
->		$WHITESPACE: UNICODE_SEPARATOR
->		
 >		$BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
+>		
+>		$WHITESPACE: " " | "\t" | "\n" | "\r"
 
 A binary string is represented by a token. Binary strings are delimited by
 single quotes and may contain any number of base 64 or whitespace characters.
@@ -653,7 +645,7 @@ lines. It is useful for capturing a narrative without having to escape special
 characters like quotes and end-of-line markers.
 
 >		
->		$NARRATIVE: '">' EOL {NARRATIVE | CHARACTER} EOL {TAB} '<"'
+>		$NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {TAB} '<"'
 
 A narrative string is represented by a token. Each narrative is delimited by
 double quotes and spans multiple lines. Narratives can embed other narratives.
@@ -819,10 +811,10 @@ with the same name (minus the leading "$") as the variable.
 
 The connector for the slice determines whether or not the endpoints specified
 are included in the range of values:
- * `".."` - Both endpoints are included.
- * `"..<"` - Only the left endpoint is included.
- * `"<..<"` - Neither endpoint is included.
- * `"<.."` - Only the right endpoint is included.
+ * `..` - Both endpoints are included.
+ * `..<` - Only the left endpoint is included.
+ * `<..<` - Neither endpoint is included.
+ * `<..` - Only the right endpoint is included.
 
 Here are some collections showing example slices:
 ```
@@ -1248,11 +1240,11 @@ assign the result to a recipient in various ways.
 >		$evaluateClause: [recipient (":=" | "+=" | "-=" | "*=" | "/=")] expression
 
 Each assignment operator has different symantics associated with it:
- * `":="` The recipient is **assigned** the value of the expression.
- * `"+="` The recipient is assigned the value of the recipient **plus** the expression.
- * `"-="` The recipient is assigned the value of the recipient **minus** the expression.
- * `"*="` The recipient is assigned the value of the recipient **times** the expression.
- * `"/="` The recipient is assigned the value of the recipient **divided by** the expression.
+ * `:=` The recipient is **assigned** the value of the expression.
+ * `+=` The recipient is assigned the value of the recipient **plus** the expression.
+ * `-=` The recipient is assigned the value of the recipient **minus** the expression.
+ * `*=` The recipient is assigned the value of the recipient **times** the expression.
+ * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
 
 The symantics of the characters preceding the equals sign are consistent
 throughout BDN, A colon is always used for assignment, and the arithmetic
@@ -1522,9 +1514,9 @@ BDN provides three different inversion operators.
 >		$inversionExpression: ("-" | "/" | "*") expression
 
 Each operator results in a call to an intrinsic function:
- * "-" (additive) calls `inverse(number)`
- * "/" (multiplicative) calls `reciprocal(number)`
- * "\*" (complex) calls `conjugate(number)`
+ * `-` (additive) calls `inverse(number)`
+ * `/` (multiplicative) calls `reciprocal(number)`
+ * `*` (complex) calls `conjugate(number)`
 
 Here are a few examples of inversion expressions:
 ```
@@ -1542,11 +1534,11 @@ The standard arithmetic operations are supported using arithmetic operators.
 >		$arithmeticExpression: expression ("*" | "/" | "//" | "+" | "-") expression
 
 Each operator results in a call to an intrinsic function:
- * "\*" calls `product(first, second)`
- * "/" calls `quotient(first, second)`
- * "//" calls `remainder(first, second)`
- * "+" calls `sum(first, second)`
- * "-" calls `difference(first, second)`
+ * `*` calls `product(first, second)`
+ * `/` calls `quotient(first, second)`
+ * `//` calls `remainder(first, second)`
+ * `+` calls `sum(first, second)`
+ * `-` calls `difference(first, second)`
 
 Note that because each of these operators have the same precedence, and all
 expression types are **left** associative, the expression `a + b * c` is
@@ -1593,12 +1585,12 @@ There are several ways to compare two expressions using a comparison operator.
 >		$comparisonExpression: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 
 Each operator results in one or more calls to an intrinsic function:
- * "<" calls `isLess(first, second)`
- * "=" calls `areEqual(first, second)`
- * ">" calls `isMore(first, second)`
- * "≠" calls `not(areEqual(first, second))`
- * "IS" calls `areSame(first, second)`
- * "MATCHES" calls `doesMatch(component, pattern)`
+ * `<` calls `isLess(first, second)`
+ * `=` calls `areEqual(first, second)`
+ * `>` calls `isMore(first, second)`
+ * `≠` calls `not(areEqual(first, second))`
+ * `IS` calls `areSame(first, second)`
+ * `MATCHES` calls `doesMatch(component, pattern)`
 
 Here are a few examples of comparison expressions:
 ```
@@ -1639,10 +1631,10 @@ The standard logic operations are supported using logical operators.
 >		$logicalExpression: expression ("AND" | "SANS" | "XOR" | "OR") expression
 
 Each operator results in a call to an intrinsic function:
- * "AND" calls `and(first, second)`
- * "SANS" calls `sans(first, second)`
- * "XOR" calls `xor(first, second)`
- * "OR" calls `or(first, second)`
+ * `AND` calls `and(first, second)`
+ * `SANS` calls `sans(first, second)`
+ * `XOR` calls `xor(first, second)`
+ * `OR` calls `or(first, second)`
 
 Note, the `a SANS b` operation is equivalent to `a AND NOT b`. And the `a XOR b`
 operation is equivalent to `(a SANS b) OR (b SANS a)`.
@@ -1672,15 +1664,8 @@ The default operator results in a call to the intrinsic function `default(first,
 
 ### Etc.
 This final section documents the rest of the tokens and token fragments that are
-used to define the tokens and rules defined to this point. It completes the
-formal language specification.
-
-#### CHARACTER
-A character is a token fragment that is used to construct other tokens. It can
-be any unicode codepoint.
-
->		
->		$CHARACTER: UNICODE_CHARACTER
+used to define the rules and tokens defined above. It completes the formal
+language specification.
 
 #### DELIMITER
 A delimiter is a token that separates other tokens used during parsing. They are
@@ -1693,13 +1678,6 @@ starting characters is matched before the shorter.
 >			"<..<" | "<.." | "<-" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
 >			"..<" | ".." | "." | "-=" | "-" | "," | "+=" | "+" | "*=" | "*" |
 >			")" | "(" | "&"
-
-#### DIGIT
-A digit is a token fragment that is used to construct other tokens. It can be
-any unicode number.
-
->		
->		$DIGIT: UNICODE_DIGIT
 
 #### EOL
 An end-of-line character is a token that is used for separating multiline
@@ -1718,26 +1696,6 @@ A fraction is a token fragment that is used to construct other numeric tokens.
 Note that a fraction with a value like `.000` is valid since it may be used to
 designate the number of significant digits in a floating point number.
 
-#### IDENTIFIER
-An identifier is a token that is used to represent the name of variables,
-functions, and messages. It is also used as a token fragment for symbols.
-
->		
->		$IDENTIFIER: LETTER {LETTER | DIGIT}
-
-Here are a few examples of this token type:
-```
-base32
-
-世界
-
-sum
-
-getSize
-
-EOL
-```
-
 #### KEYWORD
 A keyword is a token that is used in the construction of statements and
 expressions. They are listed in reverse alphabetical order so that the longer of
@@ -1751,13 +1709,6 @@ two keywords with the same starting characters is matched before the shorter.
 >			"handle" | "from" | "each" | "do" | "discard" | "continue" |
 >			"checkout" | "break" | "at" | "as" | "any" | "accept" |
 >			"XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
-
-#### LETTER
-A letter is a token fragment that is used to construct other tokens. It can be
-any unicode letter.
-
->		
->		$LETTER: UNICODE_LETTER
 
 #### ORDINAL
 An ordinal is a token fragment that is used to construct other numeric tokens.
@@ -1789,14 +1740,16 @@ are curious why, think about where zero falls on the
 
 #### RUNE
 A rune is a token fragment that represents any unicode character except an
-unescaped double quote or end-of-line character.
+unescaped double quote or an end-of-line character.
 
 >		
->		$RUNE: ESCAPE | '\"' | ~("\r" | "\n)
+>		$RUNE: ESCAPE | ~("\r" | "\n")
 >		
->		$ESCAPE: "\" ("\" | "b" | "f" | "n" | "r" | "t" | UNICODE)
+>		$ESCAPE: '\' ('\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '"' | "'" | UNICODE)
 >		
->		$UNICODE: "u" BASE16 BASE16 BASE16 BASE16
+>		$UNICODE:
+>			"u" BASE16 BASE16 BASE16 BASE16 |
+>			"U" BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 
 >		
 >		$BASE16: "0".."9" | "a".."f"
 
