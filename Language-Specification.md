@@ -1698,8 +1698,8 @@ designate the number of significant digits in a floating point number.
 An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
 
->
->              $IDENTIFIER: LETTER (LETTER | DIGIT)*
+>		
+>		$IDENTIFIER: LETTER (LETTER | DIGIT)*
 
 Here are a few examples of this token type:
 ```
@@ -1717,8 +1717,8 @@ EOL
 #### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
 
->		$IMAGINARY:  [SIGN | REAL] "i"
 >		
+>		$IMAGINARY:  [SIGN | REAL] "i"
 
 Here are a few examples of this token type:
 ```
