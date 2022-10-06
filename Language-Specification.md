@@ -49,15 +49,15 @@ here is the definition of the notation itself, in homage to
 >			CATAGORY               |
 >			IDENTIFIER             |
 >			literal [".." literal] |
->			"~" rule               |  ! Indicates NOT the rule
+>			"~" factor             |  ! Indicates NOT the factor.
 >			"(" rule ")"           |  ! Indicates that the rule is evaluated first.
->			"[' rule "]"           |  ! Indicates zero or one repetition of the rule.
->			"{" rule "}"           |  ! Indicates zero or more repetition of the rule.
->			"<' rule ">"              ! Indicates one or more repetition of the rule.
+>			"[' rule "]"           |  ! Indicates zero or one repetitions of the rule.
+>			"{" rule "}"           |  ! Indicates zero or more repetitions of the rule.
+>			"<' rule ">"              ! Indicates one or more repetitions of the rule.
 >		
 >		$literal: "'" <~"'"> "'" | '"' <~'"'> '"'
 >		
->		$CATAGORY: "LETTER" | "DIGIT"  ! Indicates the Unicode codepoint catagory.
+>		$CATAGORY: "LETTER" | "DIGIT" | "WHITESPACE"  ! The Unicode codepoint catagory.
 >		
 >		$IDENTIFIER: LETTER {LETTER | DIGIT}
 >		
@@ -591,11 +591,10 @@ A binary string represents a sequence of bytes that have been encoded using base
 >		$BINARY: "'" {BASE64 | WHITESPACE} "'"
 >		
 >		$BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
->		
->		$WHITESPACE: " " | "\t" | "\n" | "\r"
 
 A binary string is represented by a token. Binary strings are delimited by
-single quotes and may contain any number of base 64 or whitespace characters.
+single quotes and may contain any number of base 64 or unicode whitespace
+characters.
 
 Here are several examples of binary tokens:
 ```
