@@ -76,7 +76,7 @@ code like this:
 	$firstName: "Hercule"
 	$lastName: "Poirot"
 	$born: <1861-02-25>
-	$died: <1946-08-12>  ! Spoiler Alert: It was suicide.
+	$died: <1946-08-12>  ! Spoiler Alert: It wasn't murder.
 ]($type: /history/detectives/Headstones)
 ```
 
@@ -395,8 +395,6 @@ other numbers map somewhere onto the surface of the sphere.
 >		
 >		$UNDEFINED: "undefined"
 >		
->		$IMAGINARY:  [SIGN | REAL] "i"
->		
 >		$RECTANGULAR:  REAL ", " IMAGINARY
 >		
 >		$POLAR: REAL "e^" ANGLE "i"
@@ -542,7 +540,7 @@ a [Moniker](#Moniker) string which represents the name of a global component in
 the Bali Nebula™.
 
 >		
->		$SYMBOL: "$" <IDENTIFIER> {"-" ORDINAL}
+>		$SYMBOL: "$" <IDENTIFIER>
 
 The _name_ of a variable is the symbol for that variable. Symbols are prefixed
 with the a "$" character. The _variable_ itself is just a token containing the
@@ -716,44 +714,12 @@ and string types, collection types are not atomic and are in fact mutable.
 >		
 >		$collection: "[" sequence "]"
 >		
->		$sequence: catalog | slice | list
+>		$sequence: catalog | list | slice
 
 A sequence is one of three entity types of collection that contain a sequence of
 items, each item being a component. This recursive nature of components is what
 gives BDN. For more details on collection types, see the
 [Collections](#Collections) section.
-
-#### List
-A list entity maintains a sequence of items that are components.
-
->		
->		$list:
->			component {"," component} |
->			EOL <component [NOTE] EOL> |
->			! An empty list.
-
-The components can be listed inline (separated by commas) or on separate lines. If
-the items are on separate lines they may include a trailing note. Here are some
-collections showing examples of lists:
-```
-[ ]  ! An empty list.
-
-[$foo, $bar, $baz]  ! An inline list.
-
-[
-	$red
-	$orange
-	$yellow
-	$green
-	$blue
-	$indigo  ! The forgotten color.
-	$violet
-]  ! A multiline list.
-```
-
-Notice that trailing notes are allowed at the end of a collection and at the
-end of an item within a multiline collection. Also notice that an empty list
-is represented as `[ ]`.
 
 #### Catalog
 A catalog entity maintains a sequence of associations. Associations can be
@@ -787,9 +753,41 @@ Here are some collections showing examples of catalogs:
 ]  ! A multiline catalog.
 ```
 
-Again trailing notes are allowed at the end of a collection and at the end of an
-association within a multiline collection. Notice that an empty catalog is
+Notice that trailing notes are allowed at the end of a collection and at the end
+of an association within a multiline collection. Notice that an empty catalog is
 represented as `[:]` rather than `[ ]` like with an empty list.
+
+#### List
+A list entity maintains a sequence of items that are components.
+
+>		
+>		$list:
+>			component {"," component} |
+>			EOL <component [NOTE] EOL> |
+>			! An empty list.
+
+The components can be listed inline (separated by commas) or on separate lines. If
+the items are on separate lines they may include a trailing note. Here are some
+collections showing examples of lists:
+```
+[ ]  ! An empty list.
+
+[$foo, $bar, $baz]  ! An inline list.
+
+[
+	$red
+	$orange
+	$yellow
+	$green
+	$blue
+	$indigo  ! The forgotten color.
+	$violet
+]  ! A multiline list.
+```
+
+Again trailing notes are allowed at the end of a collection and at the end of an
+item within a multiline collection. Also notice that an empty list is
+represented as `[ ]`.
 
 #### Slice
 A slice entity represents a range of values associated with some implicit or
@@ -1695,6 +1693,41 @@ A fraction is a token fragment that is used to construct other numeric tokens.
 
 Note that a fraction with a value like `.000` is valid since it may be used to
 designate the number of significant digits in a floating point number.
+
+#### IDENTIFIER
+An identifier is a token that is used to represent the name of variables,
+functions, and messages. It is also used as a token fragment for symbols.
+
+>
+>              $IDENTIFIER: LETTER (LETTER | DIGIT)*
+
+Here are a few examples of this token type:
+```
+base32
+
+世界
+
+sum
+
+getSize
+
+EOL
+```
+
+#### IMAGINARY
+An imaginary is a token fragment that is used in numeric token types.
+
+>		$IMAGINARY:  [SIGN | REAL] "i"
+>		
+
+Here are a few examples of this token type:
+```
+i
+
+-i
+
+1.23E45i
+```
 
 #### KEYWORD
 A keyword is a token that is used in the construction of statements and
