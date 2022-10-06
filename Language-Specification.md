@@ -1665,7 +1665,7 @@ This final section documents the rest of the tokens and token fragments that are
 used to define the rules and tokens defined above. It completes the formal
 language specification.
 
-#### DELIMITER
+#### Delimiter
 A delimiter is a token that separates other tokens used during parsing. They are
 listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
@@ -1685,7 +1685,7 @@ fragment for notes, narratives and comments.
 >		
 >		$EOL: "\n"
 
-#### FRACTION
+#### Fraction
 A fraction is a token fragment that is used to construct other numeric tokens.
 
 >		
@@ -1694,7 +1694,7 @@ A fraction is a token fragment that is used to construct other numeric tokens.
 Note that a fraction with a value like `.000` is valid since it may be used to
 designate the number of significant digits in a floating point number.
 
-#### IDENTIFIER
+#### Identifier
 An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
 
@@ -1714,7 +1714,7 @@ getSize
 EOL
 ```
 
-#### IMAGINARY
+#### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
 
 >		$IMAGINARY:  [SIGN | REAL] "i"
@@ -1729,7 +1729,7 @@ i
 1.23E45i
 ```
 
-#### KEYWORD
+#### Keyword
 A keyword is a token that is used in the construction of statements and
 expressions. They are listed in reverse alphabetical order so that the longer of
 two keywords with the same starting characters is matched before the shorter.
@@ -1743,14 +1743,14 @@ two keywords with the same starting characters is matched before the shorter.
 >			"checkout" | "break" | "at" | "as" | "any" | "accept" |
 >			"XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
-#### ORDINAL
+#### Ordinal
 An ordinal is a token fragment that is used to construct other numeric tokens.
 It represents a positive integer so zero is not an ordinal.
 
 >		
 >		$ORDINAL: "1".."9" {"0".."9"}
 
-#### REAL
+#### Real
 A real is a token fragment that is used in various numeric token types. Note
 that this definition of real does **not** include zero but oh well... If you
 are curious why, think about where zero falls on the
@@ -1771,7 +1771,7 @@ are curious why, think about where zero falls on the
 >		
 >		$EXPONENT: "E" [SIGN] ORDINAL
 
-#### RUNE
+#### Rune
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
 
@@ -1786,21 +1786,21 @@ unescaped double quote or an end-of-line character.
 >		
 >		$BASE16: "0".."9" | "a".."f"
 
-#### SIGN
+#### Sign
 A sign is a token fragment that is either a plus sign or minus sign. It is used
 in numeric tokens.
 
 >		
 >		$SIGN: "+" | "-"
 
-#### TAB
+#### Tab
 A tab is a token fragment that is used in the definition of the two multiline
 token types ([comment](#Comment) and [narrative](#Narrative)).
 
 >		
 >		$TAB: "\t"
 
-#### ZERO
+#### Zero
 A zero is a token fragment that is used in numeric token types.
 
 >		
