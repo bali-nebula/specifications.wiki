@@ -713,7 +713,7 @@ and string types, collection types are not atomic and are in fact mutable.
 >		
 >		$collection: "[" sequence "]"
 >		
->		$sequence: catalog | list | slice
+>		$sequence: catalog | list | range
 
 A sequence is one of three entity types of collection that contain a sequence of
 items, each item being a component. This recursive nature of components is what
@@ -788,14 +788,14 @@ Again trailing notes are allowed at the end of a collection and at the end of an
 item within a multiline collection. Also notice that an empty list is
 represented as `[ ]`.
 
-#### Slice
-A slice entity represents a range of values associated with some implicit or
+#### Range
+A range entity represents a range of values associated with some implicit or
 explicit context. Implicit contexts include the unicode runes, integers and
 real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
 
 >		
->		$slice: [value] (".." | "..<" | "<..<" | "<..") [value]
+>		$range: [value] (".." | "..<" | "<..<" | "<..") [value]
 >		
 >		$value: element | string | variable
 >		
@@ -806,14 +806,14 @@ value is retrieved at run-time. The variable itself is just a token containing
 the identifier for the variable which must match a symbol (that is in scope)
 with the same name (minus the leading "$") as the variable.
 
-The connector for the slice determines whether or not the endpoints specified
+The connector for the range determines whether or not the endpoints specified
 are included in the range of values:
  * `..` - Both endpoints are included.
  * `..<` - Only the left endpoint is included.
  * `<..<` - Neither endpoint is included.
  * `<..` - Only the right endpoint is included.
 
-Here are some collections showing example slices:
+Here are some collections showing example ranges:
 ```
 [..]  ! All real numbers.
 
@@ -1444,8 +1444,8 @@ A sequence of index expressions is used to identify the location of an attribute
 within a composite component. The sequence must contain at least one index.
 Index types differ depending on the type of sequence to which the index is
 referring:
- * For a string, list or slice, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, list or slice.
+ * For a string, list or range, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, list or range.
  * For a catalog, the index must be a primitive entity type and must match one
  of the keys in the catalog.
 
