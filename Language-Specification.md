@@ -858,15 +858,15 @@ clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
 
 >		
->		$statement: mainClause [handleClause]
+>		$statement: mainClause [exceptionClause]
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
 
 >		
 >		$mainClause:
->			onClause |
 >			ifClause |
+>			selectClause |
 >			withClause |
 >			whileClause |
 >			continueClause |
@@ -885,21 +885,38 @@ The main clause types provide the majority of the **procedural** aspects of BDN.
 >			evaluateClause
 
 The remainder of this section will focus on the syntax rules for each type of
-clause.
+clause starting with the control clauses followed by the document clauses and
+the messaging clauses.
 
-#### On Clause
-An _on clause_ tells the BVM to evaluate an expression and then execute the
+#### If Clause
+An _if clause_ tells the BVM to execute the statement block if the boolean
+boolean expression is true.
+
+>		
+>		$ifClause: "if" doBlock
+>		
+>		$doBlock: expression "do" "{" statements "}"
+
+An example of this clause type is as follows:
+```
+if size < 0 do {
+	return $less
+}
+```
+
+#### Select Clause
+An _select clause_ tells the BVM to evaluate an expression and then execute the
 statement block associated with the first matching expression in a sequence of
 possible matches.
 
 >		
->		$onClause: "on" expression <"matching" expression "do" block>
+>		$selectClause: "select" expression <"matching" doBlock>
 >		
->		$block: "{" statements "}"
+>		$doBlock: expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
-on color matching $red do {
+select color matching $red do {
 	! Do something red.
 } matching $green do {
 	! Do something green.
@@ -910,42 +927,22 @@ on color matching $red do {
 }
 ```
 
-Notice how the last matching block will match anything and is like a typical
-`else` block in other programming languages.
+Notice how the last matching block will match anything. It is like a typical
+`else` or `default` block in other programming languages.
 
-#### If Clause
-An _if clause_ tells the BVM to execute the statement block associated with the
-first true boolean expression in a sequence of boolean expressions.
-
->		
->		$ifClause: "if" <expression "do" block>
->		
->		$block: "{" statements "}"
-
-An example of this clause type is as follows:
-```
-if size < 0 do {
-	return $less
-} size = 0 do {
-	return $equal
-} size > 0 {
-	return $more
-}
-```
-
-The _on clause_ and _if clause_ types are similar but the if clause checks
-conditions and the on clause matches patterns.
+The _select clause_ and _if clause_ types are similar but the if clause checks
+a condition and the select clause matches patterns.
 
 #### With Clause
 A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 
 >		
->		$withClause: "with" ["each" item "in"] expression "do" block
+>		$withClause: "with" ["each" item "in"] doBlock
 >		
 >		$item: SYMBOL
 >		
->		$block: "{" statements "}"
+>		$doBlock: expression "do" "{" statements "}"
 
 The item from the sequence will often be assigned to a symbol that can be
 referenced in the statement block.
@@ -969,9 +966,9 @@ A _while clause_ tells the BVM to repeatedly execute a statement block while a
 boolean condition is true.
 
 >		
->		$whileClause: "while" expression "do" block
+>		$whileClause: "while" doBlock
 >		
->		$block: "{" statements "}"
+>		$doBlock: expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -1285,28 +1282,28 @@ attribute within a named composite component. Also, when declaring the `$heroine
 variable a **symbol** (with a "$") is used but when accessing its attributes an
 **identifier** (no "$") is used.
 
-#### Handle Clause
-A _handle clause_ is an optional clause following a main clause that tells the
+#### Exception Clause
+A _exception clause_ is an optional clause following a main clause that tells the
 BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 
 >		
->		$handleClause: "handle" exception <"matching" expression "with" block>
+>		$exceptionClause: "on" exception <"matching" doBlock>
 >		
 >		$exception: SYMBOL
 >		
->		$block: "{" statements "}"
+>		$doBlock: expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
-handle $exception matching rangeException with {
+on $exception matching rangeException do {
 	! Handle a range exception.
-} matching typeException with {
+} matching typeException do {
 	! Handle a type exception.
-} matching systemException with {
+} matching systemException do {
 	! Handle a system exception.
-} matching any with {
+} matching any do {
 	! Handle anything else...
 }
 ```
@@ -1737,9 +1734,9 @@ two keywords with the same starting characters is matched before the shorter.
 >		$KEYWORD:
 >			"with" | "while" | "to" | "throw" | "select" | "save" |
 >			"return" | "retrieve" | "reject" | "publish" | "post" |
->			"notarize" | "matching" | "loop" | "level" | "in" | "if" |
->			"handle" | "from" | "each" | "do" | "discard" | "continue" |
->			"checkout" | "break" | "at" | "as" | "any" | "accept" |
+>			"on" | "notarize" | "matching" | "loop" | "level" | "in" |
+>			"if" | "from" | "each" | "do" | "discard" | "continue" |
+>			"checkout" | "break" | "at" | "as" | "accept" |
 >			"XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
 #### Ordinal
