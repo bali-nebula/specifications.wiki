@@ -1014,14 +1014,16 @@ with each item in list do {
 
 #### Return Clause
 A _return clause_ tells the BVM to go to return control back to the calling
-procedure with an optional expression as the result. The calling procedure may
-be a method or function.
+procedure with a expression as the result. The calling procedure may be a
+method or function.
 
 >		
->		$returnClause: "return" [expression]
+>		$returnClause: "return" expression
 
-An example of this clause type is as follows:
+A couple examples of this clause type is as follows:
 ```
+return none  ! There was no result.
+
 return /bali/types/strings/Binary/v1
 ```
 
