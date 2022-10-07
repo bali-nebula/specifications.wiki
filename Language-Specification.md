@@ -947,8 +947,12 @@ represented by an expression and perform a statement block once for each item.
 The item from the sequence will often be assigned to a symbol that can be
 referenced in the statement block.
 
-An example of this clause type is as follows:
+A couple examples of this clause type are as follows:
 ```
+with stack do {
+	list.addItem(stack.removeItem())
+}
+
 with each $index in [1..size] do {
 	if list[index] = $violet do {
 		return index
