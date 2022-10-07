@@ -893,9 +893,7 @@ An _if clause_ tells the BVM to execute the statement block if the boolean
 boolean expression is true.
 
 >		
->		$ifClause: "if" doBlock
->		
->		$doBlock: expression "do" "{" statements "}"
+>		$ifClause: "if" expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -910,9 +908,7 @@ statement block associated with the first matching expression in a sequence of
 possible matches.
 
 >		
->		$selectClause: "select" expression <"matching" doBlock>
->		
->		$doBlock: expression "do" "{" statements "}"
+>		$selectClause: "select" expression <"matching" expression "do" "{" statements "}">
 
 An example of this clause type is as follows:
 ```
@@ -938,11 +934,9 @@ A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 
 >		
->		$withClause: "with" ["each" item "in"] doBlock
+>		$withClause: "with" ["each" item "in"] expression "do" "{" statements "}"
 >		
 >		$item: SYMBOL
->		
->		$doBlock: expression "do" "{" statements "}"
 
 The item from the sequence will often be assigned to a symbol that can be
 referenced in the statement block.
@@ -970,9 +964,7 @@ A _while clause_ tells the BVM to repeatedly execute a statement block while a
 boolean condition is true.
 
 >		
->		$whileClause: "while" doBlock
->		
->		$doBlock: expression "do" "{" statements "}"
+>		$whileClause: "while" expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -1035,9 +1027,9 @@ return /bali/types/strings/Binary/v1
 
 #### Throw Clause
 A _throw clause_ tells the BVM to walk the exception handler stack for this
-clause and all calling clauses for a handler clause that matches the type of an
-expression. If a matching handler clause is found the BVM transfers control to
-the first statement in that handler block.
+clause and all calling clauses for an exception clause that matches the type of
+an expression. If a matching exception clause is found the BVM transfers control
+to the first statement in that exception block.
 
 >		
 >		$throwClause: "throw" expression
@@ -1293,11 +1285,9 @@ the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 
 >		
->		$exceptionClause: "on" exception <"matching" doBlock>
+>		$exceptionClause: "on" exception <"matching" expression "do" "{" statements "}">
 >		
 >		$exception: SYMBOL
->		
->		$doBlock: expression "do" "{" statements "}"
 
 An example of this clause type is as follows:
 ```
