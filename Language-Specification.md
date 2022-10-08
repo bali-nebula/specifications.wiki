@@ -1308,8 +1308,8 @@ some simple processing to determine the value.
 >		
 >		$expression:
 >			component |
->			variable |
 >			functionExpression |
+>			variable |
 >			precedenceExpression |
 >			dereferenceExpression |
 >			messageExpression |
