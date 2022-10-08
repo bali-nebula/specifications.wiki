@@ -932,24 +932,20 @@ A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 
 >		
->		$withClause: "with" ["each" item "in"] expression "do" "{" statements "}"
+>		$withClause: "with" "each" item "in" expression "do" "{" statements "}"
 >		
 >		$item: SYMBOL
 
-The item from the sequence will often be assigned to a symbol that can be
-referenced in the statement block.
+The item from the sequence will be assigned to a symbol that can be referenced
+in the statement block.
 
-A couple examples of this clause type are as follows:
+An example of this clause type is as follows:
 ```
-with stack do {
-	list.addItem(stack.removeItem())
-}
-
-with each $index in [1..size] do {
-	if list[index] = $violet do {
-		return index
+with each $item in list do {
+	if item = $violet do {
+		return item
 	}
-	return 0
+	return none
 }
 ```
 
