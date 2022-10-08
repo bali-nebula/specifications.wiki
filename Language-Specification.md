@@ -41,9 +41,7 @@ here is the definition of the notation itself, in homage to
 >		
 >		$production: SYMBOL ":" rule
 >		
->		$rule: term {"|" term}
->		
->		$term: <factor>
+>		$rule: <factor> {"|" <factor>}
 >		
 >		$factor:
 >			CATAGORY               |
