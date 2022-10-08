@@ -1042,10 +1042,10 @@ throw typeException
 #### Save Clause
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
-which is assigned to an optional recipient variable or attribute.
+which is assigned to the recipient variable or attribute.
 
 >		
->		$saveClause: "save" expression ["as" recipient]
+>		$saveClause: "save" expression "as" recipient
 >		
 >		$recipient: name | attribute
 >		
@@ -1071,9 +1071,11 @@ referring:
  * For a catalog, the index must be a primitive entity type and must match one
  of the keys in the catalog.
 
-An example of this clause type is as follows:
+A couple of examples of this clause type are as follows:
 ```
 save draft as $citation
+
+save drafts[current] as citations[current]
 ```
 
 #### Discard Clause
