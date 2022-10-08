@@ -17,7 +17,7 @@ This language specification is organized by entity type. Each section provides
 a formal definition of the syntax rules for each entity type (or regular
 expressions for each token type) as well as an informal description along with
 some simple examples.
- * [Commentary](#Commentary)
+ * [Annotations](#Annotations)
  * [Components](#Components)
  * [Elements](#Elements)
  * [Strings](#Strings)
@@ -80,20 +80,20 @@ code like this:
 ]($type: /history/detectives/Headstones)
 ```
 
-### Commentary
-The above examples introduce the concept of commentary. All commentary is
+### Annotations
+The above examples introduce the concept of annotations. All annotations are
 represented as tokens that begin with a "!" character, reminiscent of the ⚠
 symbol to get your attention.
 
 >		
->		$commentary: NOTE | COMMENT
+>		$annotation: NOTE | COMMENT
 
-Commentary is like comments in other programming languages except that it is
-**not** ignored. All commentary is accessible at run-time and is preserved
+Annotations are like comments in other programming languages except that it is
+**not** ignored. All annotations are accessible at run-time and is preserved
 during parsing and formatting round-trip processing of documents.
 
 #### Note
-A note is a type of commentary that is represented by a token. A note begins
+A note is a type of annotation that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 
 >		
@@ -110,7 +110,7 @@ Here is another example of a note:
 [Why tau?](https://tauday.com/tau-manifesto)
 
 #### Comment
-A comment is a more complex type of commentary that is also represented by a
+A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 
 >		
@@ -844,11 +844,11 @@ algorithms.
 >		
 >		$statements:
 >			statement {";" statement} |
->			EOL {(commentary | statement) EOL} |
+>			EOL {(annotation | statement) EOL} |
 >			! An empty procedure.
 
 Statements can be listed inline (separated by semicolons) or on separate lines.
-When statements are on separate lines, additional commentary may be included.
+When statements are on separate lines, additional annotations may be included.
 
 #### Statement
 A statement describes an action to be performed by the Bali Virtual Machine™
