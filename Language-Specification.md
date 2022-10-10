@@ -97,7 +97,6 @@ code like this:
 The above examples introduce the concept of annotations. All annotations are
 represented as tokens that begin with a "!" character, reminiscent of the ⚠
 symbol to get your attention.
-
 >		
 >		$annotation: NOTE | COMMENT
 
@@ -108,7 +107,6 @@ during parsing and formatting round-trip processing of documents.
 #### Note
 A note is a type of annotation that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
-
 >		
 >		$NOTE: "! " {~EOL}
 
@@ -125,7 +123,6 @@ Here is another example of a note:
 #### Comment
 A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
-
 >		
 >		$COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"
 
@@ -180,7 +177,6 @@ The UTF-8 encoded source code for a component may be stored in a POSIX compliant
 file. The POSIX standard requires that the last character in the file be an
 end-of-line character (EOL). Hence, the syntax rule for a document includes the
 trailing EOL.
-
 >		
 >		$document: component EOL EOF
 
@@ -191,7 +187,6 @@ EOL character.
 #### Component
 Each component must have a main entity that defines the state of the component.
 It may also have a context that is used to parameterize the state.
-
 >		
 >		$component: entity [context]
 
@@ -208,7 +203,6 @@ Here are several simple examples of components with and without contexts:
 The context of a component provides a sequence of parameters that constrain the
 entity in some way. In other languages this is referred to as a parameterized
 type or simply as supporting "generics".
-
 >		
 >		$context: "(" parameters ")"
 >		
@@ -243,7 +237,6 @@ Here are some example contexts:
 
 #### Entity
 The entity for a component must be one of four kinds of types:
-
 >		
 >		$entity: element | string | collection | procedure
 
@@ -289,7 +282,6 @@ true  ! This is an element.
 
 ### Elements
 Each type of element entity is truly atomic and immutable.
-
 >		
 >		$element:
 >			ANGLE | BOOLEAN | DURATION | MOMENT | NUMBER | PATTERN |
@@ -300,7 +292,6 @@ An angle element represents a mathematical angle measured in radians and
 **normalized** to the range `[0..<τ]` where τ is equal to 2π. If this looks
 strange to you see the [Tau Manifesto](https://tauday.com/tau-manifesto) for a
 fun and thought provoking read.
-
 >		
 >		$ANGLE: "~" (REAL | ZERO)
 
@@ -323,14 +314,12 @@ The last two examples have the same value of zero due to the normalization.
 
 #### Boolean
 A boolean element represents the standard boolean values `true` and `false`.
-
 >		
 >		$BOOLEAN: "false" | "true"
 
 #### Duration
 A duration element represents a positive or negative duration of time. It is
 independent of location and of any particular date in time.
-
 >		
 >		$DURATION: "~" [SIGN] "P" (WEEKS | DATES [TIMES])
 >		
@@ -363,7 +352,6 @@ Here are several examples of duration tokens:
 A moment element on the other hand represents a particular moment in time with
 respect to Greenwich, England. It can be parameterized to refer to a different
 location by appending the appropriate context.
-
 >		
 >		$MOMENT: "<" YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
 >		
@@ -400,7 +388,6 @@ which has a single _zero_ value at the south pole and a single _infinite_ value
 at the north pole. The values `1`, `i`, `-1`, and `-i` are arranged evenly
 counter-clockwise (looking downward) around the equator of the sphere. All
 other numbers map somewhere onto the surface of the sphere.
-
 >		
 >		$NUMBER: IMAGINARY | REAL | ZERO | INFINITY | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
 >		
@@ -503,7 +490,6 @@ infinity
 A pattern element represents a
 [regular expression](https://github.com/google/re2/wiki/Syntax) that can be used
 to match the text string patterns in other elements.
-
 >		
 >		$PATTERN: NONE | REGEX | ANY
 >		
@@ -516,14 +502,12 @@ to match the text string patterns in other elements.
 #### Percentage
 A percentage element represents the standard meaning of a percentage using the
 standard notation.
-
 >		
 >		$PERCENTAGE: (REAL | ZERO) "%"
 
 #### Probability
 A probability element represents the standard mathematical meaning of a
 probability in the range `[0..1]`.
-
 >		
 >		$PROBABILITY: FRACTION | ONE
 >		
@@ -533,7 +517,6 @@ probability in the range `[0..1]`.
 A resource element represents a universal resource identifier
 [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used to
 refer to and access anything on the web.
-
 >		
 >		$RESOURCE: "<" SCHEME ":" ["//" AUTHORITY] "/" PATH ["?" QUERY] ["#" FRAGMENT] ">"
 >		
@@ -551,7 +534,6 @@ refer to and access anything on the web.
 A symbol element represents the name of a local component value as compared with
 a [Moniker](#Moniker) string which represents the name of a global component in
 the Bali Nebula™.
-
 >		
 >		$SYMBOL: "$" <IDENTIFIER>
 
@@ -571,7 +553,6 @@ A tag element represents a unique random identifier that is guaranteed to be
 unique within a sample space that is much smaller than the square root of the
 number of tags with the same number of bytes. This eliminates the need for a
 central service to generate unique identifiers.
-
 >		
 >		$TAG: "#" <BASE32>
 >		
@@ -585,7 +566,6 @@ words occurring.
 Each type of string entity is made up of a sequence of more basic values that is
 treated as a single entity. Strings are immutable but their values may be
 iterated over.
-
 >		
 >		$string: BINARY | MONIKER | NARRATIVE | QUOTE | VERSION
 
@@ -599,7 +579,6 @@ Each string type supports the methods defined for all sequential, indexed types:
 #### Binary
 A binary string represents a sequence of bytes that have been encoded using base
 2, 16, 32, or 64 encoding.
-
 >		
 >		$BINARY: "'" {BASE64 | SPACE | EOL} "'"
 >		
@@ -628,7 +607,6 @@ s7e7v8PHy8/T19vf4+fr7/P3+/w
 #### Moniker
 A moniker string represents a sequence of names in the global name space for
 components residing in the Bali Nebula™.
-
 >		
 >		$MONIKER: <"/" NAME>
 >		
@@ -653,7 +631,6 @@ Here are a few examples of moniker tokens:
 A narrative string represents a sequence of unicode characters spanning multiple
 lines. It is useful for capturing a narrative without having to escape special
 characters like quotes and end-of-line markers.
-
 >		
 >		$NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {SPACE} '<"'
 
@@ -685,7 +662,6 @@ at run-time.
 A quoted string represents a sequence of unicode characters (runes) within a
 pair of double quotes. It is useful for capturing information about things that
 doesn't take up more than one line.
-
 >		
 >		$QUOTE: '"' {RUNE} '"'
 
@@ -701,7 +677,6 @@ Here are a few examples of quote tokens:
 #### Version
 A version string represents a sequence of ordinal numbers that specify the
 different version levels for a version number.
-
 >		
 >		$VERSION: "v" ORDINAL {"." ORDINAL}
 
@@ -722,7 +697,6 @@ v3.16.5
 Collection types are mutable sequential types maintaining a sequence of elements
 or components. A collection entity maintains a sequence of items. Unlike element
 and string types, collection types are not atomic and are in fact mutable.
-
 >		
 >		$collection: "[" sequence "]"
 >		
@@ -737,7 +711,6 @@ gives BDN. For more details on collection types, see the
 A catalog entity maintains a sequence of associations. Associations can be
 listed inline (separated by commas) or on separate lines. If the associations
 are on separate lines they may each include a trailing note.
-
 >		
 >		$catalog:
 >			association {"," association} |
@@ -771,7 +744,6 @@ represented as `[:]` rather than `[ ]` like with an empty list.
 
 #### List
 A list entity maintains a sequence of items that are components.
-
 >		
 >		$list:
 >			component {"," component} |
@@ -806,7 +778,6 @@ A range entity represents a range of values associated with some implicit or
 explicit context. Implicit contexts include the unicode runes, integers and
 real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
-
 >		
 >		$range: [value] (".." | "..<" | "<..<" | "<..") [value]
 >		
@@ -851,7 +822,6 @@ sequential and indexed types:
 A procedure entity consists of a block of statements that implements an algorithm
 for performing tasks. Statements can be nested to implement more complex
 algorithms.
-
 >		
 >		$procedure: "{" statements "}"
 >		
@@ -869,13 +839,11 @@ A statement describes an action to be performed by the Bali Virtual Machine™
 defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
-
 >		
 >		$statement: mainClause [exceptionClause]
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
-
 >		
 >		$mainClause:
 >			ifClause |
@@ -904,7 +872,6 @@ the messaging clauses.
 #### If Clause
 An _if clause_ tells the BVM to execute the statement block if the boolean
 boolean expression is true.
-
 >		
 >		$ifClause: "if" expression "do" "{" statements "}"
 
@@ -919,7 +886,6 @@ if size < 0 do {
 An _select clause_ tells the BVM to evaluate an expression and then execute the
 statement block associated with the first matching expression in a sequence of
 possible matches.
-
 >		
 >		$selectClause: "select" expression <"matching" expression "do" "{" statements "}">
 
@@ -945,7 +911,6 @@ a condition and the select clause matches patterns.
 #### With Clause
 A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
-
 >		
 >		$withClause: "with" "each" item "in" expression "do" "{" statements "}"
 >		
@@ -971,7 +936,6 @@ more intuitive and easier to read.
 #### While Clause
 A _while clause_ tells the BVM to repeatedly execute a statement block while a
 boolean condition is true.
-
 >		
 >		$whileClause: "while" expression "do" "{" statements "}"
 
@@ -987,7 +951,6 @@ while index < set.getSize() do {
 A _continue clause_ tells the BVM to go back to the start of the first statement
 in the enclosing _with clause_ or _while clause_ statement block. It essentially
 starts the next iteration of the enclosing loop.
-
 >		
 >		$continueClause: "continue" "loop"
 
@@ -1008,7 +971,6 @@ return true  ! All values are the same.
 A _break clause_ tells the BVM to go to the first statement following the
 enclosing _with clause_ or _while clause_ statement block. It essentially exits
 out of the enclosing loop.
-
 >		
 >		$breakClause: "break" "loop"
 
@@ -1025,7 +987,6 @@ with each item in list do {
 A _return clause_ tells the BVM to go to return control back to the calling
 procedure with a expression as the result. The calling procedure may be a
 method or function.
-
 >		
 >		$returnClause: "return" expression
 
@@ -1041,7 +1002,6 @@ A _throw clause_ tells the BVM to walk the exception handler stack for this
 clause and all calling clauses for an exception clause that matches the type of
 an expression. If a matching exception clause is found the BVM transfers control
 to the first statement in that exception block.
-
 >		
 >		$throwClause: "throw" expression
 
@@ -1054,7 +1014,6 @@ throw typeException
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
 which is assigned to the recipient variable or attribute.
-
 >		
 >		$saveClause: "save" expression "as" recipient
 >		
@@ -1092,7 +1051,6 @@ save drafts[current] as citations[current]
 #### Discard Clause
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
 document from the Bali Nebula™ associated with the resulting citation.
-
 >		
 >		$discardClause: "discard" expression
 
@@ -1105,7 +1063,6 @@ discard $citation  ! The citation was to a draft document.
 A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
 the resulting draft document, and save it permanently in the Bali Nebula™ as a
 signed document associated with a global moniker expression.
-
 >		
 >		$notarizeClause: "notarize" expression "as" expression
 
@@ -1119,7 +1076,6 @@ A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
 signed document in the Bali Nebula™, checkout a new draft version of that
 document, assign the draft version of the document to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
-
 >		
 >		$checkoutClause: "checkout" recipient ["at" "level" expression] "from" expression
 >		
@@ -1148,7 +1104,6 @@ Notice that there is never a value of 0 in a version level.
 A _publish clause_ tells the BVM to evaluate an expression and publish it as a
 global event to the Bali Nebula™. Other processes that are interested in that
 type of event will be notified asynchronously of its occurrence.
-
 >		
 >		$publishClause: "publish" expression
 
@@ -1165,7 +1120,6 @@ publish [
 A _post clause_ tells the BVM to evaluate an expression and post it as a message
 to a shared message bag in the Bali Nebula™ referred to by another expression.
 Other processes can then retrieve the message from the same bag.
-
 >		
 >		$postClause: "post" expression "to" expression
 
@@ -1189,7 +1143,6 @@ rejects the message. If the message is accepted it is removed permanently from
 the message bag, otherwise the lease expires and the message is available to
 other processes that want to retrieve it. This messaging model is derived from
 the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
-
 >		
 >		$retrieveClause: "retrieve" recipient "from" expression
 >		
@@ -1212,7 +1165,6 @@ retrieve $message from /acme/orders/new
 An _accept clause_ tells the BVM that the calling process has has successfully
 handled a message it retrieved from a shared message bag in the Bali Nebula™.
 This causes the message to be removed permanently from the shared bag.
-
 >		
 >		$acceptClause: "accept" expression
 
@@ -1226,7 +1178,6 @@ A _reject clause_ tells the BVM that the calling process was unable to handle a
 message it retrieved from a shared message bag in the Bali Nebula™. This causes
 the lease on the message to expire and the message to be available to other
 processes for retrieval.
-
 >		
 >		$rejectClause: "reject" expression
 
@@ -1238,7 +1189,6 @@ reject message
 #### Evaluate Clause
 An _evaluate clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
-
 >		
 >		$evaluateClause: [recipient (":=" | "+=" | "-=" | "*=" | "/=")] expression
 
@@ -1256,7 +1206,6 @@ operators are always used for arithmetic.
 The recipient of an assignment can be either the name of a variable or an
 indexed attribute within a named composite component. If the latter, the
 attribute of the composite component is updated in place by the assignment.
-
 >		
 >		$recipient: name | attribute
 >		
@@ -1296,7 +1245,6 @@ A _exception clause_ is an optional clause following a main clause that tells th
 BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
-
 >		
 >		$exceptionClause: "on" exception <"matching" expression "do" "{" statements "}">
 >		
@@ -1319,7 +1267,6 @@ on $exception matching rangeException do {
 An expression is a fundamental building block for many of the statements defined
 above. Each expression type returns a value at run-time usually after completing
 some simple processing to determine the value.
-
 >		
 >		$expression:
 >			component |
@@ -1352,7 +1299,6 @@ The value of the variable is returned when a variable is used in an expression.
 #### Function Expression
 A function expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
-
 >		
 >		$functionExpression: function "(" [arguments] ")"
 >		
@@ -1380,7 +1326,6 @@ setAttribute(composite, key, value)
 When the default precedence ordering and associativity of the expression types
 listed above is not what is required, an explicit precedence can be stated by
 embedding it in round brackets.
-
 >		
 >		$precedenceExpression: "(" expression ")"
 
@@ -1396,7 +1341,6 @@ x * (y + z)
 #### Dereference Expression
 When the result of an expression references something else, it can be
 dereferenced by prepending an "@" to the expression.
-
 >		
 >		$dereferenceExpression: "@" expression
 
@@ -1417,7 +1361,6 @@ component that receives the message then executes the method with the same name
 defined in the component"s type definition. The result of the method execution
 is returned as the result of the expression. If the message is sent
 asynchronously no result is returned.
-
 >		
 >		$messageExpression: expression ("." | "<-") message "(" [arguments] ")"
 >		
@@ -1441,7 +1384,6 @@ catalog.setValue(key, value)
 #### Attribute Expression
 Sequential components like strings and collections have attributes that can be
 retrieved via implicit or explicit indices.
-
 >		
 >		$attributeExpression: expression "[" indices "]"
 >		
@@ -1471,7 +1413,6 @@ customers[175, $firstName]
 #### Chain Expression
 Sequential components can be chained together to form longer sequences using the
 chain operator.
-
 >		
 >		$chainExpression: expression "&" expression
 
@@ -1489,7 +1430,6 @@ existingCustomers & newCustomers
 #### Power Expression
 The mathematical operation of raising a base number to an exponential power is
 performed using a power operator.
-
 >		
 >		$powerExpression: expression "^" expression
 
@@ -1510,7 +1450,6 @@ e^x
 
 #### Inversion Expression
 BDN provides three different inversion operators.
-
 >		
 >		$inversionExpression: ("-" | "/" | "*") expression
 
@@ -1530,7 +1469,6 @@ Here are a few examples of inversion expressions:
 
 #### Arithmetic Expression
 The standard arithmetic operations are supported using arithmetic operators.
-
 >		
 >		$arithmeticExpression: expression ("*" | "/" | "//" | "+" | "-") expression
 
@@ -1563,7 +1501,6 @@ value // base
 
 #### Magnitude Expression
 The mathematical norm of a complex number is often known as its _magnitude_.
-
 >		
 >		$magnitudeExpression: "|" expression "|"
 
@@ -1581,7 +1518,6 @@ Here are a few examples of magnitude expressions:
 
 #### Comparison Expression
 There are several ways to compare two expressions using a comparison operator.
-
 >		
 >		$comparisonExpression: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 
@@ -1610,7 +1546,6 @@ string MATCHES pattern
 
 #### Complement Expression
 A logical complement of an expression is supported using the complement operator.
-
 >		
 >		$complementExpression: "NOT" expression
 
@@ -1627,7 +1562,6 @@ NOT aProbability
 
 #### Logical Expression
 The standard logic operations are supported using logical operators.
-
 >		
 >		$logicalExpression: expression ("AND" | "SANS" | "XOR" | "OR") expression
 
@@ -1643,7 +1577,6 @@ operation is equivalent to `(a SANS b) OR (b SANS a)`.
 #### Default Expression
 The ability to specify a default value for an expression is supported using the
 default operator.
-
 >		
 >		$defaultExpression: expression "?" expression
 
@@ -1672,7 +1605,6 @@ language specification.
 A delimiter is a token that separates other tokens used during parsing. They are
 listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
-
 >		
 >		$DELIMITER: 
 >			"}" | "|" | "{" | "^" | "]" | "[" | "@" | "?" | ">" | "=" |
@@ -1684,13 +1616,11 @@ starting characters is matched before the shorter.
 An end-of-line character is a token that is used for separating multiline
 parameters, associations, components, and statements. It is also used as a token
 fragment for notes, narratives and comments.
-
 >		
 >		$EOL: "\n"
 
 #### Fraction
 A fraction is a token fragment that is used to construct other numeric tokens.
-
 >		
 >		$FRACTION: "." <"0".."9">
 
@@ -1700,7 +1630,6 @@ designate the number of significant digits in a floating point number.
 #### Identifier
 An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
-
 >		
 >		$IDENTIFIER: LETTER {LETTER | DIGIT}
 
@@ -1719,7 +1648,6 @@ EOL
 
 #### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
-
 >		
 >		$IMAGINARY:  [SIGN | REAL] "i"
 
@@ -1736,7 +1664,6 @@ i
 A keyword is a token that is used in the construction of statements and
 expressions. They are listed in reverse alphabetical order so that the longer of
 two keywords with the same starting characters is matched before the shorter.
-
 >		
 >		$KEYWORD:
 >			"with" | "while" | "to" | "throw" | "select" | "save" |
@@ -1749,7 +1676,6 @@ two keywords with the same starting characters is matched before the shorter.
 #### Ordinal
 An ordinal is a token fragment that is used to construct other numeric tokens.
 It represents a positive integer so zero is not an ordinal.
-
 >		
 >		$ORDINAL: "1".."9" {"0".."9"}
 
@@ -1758,7 +1684,6 @@ A real is a token fragment that is used in various numeric token types. Note
 that this definition of real does **not** include zero but oh well... If you
 are curious why, think about where zero falls on the
 [Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere).
-
 >		
 >		$REAL: [SIGN] (E | PI | PHI | TAU | SCALAR)
 >		
@@ -1777,7 +1702,6 @@ are curious why, think about where zero falls on the
 #### Rune
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
-
 >		
 >		$RUNE: ESCAPE | ~EOL)
 >		
@@ -1792,20 +1716,17 @@ unescaped double quote or an end-of-line character.
 #### Sign
 A sign is a token fragment that is either a plus sign or minus sign. It is used
 in numeric tokens.
-
 >		
 >		$SIGN: "+" | "-"
 
 #### Space
 A space is a token fragment that is used in the definition of the two multiline
 token types ([comment](#Comment) and [narrative](#Narrative)).
-
 >		
 >		$SPACE: " "
 
 #### Zero
 A zero is a token fragment that is used in numeric token types.
-
 >		
 >		$ZERO: "0"
 
