@@ -1703,7 +1703,7 @@ are curious why, think about where zero falls on the
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
 >		
->		$RUNE: ESCAPE | ~EOL)
+>		$RUNE: ESCAPE | ~EOL
 >		
 >		$ESCAPE: '\' ('\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '"' | "'" | UNICODE)
 >		
