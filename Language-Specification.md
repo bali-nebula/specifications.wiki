@@ -27,7 +27,16 @@ some simple examples.
  * [Etc.](#Etc)
 
 #### Conventions
-There are only a few notational conventions to be aware of when reading this
+We assume the following to be true:
+ * Carriage returns (`"\r"`s) are a waste of space.
+ * Tabs (`"\t"`s) are confusing and have nonstandard widths which complicates
+ formatting.
+
+Neither are allowed as "whitespace" characters in Bali Document Notation™. In
+fact, the only allowed whitespace characters are the space (`" "`) and end-of-line
+(`"\n"`s) characters. It's simple and consistent.
+
+There are only a couple of notational conventions to be aware of when reading this
 document.
 
 All rule definitions and token regular expressions for the language grammar will
@@ -39,9 +48,9 @@ here is the definition of the notation itself, in homage to
 >		
 >		$syntax: <production>
 >		
->		$production: SYMBOL ":" rule
+>		$production: SYMBOL ":" rule [NOTE] <EOL>
 >		
->		$rule: <factor> {"|" <factor>}
+>		$rule: <factor> {"|" [[NOTE] EOL] <factor>}
 >		
 >		$factor:
 >			CATAGORY               |
@@ -55,11 +64,17 @@ here is the definition of the notation itself, in homage to
 >		
 >		$literal: "'" <~"'"> "'" | '"' <~'"'> '"'
 >		
->		$CATAGORY: "LETTER" | "DIGIT" | "WHITESPACE"  ! The Unicode codepoint catagory.
+>		$SYMBOL: "$" IDENTIFIER
 >		
 >		$IDENTIFIER: LETTER {LETTER | DIGIT}
 >		
->		$SYMBOL: "$" IDENTIFIER
+>		$CATAGORY: "LETTER" | "DIGIT"  ! The Unicode code points catagories L and N.
+>		
+>		$NOTE: "! " {~EOL}
+>		
+>		$EOL: "\n"
+>		
+>		$SPACE: " "  ! All spaces are ignored.
 
 The rule names are in **lowerCamelCase** and the token names are in
 **UPPERCASE**. As with BDN a rule or token name being defined has a "$"
@@ -112,7 +127,7 @@ A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 
 >		
->		$COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {TAB} "<!"
+>		$COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"
 
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
@@ -586,7 +601,7 @@ A binary string represents a sequence of bytes that have been encoded using base
 2, 16, 32, or 64 encoding.
 
 >		
->		$BINARY: "'" {BASE64 | WHITESPACE} "'"
+>		$BINARY: "'" {BASE64 | SPACE | EOL} "'"
 >		
 >		$BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
@@ -640,7 +655,7 @@ lines. It is useful for capturing a narrative without having to escape special
 characters like quotes and end-of-line markers.
 
 >		
->		$NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {TAB} '<"'
+>		$NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {SPACE} '<"'
 
 A narrative string is represented by a token. Each narrative is delimited by
 double quotes and spans multiple lines. Narratives can embed other narratives.
@@ -1687,7 +1702,7 @@ An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
 
 >		
->		$IDENTIFIER: LETTER (LETTER | DIGIT)*
+>		$IDENTIFIER: LETTER {LETTER | DIGIT}
 
 Here are a few examples of this token type:
 ```
@@ -1764,7 +1779,7 @@ A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
 
 >		
->		$RUNE: ESCAPE | ~("\r" | "\n")
+>		$RUNE: ESCAPE | ~EOL)
 >		
 >		$ESCAPE: '\' ('\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '"' | "'" | UNICODE)
 >		
@@ -1781,12 +1796,12 @@ in numeric tokens.
 >		
 >		$SIGN: "+" | "-"
 
-#### Tab
-A tab is a token fragment that is used in the definition of the two multiline
+#### Space
+A space is a token fragment that is used in the definition of the two multiline
 token types ([comment](#Comment) and [narrative](#Narrative)).
 
 >		
->		$TAB: "\t"
+>		$SPACE: " "
 
 #### Zero
 A zero is a token fragment that is used in numeric token types.
