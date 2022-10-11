@@ -323,13 +323,13 @@ independent of location and of any particular date in time.
 >     
 >     $DURATION: "~" [SIGN] "P" (WEEKS | DATES [TIMES])
 >     
->     $WEEKS: TSPAN "W"
+>     $WEEKS: TIMESPAN "W"
 >     
->     $DATES: [TSPAN "Y"] [TSPAN "M"] [TSPAN "D"]
+>     $DATES: [TIMESPAN "Y"] [TIMESPAN "M"] [TIMESPAN "D"]
 >     
->     $TIMES: "T" [TSPAN "H"] [TSPAN "M"] [TSPAN "S"]
+>     $TIMES: "T" [TIMESPAN "H"] [TIMESPAN "M"] [TIMESPAN "S"]
 >     
->     $TSPAN: ZERO | ORDINAL [FRACTION]
+>     $TIMESPAN: ZERO | ORDINAL [FRACTION]
 
 A duration element is represented by a token. All durations begin with a "~"
 character followed by an optional sign and then a timespan of weeks, or a
