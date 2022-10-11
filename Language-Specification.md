@@ -1355,14 +1355,14 @@ Here are a few examples of dereferencing expressions:
 
 #### Message Expression
 A message can be sent either synchronously (with a "." operator) or
-asynchronously (with a "<-" operator) to the result of an expression. The
+asynchronously (with a "<~" operator) to the result of an expression. The
 message may include arguments which are passed along with the message.  The
 component that receives the message then executes the method with the same name
 defined in the component"s type definition. The result of the method execution
 is returned as the result of the expression. If the message is sent
 asynchronously no result is returned.
 >     
->     $messageExpression: expression ("." | "<-") message "(" [arguments] ")"
+>     $messageExpression: expression ("." | "<~") message "(" [arguments] ")"
 >     
 >     $message: IDENTIFIER
 >     
@@ -1376,7 +1376,7 @@ Here are a few examples of message expressions:
 ```
 binary.getSize()
 
-list<-addItem(item)
+list<~addItem(item)
 
 catalog.setValue(key, value)
 ```
@@ -1608,7 +1608,7 @@ starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
 >         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?" | ">" | "=" |
->         "<..<" | "<.." | "<-" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
+>         "<..<" | "<.." | "<~" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
 >         "..<" | ".." | "." | "-=" | "-" | "," | "+=" | "+" | "*=" | "*" |
 >         ")" | "(" | "&"
 
