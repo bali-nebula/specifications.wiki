@@ -535,7 +535,7 @@ A symbol element represents the name of a local component value as compared with
 a [Moniker](#Moniker) string which represents the name of a global component in
 the Bali Nebula™.
 >     
->     $SYMBOL: "$" <IDENTIFIER>
+>     $SYMBOL: "$" IDENTIFIER
 
 The _name_ of a variable is the symbol for that variable. Symbols are prefixed
 with the a "$" character. The _variable_ itself is just a token containing the
