@@ -392,10 +392,6 @@ other numbers map somewhere onto the surface of the sphere.
 >     
 >     $NUMBER: IMAGINARY | REAL | ZERO | INFINITY | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
 >     
->     $INFINITY: "infinity" | "∞"
->     
->     $UNDEFINED: "undefined"
->     
 >     $RECTANGULAR:  REAL ", " IMAGINARY
 >     
 >     $POLAR: REAL "e^" ANGLE "i"
@@ -1661,6 +1657,11 @@ i
 1.23E45i
 ```
 
+#### Infinity
+An infinite value is a token fragment that is used in numeric token types.
+>     
+>     $INFINITY: "infinity" | "∞"
+
 #### Keyword
 A keyword is a token that is used in the construction of statements and
 expressions. They are listed in reverse alphabetical order so that the longer of
@@ -1725,6 +1726,11 @@ A space is a token fragment that is used in the definition of the two multiline
 token types ([comment](#Comment) and [narrative](#Narrative)).
 >     
 >     $SPACE: " "
+
+#### Undefined
+An undefined value is a token fragment that is used in numeric token types.
+>     
+>     $UNDEFINED: "undefined"
 
 #### Zero
 A zero is a token fragment that is used in numeric token types.
