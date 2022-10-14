@@ -1591,12 +1591,13 @@ entire expression is the default expression:
  * probability: `.0`
  * quote: `""`
 
-The default operator results in a call to the intrinsic function `default(first, second)`
+The default operator results in a call to the intrinsic function
+`default(first, second)`
 
 ### Etc.
-This final section documents the rest of the tokens and token fragments that are
-used to define the rules and tokens defined above. It completes the formal
-language specification.
+This final section documents the rest of the token fragments that are used to
+define the rules and tokens defined above. It completes the formal language
+specification.
 
 #### Delimiter
 A delimiter is a token that separates other tokens used during parsing. They are
