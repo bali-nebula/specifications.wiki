@@ -70,7 +70,7 @@ here is the definition of the notation itself, in homage to
 >     
 >     $CATAGORY: "LETTER" | "DIGIT"  ! The Unicode code points catagories L and N.
 >     
->     $NOTE: "! " {~EOL}
+>     $NOTE: "! " <~EOL>
 >     
 >     $EOL: "\n"
 >     
@@ -108,7 +108,7 @@ during parsing and formatting round-trip processing of documents.
 A note is a type of annotation that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 >     
->     $NOTE: "! " {~EOL}
+>     $NOTE: "! " <~EOL>
 
 A space is required between the exclamation mark and the first character of the
 actual note. This enhances readablility and promotes consistency.
@@ -186,9 +186,10 @@ EOL character.
 
 #### Component
 Each component must have a main entity that defines the state of the component.
-It may also have a context that is used to parameterize the state.
+It may also have a context that is used to parameterize the state, as well as an
+optional note if the component is followed by an EOL marker.
 >     
->     $component: entity [context]
+>     $component: entity [context] [NOTE]
 
 Here are several simple examples of components with and without contexts:
 ```
@@ -207,7 +208,7 @@ type or simply as supporting "generics".
 >     $context: "(" parameters ")"
 >     
 >     $parameters:
->         parameter {"," parameter} |
+>         parameter {"," parameter} |  ! Inline, no NOTEs allowed.
 >         EOL <parameter EOL>
 >     
 >     $parameter: name ":" component
@@ -713,8 +714,8 @@ listed inline (separated by commas) or on separate lines. If the associations
 are on separate lines they may each include a trailing note.
 >     
 >     $catalog:
->         association {"," association} |
->         EOL <association [NOTE] EOL> |
+>         association {"," association} |  ! Inline, no NOTEs allowed.
+>         EOL <association EOL> |
 >         ":"  ! An empty catalog.
 >     
 >     $association: primitive ":" component
@@ -746,8 +747,8 @@ represented as `[:]` rather than `[ ]` like with an empty list.
 A list entity maintains a sequence of items that are components.
 >     
 >     $list:
->         component {"," component} |
->         EOL <component [NOTE] EOL> |
+>         component {"," component} |  ! Inline, no NOTEs allowed.
+>         EOL <component EOL> |
 >         ! An empty list.
 
 The components can be listed inline (separated by commas) or on separate lines. If
