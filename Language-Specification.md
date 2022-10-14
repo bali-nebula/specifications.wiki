@@ -22,7 +22,7 @@ some simple examples.
  * [Elements](#Elements)
  * [Strings](#Strings)
  * [Collections](#Collections)
- * [Procedures](#Procedures)
+ * [Statements](#Statements)
  * [Expressions](#Expressions)
  * [Etc.](#Etc)
 
@@ -819,7 +819,7 @@ sequential and indexed types:
  * `getItems(range)`
  * `getIndex(item)`
 
-### Procedures
+### Statements
 A procedure entity consists of a block of statements that implements an algorithm
 for performing tasks. Statements can be nested to implement more complex
 algorithms.
