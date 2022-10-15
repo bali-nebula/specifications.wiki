@@ -1266,7 +1266,7 @@ some simple processing to determine the value.
 >         dereference |  ! "@" expression
 >         invocation  |  ! expression ("." | "<~") message "(" [arguments] ")"
 >         value       |  ! expression "[" indices "]"
->         chain       |  ! expression "&" expression
+>         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
 >         inversion   |  ! ("-" | "/" | "*") expression
 >         arithmetic  |  ! expression ("*" | "/" | "//" | "+" | "-") expression
@@ -1403,15 +1403,15 @@ order[$address]
 customers[175, $firstName]
 ```
 
-#### Chain Expression
+#### Chaining Expression
 Sequential components can be chained together to form longer sequences using the
 chain operator.
 >     
->     $chain: expression "&" expression
+>     $chaining: expression "&" expression
 
 This operator results in a call to the intrinsic function `chain(first, second)`.
 
-Here are a few examples of chain expressions:
+Here are a few examples of chaining expressions:
 ```
 firstName & lastName
 
