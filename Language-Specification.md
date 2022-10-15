@@ -776,16 +776,11 @@ explicit context. Implicit contexts include the unicode runes, integers and
 real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
 >     
->     $range: [value] (".." | "..<" | "<..<" | "<..") [value]
+>     $range: [primitive] (".." | "..<" | "<..<" | "<..") [primitive]
 >     
->     $value: element | string | variable
->     
->     $variable: IDENTIFIER
+>     $primitive: element | string
 
-The endpoint values may be either an element or string type or a variable whose
-value is retrieved at run-time. The variable itself is just a token containing
-the identifier for the variable which must match a symbol (that is in scope)
-with the same name (minus the leading "$") as the variable.
+The primitive endpoint values may be either of an element or string type.
 
 The connector for the range determines whether or not the endpoints specified
 are included in the range of values:
@@ -803,8 +798,6 @@ Here are some collections showing example ranges:
 [0..<tau]  ! All legal angle values where tau has the value 2π.
 
 ["a".."z"]  ! All ASCII lowercase letters.
-
-[1..n]  ! Allowed indices for a list of size n.
 ```
 
 As collections, each of these types supports the methods defined for all
@@ -1266,22 +1259,22 @@ above. Each expression type returns a value at run-time usually after completing
 some simple processing to determine the value.
 >     
 >     $expression:
->         component |
->         functionExpression |
->         variable |
->         precedenceExpression |
->         dereferenceExpression |
->         messageExpression |
->         attributeExpression |
->         chainExpression |
->         powerExpression |
->         inversionExpression |
->         arithmeticExpression |
->         magnitudeExpression |
->         comparisonExpression |
->         complementExpression |
->         logicalExpression |
->         defaultExpression
+>         component   |  ! entity [context] [NOTE]
+>         intrinsic   |  ! function "(" [arguments] ")"
+>         variable    |  ! IDENTIFIER
+>         precedence  |  ! "(" expression ")"
+>         dereference |  ! "@" expression
+>         invocation  |  ! expression ("." | "<~") message "(" [arguments] ")"
+>         value       |  ! expression "[" indices "]"
+>         chain       |  ! expression "&" expression
+>         exponential |  ! expression "^" expression
+>         inversion   |  ! ("-" | "/" | "*") expression
+>         arithmetic  |  ! expression ("*" | "/" | "//" | "+" | "-") expression
+>         magnitude   |  ! "|" expression "|"
+>         comparison  |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
+>         complement  |  ! "NOT" expression
+>         logical     |  ! expression ("AND" | "SANS" | "XOR" | "OR") expression
+>         default        ! expression "?" expression
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
@@ -1289,15 +1282,17 @@ expression types are **left** associative meaning that an expression like
 the case it is better to document the intended precedences explicitly using
 parentheses which results in clearer code anyway.
 
-The first two expressions types have been defined earlier in this document.
+The `component` and `variable` types have been defined earlier in this document.
 Components make up nearly everything in BDN and variables refer to components.
 The value of the variable is returned when a variable is used in an expression.
+The rest of the expression types listed above are defined in full detail in the
+next sections.
 
-#### Function Expression
-A function expression calls a named intrinsic function with optional arguments
+#### Intrinsic Expression
+An intrinsic expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
 >     
->     $functionExpression: function "(" [arguments] ")"
+>     $intrinsic: function "(" [arguments] ")"
 >     
 >     $function: IDENTIFIER
 >     
@@ -1308,7 +1303,7 @@ the function. The arguments are expressions listed inline and separated by
 commas. The number of arguments may be zero but the round brackets in the
 function expression are required.
 
-Here are some simple examples of function expressions:
+Here are some simple examples of intrinsic expressions:
 ```
 now()
 
@@ -1324,7 +1319,7 @@ When the default precedence ordering and associativity of the expression types
 listed above is not what is required, an explicit precedence can be stated by
 embedding it in round brackets.
 >     
->     $precedenceExpression: "(" expression ")"
+>     $precedence: "(" expression ")"
 
 Here are a few examples of explicit precedence expressions:
 ```
@@ -1339,7 +1334,7 @@ x * (y + z)
 When the result of an expression references something else, it can be
 dereferenced by prepending an "@" to the expression.
 >     
->     $dereferenceExpression: "@" expression
+>     $dereference: "@" expression
 
 Here are a few examples of dereferencing expressions:
 ```
@@ -1350,23 +1345,24 @@ Here are a few examples of dereferencing expressions:
 @/bali/types/Elements/Number/v1
 ```
 
-#### Message Expression
-A message can be sent either synchronously (with a "." operator) or
-asynchronously (with a "<~" operator) to the result of an expression. The
-message may include arguments which are passed along with the message.  The
-component that receives the message then executes the method with the same name
-defined in the component"s type definition. The result of the method execution
-is returned as the result of the expression. If the message is sent
-asynchronously no result is returned.
+#### Invocation Expression
+A procedure defined within a type can be invoked either synchronously (with a
+"." operator) or asynchronously (with a "<~" operator) by sending a message to
+the result of an expression that implements that type. The message may include
+arguments which are passed along with the message.  The component that receives
+the message then executes the procedure with the same name defined in the
+component's type definition. The result of the procedure invocation is returned
+as the result of the expression. If the message is sent asynchronously no result
+is returned.
 >     
->     $messageExpression: expression ("." | "<~") message "(" [arguments] ")"
+>     $invocation: expression ("." | "<~") message "(" [arguments] ")"
 >     
 >     $message: IDENTIFIER
 >     
 >     $arguments: expression {"," expression}
 
 The message itself is just a token containing the identifier for the message.
-The syntax for the arguments is the same as is defined above for function
+The syntax for the arguments is the same as is defined above for intrinsic
 expressions.
 
 Here are a few examples of message expressions:
@@ -1378,27 +1374,27 @@ list<~addItem(item)
 catalog.setValue(key, value)
 ```
 
-#### Attribute Expression
-Sequential components like strings and collections have attributes that can be
-retrieved via implicit or explicit indices.
+#### Value Expression
+Sequential components like strings and collections have item or attribute values
+that can be retrieved by applying implicit or explicit indices to an expression.
 >     
->     $attributeExpression: expression "[" indices "]"
+>     $value: expression "[" indices "]"
 >     
 >     $indices: expression {"," expression}
 
-A sequence of index expressions is used to identify the location of an attribute
-within a composite component. The sequence must contain at least one index.
-Index types differ depending on the type of sequence to which the index is
-referring:
+A sequence of index expressions is used to identify the location of an item or
+attribute value within a composite component. The sequence must contain at least
+one index.  Index types differ depending on the type of sequence to which the
+index is referring:
  * For a string, list or range, the index must be an **ordinal** number in the
  range `[1..size]` for the size of the string, list or range.
  * For a catalog, the index must be a primitive entity type and must match one
  of the keys in the catalog.
 
 In either case, the indices can be used to traverse a composite structure to
-retrieve a specific attribute value from the structure.
+retrieve a specific item or attribute value from the structure.
 
-Here are a few examples of attribute expressions:
+Here are a few examples of item and attribute value expressions:
 ```
 colors[index]
 
@@ -1411,7 +1407,7 @@ customers[175, $firstName]
 Sequential components can be chained together to form longer sequences using the
 chain operator.
 >     
->     $chainExpression: expression "&" expression
+>     $chain: expression "&" expression
 
 This operator results in a call to the intrinsic function `chain(first, second)`.
 
@@ -1424,11 +1420,11 @@ firstName & lastName
 existingCustomers & newCustomers
 ```
 
-#### Power Expression
+#### Exponential Expression
 The mathematical operation of raising a base number to an exponential power is
 performed using a power operator.
 >     
->     $powerExpression: expression "^" expression
+>     $exponential: expression "^" expression
 
 This operator results in a call to the intrinsic function `power(base, exponent)`.
 
@@ -1436,7 +1432,7 @@ Remember that the syntax for this rule is **left** associative. This is differen
 than some programming languages that make it **right** associative. Parentheses
 should be used to make clear the meaning.
 
-Here are a few examples of power expressions:
+Here are a few examples of exponential expressions:
 ```
 2^(n-1)
 
@@ -1448,7 +1444,7 @@ e^x
 #### Inversion Expression
 BDN provides three different inversion operators.
 >     
->     $inversionExpression: ("-" | "/" | "*") expression
+>     $inversion: ("-" | "/" | "*") expression
 
 Each operator results in a call to an intrinsic function:
  * `-` (additive) calls `inverse(number)`
@@ -1467,7 +1463,7 @@ Here are a few examples of inversion expressions:
 #### Arithmetic Expression
 The standard arithmetic operations are supported using arithmetic operators.
 >     
->     $arithmeticExpression: expression ("*" | "/" | "//" | "+" | "-") expression
+>     $arithmetic: expression ("*" | "/" | "//" | "+" | "-") expression
 
 Each operator results in a call to an intrinsic function:
  * `*` calls `product(first, second)`
@@ -1499,7 +1495,7 @@ value // base
 #### Magnitude Expression
 The mathematical norm of a complex number is often known as its _magnitude_.
 >     
->     $magnitudeExpression: "|" expression "|"
+>     $magnitude: "|" expression "|"
 
 The magnitude expression results in a call to the intrinsic function
 `magnitude(component)`
@@ -1516,7 +1512,7 @@ Here are a few examples of magnitude expressions:
 #### Comparison Expression
 There are several ways to compare two expressions using a comparison operator.
 >     
->     $comparisonExpression: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
+>     $comparison: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 
 Each operator results in one or more calls to an intrinsic function:
  * `<` calls `isLess(first, second)`
@@ -1544,7 +1540,7 @@ string MATCHES pattern
 #### Complement Expression
 A logical complement of an expression is supported using the complement operator.
 >     
->     $complementExpression: "NOT" expression
+>     $complement: "NOT" expression
 
 This operator results in a call to the intrinsic function `not(component)`.
 
@@ -1560,7 +1556,7 @@ NOT aProbability
 #### Logical Expression
 The standard logic operations are supported using logical operators.
 >     
->     $logicalExpression: expression ("AND" | "SANS" | "XOR" | "OR") expression
+>     $logical: expression ("AND" | "SANS" | "XOR" | "OR") expression
 
 Each operator results in a call to an intrinsic function:
  * `AND` calls `and(first, second)`
@@ -1575,7 +1571,7 @@ operation is equivalent to `(a SANS b) OR (b SANS a)`.
 The ability to specify a default value for an expression is supported using the
 default operator.
 >     
->     $defaultExpression: expression "?" expression
+>     $default: expression "?" expression
 
 If the first expression returns one of the following results, the result of the
 entire expression is the default expression:
