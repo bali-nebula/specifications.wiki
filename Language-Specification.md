@@ -1180,10 +1180,11 @@ reject message
 An _evaluate clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
 >     
->     $evaluateClause: [recipient (":=" | "+=" | "-=" | "*=" | "/=")] expression
+>     $evaluateClause: [recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 
 Each assignment operator has different symantics associated with it:
  * `:=` The recipient is **assigned** the value of the expression.
+ * `?=` The recipient is assigned the value of the expression if it doesn't already have a value.
  * `+=` The recipient is assigned the value of the recipient **plus** the expression.
  * `-=` The recipient is assigned the value of the recipient **minus** the expression.
  * `*=` The recipient is assigned the value of the recipient **times** the expression.
@@ -1274,7 +1275,6 @@ some simple processing to determine the value.
 >         comparison  |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 >         complement  |  ! "NOT" expression
 >         logical     |  ! expression ("AND" | "SANS" | "XOR" | "OR") expression
->         default        ! expression "?" expression
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
@@ -1567,29 +1567,6 @@ Each operator results in a call to an intrinsic function:
 Note, the `a SANS b` operation is equivalent to `a AND NOT b`. And the `a XOR b`
 operation is equivalent to `(a SANS b) OR (b SANS a)`.
 
-#### Default Expression
-The ability to specify a default value for an expression is supported using the
-default operator.
->     
->     $default: expression "?" expression
-
-If the first expression returns one of the following results, the result of the
-entire expression is the default expression:
- * angle: `~0`
- * binary: `''`
- * boolean: `false`
- * catalog: `[:]`
- * duration: `~P0W`
- * list: `[ ]`
- * number: `0`
- * pattern: `none`
- * percentage: `0%`
- * probability: `.0`
- * quote: `""`
-
-The default operator results in a call to the intrinsic function
-`default(first, second)`
-
 ### Etc.
 This final section documents the rest of the token fragments that are used to
 define the rules and tokens defined above. It completes the formal language
@@ -1601,7 +1578,7 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?" | ">" | "=" |
+>         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" |
 >         "<..<" | "<.." | "<~" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
 >         "..<" | ".." | "." | "-=" | "-" | "," | "+=" | "+" | "*=" | "*" |
 >         ")" | "(" | "&"
