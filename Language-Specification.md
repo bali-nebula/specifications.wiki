@@ -830,7 +830,7 @@ defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
 >     
->     $statement: mainClause [exceptionClause]
+>     $statement: mainClause [onClause]
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
@@ -1231,13 +1231,13 @@ attribute within a named composite component. Also, when declaring the `$heroine
 variable a **symbol** (with a "$") is used but when accessing its attributes an
 **identifier** (no "$") is used.
 
-#### Exception Clause
-A _exception clause_ is an optional clause following a main clause that tells the
+#### On Clause
+An _on clause_ is an optional clause following a main clause that tells the
 BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 >     
->     $exceptionClause: "on" exception <"matching" expression "do" "{" statements "}">
+>     $onClause: "on" exception <"matching" expression "do" "{" statements "}">
 >     
 >     $exception: SYMBOL
 
