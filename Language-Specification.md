@@ -860,8 +860,8 @@ clause starting with the control clauses followed by the document clauses and
 the messaging clauses.
 
 #### If Clause
-An _if clause_ tells the BVM to execute the statement block if the boolean
-boolean expression is true.
+An _if clause_ tells the BVM to execute a statement block if a boolean
+expression is true.
 >     
 >     $ifClause: "if" expression "do" "{" statements "}"
 
@@ -871,6 +871,9 @@ if size < 0 do {
     return $less
 }
 ```
+
+Notice that there is no `else` clause as in other languages. The next clause
+type makes an else clause unnecessary.
 
 #### Select Clause
 An _select clause_ tells the BVM to evaluate an expression and then execute the
@@ -895,8 +898,22 @@ select color matching $red do {
 Notice how the last matching block will match anything. It is like a typical
 `else` or `default` block in other programming languages.
 
-The _select clause_ and _if clause_ types are similar but the if clause checks
-a condition and the select clause matches patterns.
+A select clause can be used to implement a multi-conditional if-then-else style
+statement as follows:
+```
+select true matching size < 0 do {
+    $relationship := "less than"
+} matching size = 0 do {
+    $relationship := "equal to"
+} matching true do {
+    $relationship := "more than"
+}
+```
+
+In this case, the select clause will execute the first pattern that matches
+`true` and ignore the rest. The _select clause_ and _if clause_ types are
+similar but the if clause checks a condition and the select clause matches
+patterns.
 
 #### With Clause
 A _with clause_ tells the BVM to iterate through each item in the sequence
