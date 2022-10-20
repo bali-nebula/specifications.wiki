@@ -691,17 +691,17 @@ v3.16.5
 ```
 
 ### Collections
-Collection types are mutable sequential types maintaining a sequence of elements
-or components. A collection entity maintains a sequence of items. Unlike element
-and string types, collection types are not atomic and are in fact mutable.
+Collections maintain a sequence of items that are elements, strings, or
+components. Unlike elements and strings, collections are not atomic and are in
+fact mutable.
 >     
->     $collection: "[" sequence "]"
+>     $collection: "[" items "]"
 >     
->     $sequence: catalog | list | range
+>     $items: catalog | list | range
 
-A sequence is one of three entity types of collection that contain a sequence of
-items, each item being a component. This recursive nature of components is what
-gives BDN. For more details on collection types, see the
+Each collection contains a sequence of items, each item being a component. This
+recursive nature of components is what gives BDN its descriptive power. For more
+details on collection types, see the
 [Collections](#Collections) section.
 
 #### Catalog
@@ -863,7 +863,9 @@ the messaging clauses.
 An _if clause_ tells the BVM to execute a statement block if a boolean
 expression is true.
 >     
->     $ifClause: "if" expression "do" "{" statements "}"
+>     $ifClause: "if" condition "do" "{" statements "}"
+>     
+>     $condition: expression
 
 An example of this clause type is as follows:
 ```
@@ -878,9 +880,11 @@ type makes an else clause unnecessary.
 #### Select Clause
 An _select clause_ tells the BVM to evaluate an expression and then execute the
 statement block associated with the first matching expression in a sequence of
-possible matches.
+possible patterns.
 >     
->     $selectClause: "select" expression <"matching" expression "do" "{" statements "}">
+>     $selectClause: "select" expression <"matching" pattern "do" "{" statements "}">
+>     
+>     $pattern: expression
 
 An example of this clause type is as follows:
 ```
@@ -919,9 +923,11 @@ patterns.
 A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 >     
->     $withClause: "with" "each" item "in" expression "do" "{" statements "}"
+>     $withClause: "with" "each" item "in" sequence "do" "{" statements "}"
 >     
 >     $item: SYMBOL
+>     
+>     $sequence: expression
 
 The item from the sequence will be assigned to a symbol that can be referenced
 in the statement block.
@@ -944,7 +950,9 @@ more intuitive and easier to read.
 A _while clause_ tells the BVM to repeatedly execute a statement block while a
 boolean condition is true.
 >     
->     $whileClause: "while" expression "do" "{" statements "}"
+>     $whileClause: "while" condition "do" "{" statements "}"
+>     
+>     $condition: expression
 
 An example of this clause type is as follows:
 ```
@@ -995,7 +1003,9 @@ A _return clause_ tells the BVM to go to return control back to the calling
 procedure with a expression as the result. The calling procedure may be a
 method or function.
 >     
->     $returnClause: "return" expression
+>     $returnClause: "return" result
+>     
+>     $result: expression
 
 A couple examples of this clause type is as follows:
 ```
@@ -1010,7 +1020,9 @@ clause and all calling clauses for an exception clause that matches the type of
 an expression. If a matching exception clause is found the BVM transfers control
 to the first statement in that exception block.
 >     
->     $throwClause: "throw" expression
+>     $throwClause: "throw" exception
+>     
+>     $exception: expression
 
 An example of this clause type is as follows:
 ```
@@ -1022,7 +1034,9 @@ A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
 which is assigned to the recipient variable or attribute.
 >     
->     $saveClause: "save" expression "as" recipient
+>     $saveClause: "save" draft "as" recipient
+>     
+>     $draft: expression
 >     
 >     $recipient: name | attribute
 >     
@@ -1059,7 +1073,9 @@ save drafts[current] as citations[current]
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
 document from the Bali Nebula™ associated with the resulting citation.
 >     
->     $discardClause: "discard" expression
+>     $discardClause: "discard" draft
+>     
+>     $draft: expression
 
 An example of this clause type is as follows:
 ```
@@ -1071,7 +1087,11 @@ A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
 the resulting draft document, and save it permanently in the Bali Nebula™ as a
 signed document associated with a global moniker expression.
 >     
->     $notarizeClause: "notarize" expression "as" expression
+>     $notarizeClause: "notarize" draft "as" moniker
+>     
+>     $draft: expression
+>     
+>     $moniker: expression
 
 An example of this clause type is as follows:
 ```
@@ -1084,7 +1104,7 @@ signed document in the Bali Nebula™, checkout a new draft version of that
 document, assign the draft version of the document to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
 >     
->     $checkoutClause: "checkout" recipient ["at" "level" expression] "from" expression
+>     $checkoutClause: "checkout" recipient ["at" "level" ordinal] "from" moniker
 >     
 >     $recipient: name | attribute
 >     
@@ -1095,6 +1115,10 @@ attribute. An optional version level can be specified as a separate expression.
 >     $variable: IDENTIFIER
 >     
 >     $indices: expression {"," expression}
+>     
+>     $ordinal: expression
+>     
+>     $moniker: expression
 
 Some examples of this clause type are as follows:
 ```
@@ -1112,7 +1136,9 @@ A _publish clause_ tells the BVM to evaluate an expression and publish it as a
 global event to the Bali Nebula™. Other processes that are interested in that
 type of event will be notified asynchronously of its occurrence.
 >     
->     $publishClause: "publish" expression
+>     $publishClause: "publish" event
+>     
+>     $event: expression
 
 An example of this clause type is as follows:
 ```
@@ -1128,7 +1154,11 @@ A _post clause_ tells the BVM to evaluate an expression and post it as a message
 to a shared message bag in the Bali Nebula™ referred to by another expression.
 Other processes can then retrieve the message from the same bag.
 >     
->     $postClause: "post" expression "to" expression
+>     $postClause: "post" message "to" bag
+>     
+>     $message: expression
+>     
+>     $bag: expression
 
 An example of this clause type is as follows:
 ```
@@ -1151,7 +1181,7 @@ the message bag, otherwise the lease expires and the message is available to
 other processes that want to retrieve it. This messaging model is derived from
 the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >     
->     $retrieveClause: "retrieve" recipient "from" expression
+>     $retrieveClause: "retrieve" recipient "from" bag
 >     
 >     $recipient: name | attribute
 >     
@@ -1162,6 +1192,8 @@ the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >     $variable: IDENTIFIER
 >     
 >     $indices: expression {"," expression}
+>     
+>     $bag: expression
 
 An example of this clause type is as follows:
 ```
@@ -1173,7 +1205,9 @@ An _accept clause_ tells the BVM that the calling process has has successfully
 handled a message it retrieved from a shared message bag in the Bali Nebula™.
 This causes the message to be removed permanently from the shared bag.
 >     
->     $acceptClause: "accept" expression
+>     $acceptClause: "accept" message
+>     
+>     $message: expression
 
 An example of this clause type is as follows:
 ```
@@ -1186,7 +1220,9 @@ message it retrieved from a shared message bag in the Bali Nebula™. This cause
 the lease on the message to expire and the message to be available to other
 processes for retrieval.
 >     
->     $rejectClause: "reject" expression
+>     $rejectClause: "reject" message
+>     
+>     $message: expression
 
 An example of this clause type is as follows:
 ```
@@ -1254,9 +1290,11 @@ BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 >     
->     $onClause: "on" exception <"matching" expression "do" "{" statements "}">
+>     $onClause: "on" exception <"matching" pattern "do" "{" statements "}">
 >     
 >     $exception: SYMBOL
+>     
+>     $pattern: expression
 
 An example of this clause type is as follows:
 ```
@@ -1363,18 +1401,20 @@ Here are a few examples of dereferencing expressions:
 ```
 
 #### Invocation Expression
-A procedure defined within a type can be invoked either synchronously (with a
+A method defined within a type can be invoked either synchronously (with a
 "." operator) or asynchronously (with a "<~" operator) by sending a message to
-the result of an expression that implements that type. The message may include
-arguments which are passed along with the message.  The component that receives
-the message then executes the procedure with the same name defined in the
-component's type definition. The result of the procedure invocation is returned
+the result of an expression that is the target of the message. The message may
+include arguments which are passed along with the message.  The component that
+receives the message then executes the method with the same name defined in the
+component's type definition. The result of the method invocation is returned
 as the result of the expression. If the message is sent asynchronously no result
 is returned.
 >     
->     $invocation: expression ("." | "<~") message "(" [arguments] ")"
+>     $invocation: target ("." | "<~") method "(" [arguments] ")"
 >     
->     $message: IDENTIFIER
+>     $target: expression
+>     
+>     $method: IDENTIFIER
 >     
 >     $arguments: expression {"," expression}
 
