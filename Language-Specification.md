@@ -178,7 +178,7 @@ file. The POSIX standard requires that the last character in the file be an
 end-of-line character (EOL). Hence, the syntax rule for a document includes the
 trailing EOL.
 >     
->     $document: component EOL EOF
+>     $source: component EOL EOF
 
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition and trailing
@@ -882,7 +882,9 @@ An _select clause_ tells the BVM to evaluate an expression and then execute the
 statement block associated with the first matching expression in a sequence of
 possible patterns.
 >     
->     $selectClause: "select" expression <"matching" pattern "do" "{" statements "}">
+>     $selectClause: "select" target <"matching" pattern "do" "{" statements "}">
+>     
+>     $target: expression
 >     
 >     $pattern: expression
 
@@ -1034,9 +1036,9 @@ A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
 which is assigned to the recipient variable or attribute.
 >     
->     $saveClause: "save" draft "as" recipient
+>     $saveClause: "save" document "as" recipient
 >     
->     $draft: expression
+>     $document: expression
 >     
 >     $recipient: name | attribute
 >     
@@ -1073,9 +1075,9 @@ save drafts[current] as citations[current]
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
 document from the Bali Nebula™ associated with the resulting citation.
 >     
->     $discardClause: "discard" draft
+>     $discardClause: "discard" document
 >     
->     $draft: expression
+>     $document: expression
 
 An example of this clause type is as follows:
 ```
@@ -1087,9 +1089,9 @@ A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
 the resulting draft document, and save it permanently in the Bali Nebula™ as a
 signed document associated with a global moniker expression.
 >     
->     $notarizeClause: "notarize" draft "as" moniker
+>     $notarizeClause: "notarize" document "as" moniker
 >     
->     $draft: expression
+>     $document: expression
 >     
 >     $moniker: expression
 
@@ -1290,9 +1292,7 @@ BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 >     
->     $onClause: "on" exception <"matching" pattern "do" "{" statements "}">
->     
->     $exception: SYMBOL
+>     $onClause: "on" "$exception" <"matching" pattern "do" "{" statements "}">
 >     
 >     $pattern: expression
 
@@ -1329,7 +1329,7 @@ some simple processing to determine the value.
 >         magnitude   |  ! "|" expression "|"
 >         comparison  |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 >         complement  |  ! "NOT" expression
->         logical     |  ! expression ("AND" | "SANS" | "XOR" | "OR") expression
+>         logical        ! expression ("AND" | "SANS" | "XOR" | "OR") expression
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
