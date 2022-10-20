@@ -173,12 +173,10 @@ Documents containing BDN can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
 #### Document
-The UTF-8 encoded source code for a component may be stored in a POSIX compliant
-file. The POSIX standard requires that the last character in the file be an
-end-of-line character (EOL). Hence, the syntax rule for a document includes the
-trailing EOL.
+The UTF-8 encoded source code for a document is simply the BDN for any component
+followed by an end-of-file (EOF) marker.
 >     
->     $source: component EOL EOF
+>     $source: component EOF
 
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition and trailing
