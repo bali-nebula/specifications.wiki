@@ -1320,7 +1320,7 @@ some simple processing to determine the value.
 >         variable    |  ! IDENTIFIER
 >         precedence  |  ! "(" expression ")"
 >         dereference |  ! "@" expression
->         invocation  |  ! expression ("." | "<~") message "(" [arguments] ")"
+>         invocation  |  ! expression ("." | "<~") method "(" [arguments] ")"
 >         value       |  ! expression "[" indices "]"
 >         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
