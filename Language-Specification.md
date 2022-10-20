@@ -173,7 +173,7 @@ Documents containing BDN can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
 #### Document
-The UTF-8 encoded source code for a document is simply the BDN for any component
+The UTF-8 encoded source code for a document is the BDN for any component
 followed by an end-of-line (EOL) character and an end-of-file (EOF) marker.
 >     
 >     $source: component EOL EOF
