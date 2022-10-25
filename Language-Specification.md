@@ -352,9 +352,9 @@ A moment element on the other hand represents a particular moment in time with
 respect to Greenwich, England. It can be parameterized to refer to a different
 location by appending the appropriate context.
 >     
->     $MOMENT: "<" YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
+>     $MOMENT: "<" [SIGN] YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
 >     
->     $YEAR: [SIGN] ORDINAL
+>     $YEAR: ORDINAL | ZERO
 >     
 >     $MONTH: "0" "1".."9" | "1" "0".."2"
 >     
@@ -368,8 +368,8 @@ location by appending the appropriate context.
 
 A moment element is represented by a token. All moments in time are delimited by
 angle brackets. A moment must have a year followed by optional month, day, hour,
-minute, second and fraction of a second. The year can be negative to denote
-times before BCE.
+minute, second and fraction of a second. A moment can be negative to denote a
+moment before the common era (BCE).
 
 Here are a few examples of moment tokens:
 ```
