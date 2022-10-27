@@ -388,7 +388,7 @@ at the north pole. The values `1`, `i`, `-1`, and `-i` are arranged evenly
 counter-clockwise (looking downward) around the equator of the sphere. All
 other numbers map somewhere onto the surface of the sphere.
 >     
->     $NUMBER: IMAGINARY | REAL | ZERO | INFINITY | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
+>     $NUMBER: INFINITY | IMAGINARY | REAL | ZERO | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
 >     
 >     $RECTANGULAR:  REAL ", " IMAGINARY
 >     
@@ -587,15 +587,15 @@ Here are several examples of binary tokens:
 ```
 ''
 
-'DQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJQ'
+'NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ'
 
 '
-    AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4
-    vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV
-    5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMj
-    Y6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8
-    vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uv
-    s7e7v8PHy8/T19vf4+fr7/P3+/w
+    EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
+    WnQ4dN6fednRMep1pKYUVsEXaTz63jIwM62ID0hCukrP3CRiHZwYIgKnQ00w
+    Rrk30KChDM1NILvA675+T6yR7P3xg/d8v/Rd35WPe4fZ5ACLzf6J7+ZTGDws
+    SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
+    oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
+    JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
 '
 ```
 
