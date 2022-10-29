@@ -115,7 +115,7 @@ actual note. This enhances readablility and promotes consistency.
 
 Here is another example of a note:
 ```
-~1234  ! This angle will be normalized to the range [0..<τ].
+~1234  ! This angle will be normalized to the range [0..τ).
 ```
 
 [Why tau?](https://tauday.com/tau-manifesto)
@@ -288,7 +288,7 @@ Each type of element entity is truly atomic and immutable.
 
 #### Angle
 An angle element represents a mathematical angle measured in radians and
-**normalized** to the range `[0..<τ]` where τ is equal to 2π. If this looks
+**normalized** to the range `[0..τ)` where τ is equal to 2π. If this looks
 strange to you see the [Tau Manifesto](https://tauday.com/tau-manifesto) for a
 fun and thought provoking read.
 >     
@@ -296,7 +296,7 @@ fun and thought provoking read.
 
 An angle element is represented by a token. All angles begin with a "~"
 character followed by a constant, a scalar, or the value zero. If the scalar
-value is outside the range `[0..<τ]` it will be automatically normalized.
+value is outside the range `[0..τ)` it will be automatically normalized.
 
 Here are several examples of angle tokens:
 ```
@@ -1631,10 +1631,9 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" |
->         "<..<" | "<.." | "<~" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" |
->         "..<" | ".." | "." | "-=" | "-" | "," | "+=" | "+" | "*=" | "*" |
->         ")" | "(" | "&"
+>         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<~" | "<" |
+>         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," |
+>         "+=" | "+" | "*=" | "*" | ")" | "(" | "&"
 
 #### EOL
 An end-of-line character is a token that is used for separating multiline
