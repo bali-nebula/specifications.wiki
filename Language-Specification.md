@@ -246,7 +246,7 @@ Each kind has a general set of characteristics:
  numbers, unicode characters (runes), or names in a name space.
  * [Collections](#Collections) are sequences of other components and therefore
  not atomic. They too can be iterated over but unlike strings **are** mutable.
- * [Procedures](#Procedures) represent sequences of statements that can be
+ * [Procedures](#Statements) represent sequences of statements that can be
  executed by the Bali Virtual Machine™ (BVM). Procedures are not generally
  viewed as being mutable but there is no hard restriction on this.
 
