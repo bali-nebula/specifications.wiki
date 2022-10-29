@@ -778,20 +778,20 @@ ordered entities.
 
 The primitive endpoint values may be either of an element or string type.
 
-The connector for the range determines whether or not the endpoints specified
+The brackets for the range determines whether or not the endpoints specified
 are included in the range of values:
- * `..` - Both endpoints are included.
- * `..<` - Only the left endpoint is included.
- * `<..<` - Neither endpoint is included.
- * `<..` - Only the right endpoint is included.
+ * `(..)` - Neither endpoint is included.
+ * `[..)` - Only the left endpoint is included.
+ * `(..]` - Only the right endpoint is included.
+ * `[..]` - Both endpoints are included.
 
 Here are some collections showing example ranges:
 ```
 [..]  ! All real numbers.
 
-[0<..]  ! All positive numbers.
+(0..]  ! All positive numbers.
 
-[0..<tau]  ! All legal angle values where tau has the value 2π.
+[0..tau)  ! All legal angle values where tau has the value 2π.
 
 ["a".."z"]  ! All ASCII lowercase letters.
 ```
