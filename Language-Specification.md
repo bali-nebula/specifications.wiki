@@ -693,9 +693,7 @@ Collections maintain a sequence of items that are elements, strings, or
 components. Unlike elements and strings, collections are not atomic and are in
 fact mutable.
 >     
->     $collection: "[" items "]"
->     
->     $items: catalog | list | range
+>     $collection: "[" catalog | list | range "]"
 
 Each collection contains a sequence of items, each item being a component. This
 recursive nature of components is what gives BDN its descriptive power. For more
@@ -708,9 +706,9 @@ listed inline (separated by commas) or on separate lines. If the associations
 are on separate lines they may each include a trailing note.
 >     
 >     $catalog:
->         association {"," association} |  ! Inline, no NOTEs allowed.
->         EOL <association EOL> |
->         ":"  ! An empty catalog.
+>         "[" association {"," association} "]" |  ! Inline, no NOTEs allowed.
+>         "[" EOL <association EOL> "]" |
+>         "[" ":" "]"  ! An empty catalog.
 >     
 >     $association: primitive ":" component
 >     
@@ -741,9 +739,9 @@ represented as `[:]` rather than `[ ]` like with an empty list.
 A list entity maintains a sequence of items that are components.
 >     
 >     $list:
->         component {"," component} |  ! Inline, no NOTEs allowed.
->         EOL <component EOL> |
->         ! An empty list.
+>         "[" component {"," component} "]" |  ! Inline, no NOTEs allowed.
+>         "[" EOL <component EOL> "]" |
+>         "[" "]"  ! An empty list.
 
 The components can be listed inline (separated by commas) or on separate lines. If
 the items are on separate lines they may include a trailing note. Here are some
@@ -774,7 +772,7 @@ explicit context. Implicit contexts include the unicode runes, integers and
 real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
 >     
->     $range: [primitive] (".." | "..<" | "<..<" | "<..") [primitive]
+>     $range: ("[" | "(") [primitive] ".." [primitive] (")" | "]")
 >     
 >     $primitive: element | string
 
