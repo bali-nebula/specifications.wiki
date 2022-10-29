@@ -207,7 +207,7 @@ type or simply as supporting "generics".
 >     
 >     $parameters:
 >         parameter {"," parameter} |  ! Inline, no NOTEs allowed.
->         EOL <parameter EOL>
+>         EOL <parameter EOL>  ! At least one parameter is required.
 >     
 >     $parameter: name ":" component
 >     
@@ -693,22 +693,23 @@ Collections maintain a sequence of items that are elements, strings, or
 components. Unlike elements and strings, collections are not atomic and are in
 fact mutable.
 >     
->     $collection: "[" catalog | list | range "]"
+>     $collection: catalog | list | range
 
 Each collection contains a sequence of items, each item being a component. This
 recursive nature of components is what gives BDN its descriptive power. For more
-details on collection types, see the
-[Collections](#Collections) section.
+details on collection types, see the [Collections](#Collections) section.
 
 #### Catalog
 A catalog entity maintains a sequence of associations. Associations can be
 listed inline (separated by commas) or on separate lines. If the associations
 are on separate lines they may each include a trailing note.
 >     
->     $catalog:
->         "[" association {"," association} "]" |  ! Inline, no NOTEs allowed.
->         "[" EOL <association EOL> "]" |
->         "[" ":" "]"  ! An empty catalog.
+>     $catalog: "[" associations "]"
+>     
+>     $associations:
+>         association {"," association} |  ! Inline, no NOTEs allowed.
+>         EOL <association EOL>         |
+>         ":"  ! No associations.
 >     
 >     $association: primitive ":" component
 >     
@@ -738,10 +739,12 @@ represented as `[:]` rather than `[ ]` like with an empty list.
 #### List
 A list entity maintains a sequence of items that are components.
 >     
->     $list:
->         "[" component {"," component} "]" |  ! Inline, no NOTEs allowed.
->         "[" EOL <component EOL> "]" |
->         "[" "]"  ! An empty list.
+>     $list: "[" items "]"
+>     
+>     $items:
+>         component {"," component} |  ! Inline, no NOTEs allowed.
+>         EOL <component EOL>       |
+>         ! No components.
 
 The components can be listed inline (separated by commas) or on separate lines. If
 the items are on separate lines they may include a trailing note. Here are some
@@ -772,18 +775,18 @@ explicit context. Implicit contexts include the unicode runes, integers and
 real numbers. Explict contexts include sets of symbols and other naturally
 ordered entities.
 >     
->     $range: ("[" | "(") [primitive] ".." [primitive] (")" | "]")
->     
+>     $range: ( "[" | "(" ) [primitive] ".." [primitive] ( ")" | "]" )
+>    
 >     $primitive: element | string
 
 The primitive endpoint values may be either of an element or string type.
 
 The brackets for the range determines whether or not the endpoints specified
 are included in the range of values:
- * `(..)` - Neither endpoint is included.
- * `[..)` - Only the left endpoint is included.
- * `(..]` - Only the right endpoint is included.
- * `[..]` - Both endpoints are included.
+ * `(a..b)` - Neither endpoint is included.
+ * `[a..b)` - Only the left endpoint is included.
+ * `(a..b]` - Only the right endpoint is included.
+ * `[a..b]` - Both endpoints are included.
 
 Here are some collections showing example ranges:
 ```
@@ -1343,11 +1346,11 @@ next sections.
 An intrinsic expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
 >     
->     $intrinsic: function "(" [arguments] ")"
+>     $intrinsic: function arguments
 >     
 >     $function: IDENTIFIER
 >     
->     $arguments: expression {"," expression}
+>     $arguments: "(" [expression {"," expression}] ")"
 
 The name of the intrinsic function is just a token containing the identifier for
 the function. The arguments are expressions listed inline and separated by
@@ -1406,13 +1409,13 @@ component's type definition. The result of the method invocation is returned
 as the result of the expression. If the message is sent asynchronously no result
 is returned.
 >     
->     $invocation: target ("." | "<~") method "(" [arguments] ")"
+>     $invocation: target ("." | "<~") method arguments
 >     
 >     $target: expression
 >     
 >     $method: IDENTIFIER
 >     
->     $arguments: expression {"," expression}
+>     $arguments: "(" [expression {"," expression}] ")"
 
 The message itself is just a token containing the identifier for the message.
 The syntax for the arguments is the same as is defined above for intrinsic
