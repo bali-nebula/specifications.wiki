@@ -867,6 +867,8 @@ expression is true.
 >     $ifClause: "if" condition "do" procedure
 >     
 >     $condition: expression
+>     
+>     $procedure: "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -888,6 +890,8 @@ possible patterns.
 >     $target: expression
 >     
 >     $pattern: expression
+>     
+>     $procedure: "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -931,6 +935,8 @@ represented by an expression and perform a procedure once for each item.
 >     $item: SYMBOL
 >     
 >     $sequence: expression
+>     
+>     $procedure: "{" statements "}"
 
 The item from the sequence will be assigned to a symbol that can be referenced
 in the procedure.
@@ -956,6 +962,8 @@ boolean condition is true.
 >     $whileClause: "while" condition "do" procedure
 >     
 >     $condition: expression
+>     
+>     $procedure: "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -1296,6 +1304,8 @@ and an associated procedure to be executed if the pattern matches.
 >     $onClause: "on" "$exception" <"matching" pattern "do" procedure>
 >     
 >     $pattern: expression
+>     
+>     $procedure: "{" statements "}"
 
 An example of this clause type is as follows:
 ```
