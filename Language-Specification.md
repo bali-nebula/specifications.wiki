@@ -827,11 +827,13 @@ A statement describes an action to be performed by the Bali Virtual Machine™
 (BVM), possibly conditionally. Most statements consists of a main clause that
 defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
-the main clause. A statement can also be prefaced with an annotation and
-augmented with a trailing note. If fact, all four parts of a statement are
-optional which allows blank lines between statements to be preserved.
+the main clause.
 >     
 >     $statement: [annotation EOL] [mainClause] [onClause] [NOTE]
+
+A statement can also be prefaced with an annotation and/or augmented with a
+trailing note. If fact, all four parts of a statement are optional which allows
+blank lines between statements to be preserved.
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
