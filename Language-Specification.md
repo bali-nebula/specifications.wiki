@@ -859,7 +859,7 @@ clause starting with the control clauses followed by the document clauses and
 the messaging clauses.
 
 #### If Clause
-An _if clause_ tells the BVM to execute a statement block if a boolean
+An _if clause_ tells the BVM to execute a procedure if a boolean
 expression is true.
 >     
 >     $ifClause: "if" condition "do" procedure
@@ -878,7 +878,7 @@ type makes an else clause unnecessary.
 
 #### Select Clause
 An _select clause_ tells the BVM to evaluate an expression and then execute the
-statement block associated with the first matching expression in a sequence of
+procedure associated with the first matching expression in a sequence of
 possible patterns.
 >     
 >     $selectClause: "select" target <"matching" pattern "do" procedure>
@@ -922,7 +922,7 @@ patterns.
 
 #### With Clause
 A _with clause_ tells the BVM to iterate through each item in the sequence
-represented by an expression and perform a statement block once for each item.
+represented by an expression and perform a procedure once for each item.
 >     
 >     $withClause: "with" "each" item "in" sequence "do" procedure
 >     
@@ -931,7 +931,7 @@ represented by an expression and perform a statement block once for each item.
 >     $sequence: expression
 
 The item from the sequence will be assigned to a symbol that can be referenced
-in the statement block.
+in the procedure.
 
 An example of this clause type is as follows:
 ```
@@ -948,7 +948,7 @@ rather than the "==" operator as in most other programming languages. This seems
 more intuitive and easier to read.
 
 #### While Clause
-A _while clause_ tells the BVM to repeatedly execute a statement block while a
+A _while clause_ tells the BVM to repeatedly execute a procedure while a
 boolean condition is true.
 >     
 >     $whileClause: "while" condition "do" procedure
@@ -965,7 +965,7 @@ while index < set.getSize() do {
 
 #### Continue Clause
 A _continue clause_ tells the BVM to go back to the start of the first statement
-in the enclosing _with clause_ or _while clause_ statement block. It essentially
+in the enclosing _with clause_ or _while clause_ procedure. It essentially
 starts the next iteration of the enclosing loop.
 >     
 >     $continueClause: "continue" "loop"
@@ -985,7 +985,7 @@ return true  ! All values are the same.
 
 #### Break Clause
 A _break clause_ tells the BVM to go to the first statement following the
-enclosing _with clause_ or _while clause_ statement block. It essentially exits
+enclosing _with clause_ or _while clause_ procedure. It essentially exits
 out of the enclosing loop.
 >     
 >     $breakClause: "break" "loop"
@@ -1289,7 +1289,7 @@ variable a **symbol** (with a "$") is used but when accessing its attributes an
 An _on clause_ is an optional clause following a main clause that tells the
 BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
-and an associated statement block to be executed if the pattern matches.
+and an associated procedure to be executed if the pattern matches.
 >     
 >     $onClause: "on" "$exception" <"matching" pattern "do" procedure>
 >     
