@@ -206,7 +206,7 @@ type or simply as supporting "generics".
 >     $context: "(" parameters ")"
 >     
 >     $parameters:
->         parameter {"," parameter} |  ! Inline, no NOTEs allowed.
+>         parameter {"," parameter} |
 >         EOL <parameter EOL>  ! At least one parameter is required.
 >     
 >     $parameter: name ":" component
@@ -707,7 +707,7 @@ are on separate lines they may each include a trailing note.
 >     $catalog: "[" associations "]"
 >     
 >     $associations:
->         association {"," association} |  ! Inline, no NOTEs allowed.
+>         association {"," association} |
 >         EOL <association EOL>         |
 >         ":"  ! No associations.
 >     
@@ -742,7 +742,7 @@ A list entity maintains a sequence of items that are components.
 >     $list: "[" items "]"
 >     
 >     $items:
->         component {"," component} |  ! Inline, no NOTEs allowed.
+>         component {"," component} |
 >         EOL <component EOL>       |
 >         ! No components.
 
@@ -816,20 +816,22 @@ algorithms.
 >     
 >     $statements:
 >         statement {";" statement} |
->         EOL {(annotation | statement) EOL} |
->         ! An empty procedure.
+>         EOL {statement EOL} |
+>         ! No statements.
 
 Statements can be listed inline (separated by semicolons) or on separate lines.
 When statements are on separate lines, additional annotations may be included.
 
 #### Statement
 A statement describes an action to be performed by the Bali Virtual Machine™
-(BVM), possibly conditionally. Each statement consists of a main clause that
+(BVM), possibly conditionally. Most statements consists of a main clause that
 defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
-the main clause.
+the main clause. A statement can also be prefaced with an annotation and
+augmented with a trailing note. If fact, all four parts of a statement are
+optional which allows blank lines between statements to be preserved.
 >     
->     $statement: mainClause [onClause]
+>     $statement: [annotation EOL] [mainClause] [onClause] [NOTE]
 
 #### Main Clause
 The main clause types provide the majority of the **procedural** aspects of BDN.
