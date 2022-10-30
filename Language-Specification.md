@@ -862,7 +862,7 @@ the messaging clauses.
 An _if clause_ tells the BVM to execute a statement block if a boolean
 expression is true.
 >     
->     $ifClause: "if" condition "do" "{" statements "}"
+>     $ifClause: "if" condition "do" procedure
 >     
 >     $condition: expression
 
@@ -881,7 +881,7 @@ An _select clause_ tells the BVM to evaluate an expression and then execute the
 statement block associated with the first matching expression in a sequence of
 possible patterns.
 >     
->     $selectClause: "select" target <"matching" pattern "do" "{" statements "}">
+>     $selectClause: "select" target <"matching" pattern "do" procedure>
 >     
 >     $target: expression
 >     
@@ -924,7 +924,7 @@ patterns.
 A _with clause_ tells the BVM to iterate through each item in the sequence
 represented by an expression and perform a statement block once for each item.
 >     
->     $withClause: "with" "each" item "in" sequence "do" "{" statements "}"
+>     $withClause: "with" "each" item "in" sequence "do" procedure
 >     
 >     $item: SYMBOL
 >     
@@ -951,7 +951,7 @@ more intuitive and easier to read.
 A _while clause_ tells the BVM to repeatedly execute a statement block while a
 boolean condition is true.
 >     
->     $whileClause: "while" condition "do" "{" statements "}"
+>     $whileClause: "while" condition "do" procedure
 >     
 >     $condition: expression
 
@@ -1291,7 +1291,7 @@ BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
 and an associated statement block to be executed if the pattern matches.
 >     
->     $onClause: "on" "$exception" <"matching" pattern "do" "{" statements "}">
+>     $onClause: "on" "$exception" <"matching" pattern "do" procedure>
 >     
 >     $pattern: expression
 
