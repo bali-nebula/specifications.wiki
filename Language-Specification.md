@@ -22,7 +22,7 @@ some simple examples.
  * [Elements](#Elements)
  * [Strings](#Strings)
  * [Collections](#Collections)
- * [Statements](#Statements)
+ * [Procedures](#Procedures)
  * [Expressions](#Expressions)
  * [Etc.](#Etc)
 
@@ -246,7 +246,7 @@ Each kind has a general set of characteristics:
  numbers, unicode characters (runes), or names in a name space.
  * [Collections](#Collections) are sequences of other components and therefore
  not atomic. They too can be iterated over but unlike strings **are** mutable.
- * [Procedures](#Statements) represent sequences of statements that can be
+ * [Procedures](#Procedures) represent sequences of statements that can be
  executed by the Bali Virtual Machine™ (BVM). Procedures are not generally
  viewed as being mutable but there is no hard restriction on this.
 
@@ -807,9 +807,9 @@ sequential and indexed types:
  * `getItems(range)`
  * `getIndex(item)`
 
-### Statements
+### Procedures
 A procedure entity consists of a block of statements that implements an algorithm
-for performing tasks. Statements can be nested to implement more complex
+for performing tasks. Procedures can be nested to implement more complex
 algorithms.
 >     
 >     $procedure: "{" statements "}"
@@ -819,8 +819,8 @@ algorithms.
 >         EOL {statement EOL} |
 >         ! No statements.
 
-Statements can be listed inline (separated by semicolons) or on separate lines.
-When statements are on separate lines, additional annotations may be included.
+The statements can be listed inline (separated by semicolons) or on separate
+lines.
 
 #### Statement
 A statement describes an action to be performed by the Bali Virtual Machine™
