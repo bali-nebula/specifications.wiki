@@ -174,13 +174,12 @@ with no loss of information in a round-trip lifecycle.
 
 #### Document
 The UTF-8 encoded source code for a document is the BDN for any component
-followed by an end-of-line (EOL) character and an end-of-file (EOF) marker.
+followed by an end-of-file (EOF) marker.
 >     
->     $source: component EOL EOF
+>     $source: component EOF
 
 The end-of-file (EOF) marker is not actually a character. It simply means that
-there are no additional characters after the component definition and trailing
-EOL character.
+there are no additional characters after the component definition.
 
 #### Component
 Each component must have a main entity that defines the state of the component.
