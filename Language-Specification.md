@@ -70,7 +70,7 @@ here is the definition of the notation itself, in homage to
 >     
 >     $CATAGORY: "LETTER" | "DIGIT"  ! The Unicode code points catagories L and N.
 >     
->     $NOTE: "! " <~EOL>
+>     $NOTE: "! " {~EOL}
 >     
 >     $EOL: "\n"
 >     
@@ -108,7 +108,7 @@ during parsing and formatting round-trip processing of documents.
 A note is a type of annotation that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 >     
->     $NOTE: "! " <~EOL>
+>     $NOTE: "! " {~EOL}
 
 A space is required between the exclamation mark and the first character of the
 actual note. This enhances readablility and promotes consistency.
@@ -1332,7 +1332,7 @@ some simple processing to determine the value.
 >         variable    |  ! IDENTIFIER
 >         precedence  |  ! "(" expression ")"
 >         dereference |  ! "@" expression
->         invocation  |  ! expression ("." | "<~") method "(" [arguments] ")"
+>         invocation  |  ! expression ("." | "<-") method "(" [arguments] ")"
 >         value       |  ! expression "[" indices "]"
 >         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
@@ -1414,7 +1414,7 @@ Here are a few examples of dereferencing expressions:
 
 #### Invocation Expression
 A method defined within a type can be invoked either synchronously (with a
-"." operator) or asynchronously (with a "<~" operator) by sending a message to
+"." operator) or asynchronously (with a "<-" operator) by sending a message to
 the result of an expression that is the target of the message. The message may
 include arguments which are passed along with the message.  The component that
 receives the message then executes the method with the same name defined in the
@@ -1422,7 +1422,7 @@ component's type definition. The result of the method invocation is returned
 as the result of the expression. If the message is sent asynchronously no result
 is returned.
 >     
->     $invocation: target ("." | "<~") method arguments
+>     $invocation: target ("." | "<-") method arguments
 >     
 >     $target: expression
 >     
@@ -1438,7 +1438,7 @@ Here are a few examples of message expressions:
 ```
 binary.getSize()
 
-list<~addItem(item)
+list<-addItem(item)
 
 catalog.setValue(key, value)
 ```
@@ -1647,7 +1647,7 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<~" | "<" |
+>         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<-" | "<" |
 >         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," |
 >         "+=" | "+" | "*=" | "*" | ")" | "(" | "&"
 
