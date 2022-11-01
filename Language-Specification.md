@@ -1650,7 +1650,7 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<-" | "<" |
+>         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<-" | "<" |
 >         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," |
 >         "+=" | "+" | "*=" | "*" | ")" | "(" | "&"
 
