@@ -153,7 +153,7 @@ if size < maximum do {
     Use the flooglehicky algorithm to adjust
     the size as needed.
     <!
-    with each $item in list do {
+    with each $value in list do {
         ! Insert the flooglehicky code here...
     }
 }
@@ -222,7 +222,7 @@ Here are some example contexts:
 ```
 ($units: $Meters)
 
-($type: /bali/types/collections/Set($ItemType: /bali/types/elements/Symbol))
+($type: /bali/types/collections/Set($ValueType: /bali/types/elements/Symbol))
 
 (
     $type: /starbucks/types/Transaction/v2.3
@@ -269,8 +269,8 @@ true  ! This is an element.
     $counter := 1
     !>
     COMMENTED OUT FOR TESTING...
-    with each $item in list do {
-        $item += counter
+    with each $value in list do {
+        $value += counter
         $counter += 1
     }
     <!
@@ -566,9 +566,9 @@ iterated over.
 Each string type supports the methods defined for all sequential, indexed types:
  * `isEmpty()`
  * `getSize()`
- * `getItem(index)`
- * `getItems(range)`
- * `getIndex(item)`
+ * `getValue(index)`
+ * `getValues(range)`
+ * `getIndex(value)`
 
 #### Binary
 A binary string represents a sequence of bytes that have been encoded using base
@@ -688,13 +688,13 @@ v3.16.5
 ```
 
 ### Collections
-Collections maintain a sequence of items that are elements, strings, or
+Collections maintain a sequence of values that are elements, strings, or
 components. Unlike elements and strings, collections are not atomic and are in
 fact mutable.
 >     
 >     $collection: catalog | list | range
 
-Each collection contains a sequence of items, each item being a component. This
+Each collection contains a sequence of values, each value being a component. This
 recursive nature of components is what gives Bali its descriptive power. For more
 details on collection types, see the [Collections](#Collections) section.
 
@@ -736,17 +736,17 @@ of an association within a multiline collection. Notice that an empty catalog is
 represented as `[:]` rather than `[ ]` like with an empty list.
 
 #### List
-A list entity maintains a sequence of items that are components.
+A list entity maintains a sequence of values that are components.
 >     
->     $list: "[" items "]"
+>     $list: "[" values "]"
 >     
->     $items:
+>     $values:
 >         component {"," component} |
 >         EOL <component EOL>       |
 >         ! No components.
 
 The components can be listed inline (separated by commas) or on separate lines. If
-the items are on separate lines they may include a trailing note. Here are some
+the values are on separate lines they may include a trailing note. Here are some
 collections showing examples of lists:
 ```
 [ ]  ! An empty list.
@@ -765,7 +765,7 @@ collections showing examples of lists:
 ```
 
 Again trailing notes are allowed at the end of a collection and at the end of an
-item within a multiline collection. Also notice that an empty list is
+value within a multiline collection. Also notice that an empty list is
 represented as `[ ]`.
 
 #### Range
@@ -802,9 +802,9 @@ As collections, each of these types supports the methods defined for all
 sequential and indexed types:
  * `isEmpty()`
  * `getSize()`
- * `getItem(index)`
- * `getItems(range)`
- * `getIndex(item)`
+ * `getValue(index)`
+ * `getValues(range)`
+ * `getIndex(value)`
 
 ### Procedures
 A procedure entity consists of a block of statements that implements an algorithm
@@ -928,25 +928,25 @@ similar but the if clause checks a condition and the select clause matches
 patterns.
 
 #### With Clause
-A _with clause_ tells the BVM to iterate through each item in the sequence
-represented by an expression and perform a procedure once for each item.
+A _with clause_ tells the BVM to iterate through each value in the sequence
+represented by an expression and perform a procedure once for each value.
 >     
->     $withClause: "with" "each" item "in" sequence "do" procedure
+>     $withClause: "with" "each" value "in" sequence "do" procedure
 >     
->     $item: SYMBOL
+>     $value: SYMBOL
 >     
 >     $sequence: expression
 >     
 >     $procedure: "{" statements "}"
 
-The item from the sequence will be assigned to a symbol that can be referenced
+The value from the sequence will be assigned to a symbol that can be referenced
 in the procedure.
 
 An example of this clause type is as follows:
 ```
-with each $item in list do {
-    if item = $violet do {
-        return item
+with each $value in list do {
+    if value = $violet do {
+        return value
     }
     return none
 }
@@ -969,7 +969,7 @@ boolean condition is true.
 An example of this clause type is as follows:
 ```
 while index < set.getSize() do {
-    list.addItem(set[index])
+    list.addValue(set[index])
     index += 1
 }
 ```
@@ -1003,8 +1003,8 @@ out of the enclosing loop.
 
 An example using this clause type is as follows:
 ```
-with each item in list do {
-    if item = none {
+with each value in list do {
+    if value = none {
         break loop  ! No need to continue looking.
     }
 }
@@ -1328,12 +1328,12 @@ some simple processing to determine the value.
 >     
 >     $expression:
 >         component   |  ! entity [context] [NOTE]
->         intrinsic   |  ! function "(" [arguments] ")"
+>         intrinsic   |  ! function arguments
 >         variable    |  ! IDENTIFIER
 >         precedence  |  ! "(" expression ")"
 >         dereference |  ! "@" expression
->         invocation  |  ! expression ("." | "<-") method "(" [arguments] ")"
->         value       |  ! expression "[" indices "]"
+>         invocation  |  ! target ("." | "<-") method arguments
+>         item        |  ! composite "[" indices "]"
 >         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
 >         inversion   |  ! ("-" | "/" | "*") expression
@@ -1438,21 +1438,24 @@ Here are a few examples of message expressions:
 ```
 binary.getSize()
 
-list<-addItem(item)
+list<-addValue(value)
 
 catalog.setValue(key, value)
 ```
 
-#### Value Expression
-Sequential components like strings and collections have item or attribute values
-that can be retrieved by applying implicit or explicit indices to an expression.
+#### Item Expression
+Composite components consisting of collections and strings are made up of values
+that are organized in a hierarchy. A specific item within the hierarchy can be
+retrieved by applying implicit or explicit indices to a composite expression.
 >     
->     $value: expression "[" indices "]"
+>     $item: composite "[" indices "]"
+>     
+>     $composite: expression
 >     
 >     $indices: expression {"," expression}
 
-A sequence of index expressions is used to identify the location of an item or
-attribute value within a composite component. The sequence must contain at least
+A sequence of index expressions is used to identify the location of the item
+within the composite component. The sequence of indices must contain at least
 one index.  Index types differ depending on the type of sequence to which the
 index is referring:
  * For a string, list or range, the index must be an **ordinal** number in the
@@ -1461,9 +1464,9 @@ index is referring:
  of the keys in the catalog.
 
 In either case, the indices can be used to traverse a composite structure to
-retrieve a specific item or attribute value from the structure.
+retrieve a specific item from the composite structure.
 
-Here are a few examples of item and attribute value expressions:
+Here are a few examples of item expressions:
 ```
 colors[index]
 
