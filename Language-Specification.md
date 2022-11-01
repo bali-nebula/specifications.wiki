@@ -838,24 +838,24 @@ blank lines between statements to be preserved.
 The main clause types provide the majority of the **procedural** aspects of Bali.
 >     
 >     $mainClause:
->         ifClause |
->         selectClause |
->         withClause |
->         whileClause |
->         continueClause |
->         breakClause |
->         returnClause |
->         throwClause |
->         saveClause |
->         discardClause |
->         notarizeClause |
->         checkoutClause |
->         publishClause |
->         postClause |
->         retrieveClause |
->         acceptClause |
->         rejectClause |
->         evaluateClause
+>         acceptClause   |  ! "accept" message
+>         breakClause    |  ! "break" "loop"
+>         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
+>         continueClause |  ! "continue" "loop"
+>         discardClause  |  ! "discard" document
+>         evaluateClause |  ! recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=") expression
+>         ifClause       |  ! "if" condition "do" procedure
+>         notarizeClause |  ! "notarize" document "as" moniker
+>         postClause     |  ! "post" message "to" bag
+>         publishClause  |  ! "publish" event
+>         rejectClause   |  ! "reject" message
+>         retrieveClause |  ! "retrieve" recipient "from" bag
+>         returnClause   |  ! "return" result
+>         saveClause     |  ! "save" document "as" recipient
+>         selectClause   |  ! "select" target <"matching" pattern "do" procedure>
+>         throwClause    |  ! "throw" exception
+>         whileClause    |  ! "while" condition "do" procedure
+>         withClause        ! "with" "each" value "in" sequence "do" procedure
 
 The remainder of this section will focus on the syntax rules for each type of
 clause starting with the control clauses followed by the document clauses and
@@ -1242,10 +1242,10 @@ reject message
 ```
 
 #### Evaluate Clause
-An _evaluate clause_ tells the BVM to evaluate an expression and optionally
-assign the result to a recipient in various ways.
+An _evaluate clause_ tells the BVM to evaluate an expression and assign the
+result to a recipient in various ways.
 >     
->     $evaluateClause: [recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>     $evaluateClause: recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=") expression
 
 Each assignment operator has different symantics associated with it:
  * `:=` The recipient is **assigned** the value of the expression.
