@@ -6,7 +6,7 @@ you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Overview
-Bali Document Notation™ (BDN) is a formal programming language. It provides a
+Bali Document Notation™ (Bali) is a formal programming language. It provides a
 rich set of entity types with which to document information and processes.
 Documents of this type can be compiled, stored and executed in the
 [Bali Nebula™](Home) on the [Bali Virtual Machine™](Machine-Specification)
@@ -32,9 +32,9 @@ We assume the following to be true:
  * Tabs (`"\t"`s) are confusing and have nonstandard widths which complicates
  formatting.
 
-Neither are allowed as "whitespace" characters in Bali Document Notation™. In
-fact, the only allowed whitespace characters are the space (`" "`) and end-of-line
-(`"\n"`s) characters. It's simple and consistent.
+Neither are allowed as "whitespace" characters in Bali Document Notation™ (Bali).
+In fact, the only allowed whitespace characters are the space (`" "`) and
+end-of-line (`"\n"`s) characters. It's simple and consistent.
 
 There are only a couple of notational conventions to be aware of when reading this
 document.
@@ -77,7 +77,7 @@ here is the definition of the notation itself, in homage to
 >     $SPACE: " "  ! All spaces are ignored.
 
 The rule names are in **lowerCamelCase** and the token names are in
-**UPPERCASE**. As with BDN a rule or token name being defined has a "$"
+**UPPERCASE**. As with Bali a rule or token name being defined has a "$"
 prepended to it, and when it is used in a definition it does not have the
 leading "$". One side benefit to this approach is that no terminating "." is
 needed at the end of a rule definition.
@@ -163,17 +163,17 @@ if size < maximum do {
 The last example shows the use of a nested comment.
 
 ### Components
-BDN is a component-based language. Primitive component types and collections of
+Bali is a component-based language. Primitive component types and collections of
 components are used to build up larger components. Components can then be
-formatted as documents in a canonical way using BDN.
+formatted as documents in a canonical way using Bali.
 
 ![Lifecycle](docs/images/Lifecycle.jpg)
 
-Documents containing BDN can be parsed back into their corresponding components
+Documents containing Bali can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
 #### Document
-The UTF-8 encoded source code for a document is the BDN for any component
+The UTF-8 encoded source code for a document is the Bali for any component
 followed by an end-of-file (EOF) marker.
 >     
 >     $source: component EOF
@@ -539,7 +539,7 @@ The name (symbol) of a variable is used when a value is being assigned to it,
 either using a statement clause or in an explicit attribute or parameter
 declaration. The variable is used when accessing the value associated with it.
 Most programming languages don't make this symantic distinction visible, but by
-doing so, BDN allows symbols to be assigned as the value of other symbols which
+doing so, Bali allows symbols to be assigned as the value of other symbols which
 is very powerful for certain applications.
 
 #### Tag
@@ -695,7 +695,7 @@ fact mutable.
 >     $collection: catalog | list | range
 
 Each collection contains a sequence of items, each item being a component. This
-recursive nature of components is what gives BDN its descriptive power. For more
+recursive nature of components is what gives Bali its descriptive power. For more
 details on collection types, see the [Collections](#Collections) section.
 
 #### Catalog
@@ -835,7 +835,7 @@ trailing note. If fact, all four parts of a statement are optional which allows
 blank lines between statements to be preserved.
 
 #### Main Clause
-The main clause types provide the majority of the **procedural** aspects of BDN.
+The main clause types provide the majority of the **procedural** aspects of Bali.
 >     
 >     $mainClause:
 >         ifClause |
@@ -1256,7 +1256,7 @@ Each assignment operator has different symantics associated with it:
  * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
 
 The symantics of the characters preceding the equals sign are consistent
-throughout BDN, A colon is always used for assignment, and the arithmetic
+throughout Bali, A colon is always used for assignment, and the arithmetic
 operators are always used for arithmetic.
 
 The recipient of an assignment can be either the name of a variable or an
@@ -1350,7 +1350,7 @@ the case it is better to document the intended precedences explicitly using
 parentheses which results in clearer code anyway.
 
 The `component` and `variable` types have been defined earlier in this document.
-Components make up nearly everything in BDN and variables refer to components.
+Components make up nearly everything in Bali and variables refer to components.
 The value of the variable is returned when a variable is used in an expression.
 The rest of the expression types listed above are defined in full detail in the
 next sections.
@@ -1511,7 +1511,7 @@ e^x
 ```
 
 #### Inversion Expression
-BDN provides three different inversion operators.
+Bali provides three different inversion operators.
 >     
 >     $inversion: ("-" | "/" | "*") expression
 
