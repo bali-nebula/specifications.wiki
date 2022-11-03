@@ -1650,9 +1650,10 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "<-" | "<" |
->         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," |
->         "+=" | "+" | "*=" | "*" | ")" | "(" | "&"
+>         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" |
+>         "<-" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." |
+>         "-=" | "-" | "," | "+=" | "+" | "*=" | "*" | ")" | "(" | "&" |
+>         "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
 #### EOL
 An end-of-line character is a token that is used for separating multiline
@@ -1717,8 +1718,7 @@ two keywords with the same starting characters is matched before the shorter.
 >         "return" | "retrieve" | "reject" | "publish" | "post" |
 >         "on" | "notarize" | "matching" | "loop" | "level" | "in" |
 >         "if" | "from" | "each" | "do" | "discard" | "continue" |
->         "checkout" | "break" | "at" | "as" | "accept" |
->         "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
+>         "checkout" | "break" | "at" | "as" | "accept"
 
 #### Ordinal
 An ordinal is a token fragment that is used to construct other numeric tokens.
