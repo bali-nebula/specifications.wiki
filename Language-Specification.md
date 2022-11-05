@@ -208,9 +208,11 @@ type or simply as supporting "generics".
 >         parameter {"," parameter} |
 >         EOL <parameter EOL>  ! At least one parameter is required.
 >     
->     $parameter: name ":" component
+>     $parameter: name ":" value
 >     
 >     $name: SYMBOL
+>     
+>     $value: component
 
 Parameters can be listed inline (separated by commas) or on separate lines. In
 either case, at least one parameter is required when a context is specified.
@@ -710,9 +712,13 @@ are on separate lines they may each include a trailing note.
 >         EOL <association EOL>         |
 >         ":"  ! No associations.
 >     
->     $association: primitive ":" component
+>     $association: key ":" value
+>     
+>     $key: primitive
 >     
 >     $primitive: element | string
+>     
+>     $value: component
 
 An association is similar to a parameter except that it is an association
 between a key and a value rather than a name and value. The key can be of
@@ -931,9 +937,9 @@ patterns.
 A _with clause_ tells the BVM to iterate through each value in the sequence
 represented by an expression and perform a procedure once for each value.
 >     
->     $withClause: "with" "each" value "in" sequence "do" procedure
+>     $withClause: "with" "each" segment "in" sequence "do" procedure
 >     
->     $value: SYMBOL
+>     $segment: SYMBOL
 >     
 >     $sequence: expression
 >     
@@ -944,9 +950,9 @@ in the procedure.
 
 An example of this clause type is as follows:
 ```
-with each $value in list do {
-    if value = $violet do {
-        return value
+with each $color in list do {
+    if color = $violet do {
+        return color
     }
     return none
 }
