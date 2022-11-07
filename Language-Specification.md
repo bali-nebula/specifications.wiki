@@ -849,7 +849,7 @@ The main clause types provide the majority of the **procedural** aspects of Bali
 >         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
 >         continueClause |  ! "continue" "loop"
 >         discardClause  |  ! "discard" document
->         evaluateClause |  ! recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=") expression
+>         evaluateClause |  ! recipient [(":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 >         ifClause       |  ! "if" condition "do" procedure
 >         notarizeClause |  ! "notarize" document "as" moniker
 >         postClause     |  ! "post" message "to" bag
@@ -1060,11 +1060,11 @@ which is assigned to the recipient variable or attribute.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable "[" indices "]"
+>     $attribute: variable indices
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: expression {"," expression}
+>     $indices: "[" expression {"," expression} "]"
 
 An attribute is a component within a composite component assigned to a variable.
 
@@ -1128,11 +1128,11 @@ attribute. An optional version level can be specified as a separate expression.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable "[" indices "]"
+>     $attribute: variable indices
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: expression {"," expression}
+>     $indices: "[" expression {"," expression} "]"
 >     
 >     $ordinal: expression
 >     
@@ -1205,11 +1205,11 @@ the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable "[" indices "]"
+>     $attribute: variable indices
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: expression {"," expression}
+>     $indices: "[" expression {"," expression} "]"
 >     
 >     $bag: expression
 
@@ -1248,10 +1248,10 @@ reject message
 ```
 
 #### Evaluate Clause
-An _evaluate clause_ tells the BVM to evaluate an expression and assign the
-result to a recipient in various ways.
+An _evaluate clause_ tells the BVM to evaluate an expression and optionally
+assign the result to a recipient in various ways.
 >     
->     $evaluateClause: recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=") expression
+>     $evaluateClause: [recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 
 Each assignment operator has different symantics associated with it:
  * `:=` The recipient is **assigned** the value of the expression.
@@ -1273,11 +1273,11 @@ attribute of the composite component is updated in place by the assignment.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable "[" indices "]"
+>     $attribute: variable indices
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: expression {"," expression}
+>     $indices: "[" expression {"," expression} "]"
 
 Here is an example of updating some attributes of a named composite component
 using evaluate statements:
@@ -1339,7 +1339,7 @@ some simple processing to determine the value.
 >         precedence  |  ! "(" expression ")"
 >         dereference |  ! "@" expression
 >         invocation  |  ! target ("." | "<-") method arguments
->         item        |  ! composite "[" indices "]"
+>         item        |  ! composite indices
 >         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
 >         inversion   |  ! ("-" | "/" | "*") expression
@@ -1454,11 +1454,11 @@ Composite components consisting of collections and strings are made up of values
 that are organized in a hierarchy. A specific item within the hierarchy can be
 retrieved by applying implicit or explicit indices to a composite expression.
 >     
->     $item: composite "[" indices "]"
+>     $item: composite indices
 >     
 >     $composite: expression
 >     
->     $indices: expression {"," expression}
+>     $indices: "[" expression {"," expression} "]"
 
 A sequence of index expressions is used to identify the location of the item
 within the composite component. The sequence of indices must contain at least
