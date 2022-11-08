@@ -268,7 +268,7 @@ true  ! This is an element.
 ]  ! This too is a collection.
 
 {
-    $counter := 1
+    let $counter := 1
     !>
     COMMENTED OUT FOR TESTING...
     with each $value in list do {
@@ -849,7 +849,7 @@ The main clause types provide the majority of the **procedural** aspects of Bali
 >         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
 >         continueClause |  ! "continue" "loop"
 >         discardClause  |  ! "discard" document
->         evaluateClause |  ! [recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>         letClause      |  ! ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 >         ifClause       |  ! "if" condition "do" procedure
 >         notarizeClause |  ! "notarize" document "as" moniker
 >         postClause     |  ! "post" message "to" bag
@@ -920,11 +920,11 @@ A select clause can be used to implement a multi-conditional if-then-else style
 statement as follows:
 ```
 select true matching size < 0 do {
-    $relationship := "less than"
+    let $relationship := "less than"
 } matching size = 0 do {
-    $relationship := "equal to"
+    let $relationship := "equal to"
 } matching true do {
-    $relationship := "more than"
+    let $relationship := "more than"
 }
 ```
 
@@ -1247,11 +1247,11 @@ An example of this clause type is as follows:
 reject message
 ```
 
-#### Evaluate Clause
-An _evaluate clause_ tells the BVM to evaluate an expression and optionally
+#### Let Clause
+An _let clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
 >     
->     $evaluateClause: [recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>     $letClause: ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 
 Each assignment operator has different symantics associated with it:
  * `:=` The recipient is **assigned** the value of the expression.
@@ -1280,7 +1280,7 @@ attribute of the composite component is updated in place by the assignment.
 >     $indices: "[" expression {"," expression} "]"
 
 Here is an example of updating some attributes of a named composite component
-using evaluate statements:
+using let statements:
 ```
 $heroine: [
     $firstName: "Elizabeth"
@@ -1292,9 +1292,9 @@ $heroine: [
     ]
 ]
 
-heroine[$lastName] := "Darcy"
-heroine[$address, 1] := "Pemberley Estate"
-heroine[$address, 2] := "Derbyshire"
+let heroine[$lastName] := "Darcy"
+let heroine[$address, 1] := "Pemberley Estate"
+let heroine[$address, 2] := "Derbyshire"
 ```
 
 Notice that using a sequence of indices it is possible to access any depth of
@@ -1656,10 +1656,9 @@ listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
 >     
 >     $DELIMITER: 
->         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" |
->         "<-" | "<" | ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." |
->         "-=" | "-" | "," | "+=" | "+" | "*=" | "*" | ")" | "(" | "&" |
->         "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
+>         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "≠" | "<-" | "<" |
+>         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," | "+=" | "+" |
+>         "*=" | "*" | ")" | "(" | "&" | "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
 #### EOL
 An end-of-line character is a token that is used for separating multiline
@@ -1720,11 +1719,9 @@ expressions. They are listed in reverse alphabetical order so that the longer of
 two keywords with the same starting characters is matched before the shorter.
 >     
 >     $KEYWORD:
->         "with" | "while" | "to" | "throw" | "select" | "save" |
->         "return" | "retrieve" | "reject" | "publish" | "post" |
->         "on" | "notarize" | "matching" | "loop" | "level" | "in" |
->         "if" | "from" | "each" | "do" | "discard" | "continue" |
->         "checkout" | "break" | "at" | "as" | "accept"
+>         "with" | "while" | "to" | "throw" | "select" | "save" | "return" | "retrieve" | "reject" |
+>         "publish" | "post" | "on" | "notarize" | "matching" | "loop" | "level" | "let" | "in" | "if" |
+>         "from" | "each" | "do" | "discard" | "continue" | "checkout" | "break" | "at" | "as" | "accept"
 
 #### Ordinal
 An ordinal is a token fragment that is used to construct other numeric tokens.
