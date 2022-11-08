@@ -1372,7 +1372,7 @@ some simple processing to determine the value.
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
-`x^y^z` will be interpreted as `(x^y)^z` rather than `x^(y^z)`. That being
+`x ^ y ^ z` will be interpreted as `(x ^ y) ^ z` rather than `x ^ (y ^ z)`. That being
 the case it is better to document the intended precedences explicitly using
 parentheses which results in clearer code anyway.
 
@@ -1533,11 +1533,11 @@ should be used to make clear the meaning.
 
 Here are a few examples of exponential expressions:
 ```
-2^(n-1)
+2 ^ (n - 1)
 
-e^x
+e ^ x
 
-(a + b)^c
+(a + b) ^ c
 ```
 
 #### Inversion Expression
