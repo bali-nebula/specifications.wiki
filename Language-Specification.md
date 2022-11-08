@@ -1066,8 +1066,8 @@ starts the next iteration of the enclosing loop.
 An example using this clause type is as follows:
 ```
 while firstIterator.hasNext() AND secondIterator.hasNext() do {
-    first = firstIterator.getNext()
-    second = secondIterator.getNext()
+    let first := firstIterator.getNext()
+    let second := secondIterator.getNext()
     if first = second {
         continue loop  ! So far, the values are the same.
     }
