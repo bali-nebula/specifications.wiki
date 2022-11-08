@@ -841,31 +841,107 @@ trailing note. If fact, all four parts of a statement are optional which allows
 blank lines between statements to be preserved.
 
 #### Main Clause
-The main clause types provide the majority of the **procedural** aspects of Bali.
+The main clause types provide the **procedural** aspects of Bali.
 >     
 >     $mainClause:
->         acceptClause   |  ! "accept" message
->         breakClause    |  ! "break" "loop"
->         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
->         continueClause |  ! "continue" "loop"
->         discardClause  |  ! "discard" document
->         letClause      |  ! ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>         assignClause   |
+>         controlClause  |
+>         documentClause |
+>         messageClause
+>     
+>     $assignClause:
+>         letClause         ! ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>     
+>     $controlClause:
 >         ifClause       |  ! "if" condition "do" procedure
->         notarizeClause |  ! "notarize" document "as" moniker
->         postClause     |  ! "post" message "to" bag
->         publishClause  |  ! "publish" event
->         rejectClause   |  ! "reject" message
->         retrieveClause |  ! "retrieve" recipient "from" bag
->         returnClause   |  ! "return" result
->         saveClause     |  ! "save" document "as" recipient
 >         selectClause   |  ! "select" target <"matching" pattern "do" procedure>
->         throwClause    |  ! "throw" exception
 >         whileClause    |  ! "while" condition "do" procedure
->         withClause        ! "with" "each" value "in" sequence "do" procedure
+>         withClause     |  ! "with" "each" value "in" sequence "do" procedure
+>         continueClause |  ! "continue" "loop"
+>         breakClause    |  ! "break" "loop"
+>         returnClause   |  ! "return" result
+>         throwClause       ! "throw" exception
+>     
+>     $documentClause:
+>         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
+>         saveClause     |  ! "save" document "as" recipient
+>         discardClause  |  ! "discard" document
+>         notarizeClause    ! "notarize" document "as" moniker
+>     
+>     $messageClause:
+>         postClause     |  ! "post" message "to" bag
+>         retrieveClause |  ! "retrieve" recipient "from" bag
+>         acceptClause   |  ! "accept" message
+>         rejectClause   |  ! "reject" message
+>         publishClause     ! "publish" event
 
 The remainder of this section will focus on the syntax rules for each type of
-clause starting with the control clauses followed by the document clauses and
-the messaging clauses.
+clause starting with the assign clauses and the control clauses, followed by the
+document clauses and the messaging clauses.
+
+#### Let Clause
+A _let clause_ tells the BVM to evaluate an expression and optionally
+assign the result to a recipient in various ways.
+>     
+>     $letClause: ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+
+Each assignment operator has different symantics associated with it:
+ * `:=` The recipient is **assigned** the value of the expression.
+ * `?=` The recipient is assigned the value of the expression if it doesn't already have a value.
+ * `+=` The recipient is assigned the value of the recipient **plus** the expression.
+ * `-=` The recipient is assigned the value of the recipient **minus** the expression.
+ * `*=` The recipient is assigned the value of the recipient **times** the expression.
+ * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
+
+The symantics of the characters preceding the equals sign are consistent
+throughout Bali, A colon is always used for assignment, and the arithmetic
+operators are always used for arithmetic.
+
+The recipient of an assignment can be either the name of a variable or an
+indexed attribute within a named composite component. If the latter, the
+attribute of the composite component is updated in place by the assignment.
+>     
+>     $recipient: name | attribute
+>     
+>     $name: SYMBOL
+>     
+>     $attribute: variable indices
+>     
+>     $variable: IDENTIFIER
+>     
+>     $indices: "[" expression {"," expression} "]"
+
+Here is an example of updating some attributes of a named composite component
+using let statements:
+```
+$heroine: [
+    $firstName: "Elizabeth"
+    $lastName: "Bennet"
+    $address: [
+        "Longbourn Estate"
+        "Hertfordshire"
+        "England"
+    ]
+]
+
+let heroine[$lastName] := "Darcy"
+let heroine[$address, 1] := "Pemberley Estate"
+let heroine[$address, 2] := "Derbyshire"
+```
+
+Notice that using a sequence of indices it is possible to access any depth of
+attribute within a named composite component. Also, when declaring the `$heroine`
+variable a **symbol** (with a "$") is used but when accessing its attributes an
+**identifier** (no "$") is used.
+
+Since the recipient part of a let clause is optional it is possible to just have
+an expression as the let clause. Here are a few examples where the recipient is
+not present:
+```
+list.addValue(value)  ! There is no return value to assign to a recipient.
+now()  ! The result of the intrinsic function is the result of the procedure.
+guestName  ! The value of this variable is substituted for {guestName} in a string.
+```
 
 #### If Clause
 An _if clause_ tells the BVM to execute a procedure if a boolean
@@ -933,6 +1009,24 @@ In this case, the select clause will execute the first pattern that matches
 similar but the if clause checks a condition and the select clause matches
 patterns.
 
+#### While Clause
+A _while clause_ tells the BVM to repeatedly execute a procedure while a
+boolean condition is true.
+>     
+>     $whileClause: "while" condition "do" procedure
+>     
+>     $condition: expression
+>     
+>     $procedure: "{" statements "}"
+
+An example of this clause type is as follows:
+```
+while index < set.getSize() do {
+    list.addValue(set[index])
+    index += 1
+}
+```
+
 #### With Clause
 A _with clause_ tells the BVM to iterate through each value in the sequence
 represented by an expression and perform a procedure once for each value.
@@ -961,24 +1055,6 @@ with each $color in list do {
 Notice in the example that the comparison of two values uses the "=" operator
 rather than the "==" operator as in most other programming languages. This seems
 more intuitive and easier to read.
-
-#### While Clause
-A _while clause_ tells the BVM to repeatedly execute a procedure while a
-boolean condition is true.
->     
->     $whileClause: "while" condition "do" procedure
->     
->     $condition: expression
->     
->     $procedure: "{" statements "}"
-
-An example of this clause type is as follows:
-```
-while index < set.getSize() do {
-    list.addValue(set[index])
-    index += 1
-}
-```
 
 #### Continue Clause
 A _continue clause_ tells the BVM to go back to the start of the first statement
@@ -1047,6 +1123,39 @@ An example of this clause type is as follows:
 throw typeException
 ```
 
+#### Checkout Clause
+A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
+signed document in the Bali Nebula™, checkout a new draft version of that
+document, assign the draft version of the document to a recipient variable or
+attribute. An optional version level can be specified as a separate expression.
+>     
+>     $checkoutClause: "checkout" recipient ["at" "level" ordinal] "from" moniker
+>     
+>     $recipient: name | attribute
+>     
+>     $name: SYMBOL
+>     
+>     $attribute: variable indices
+>     
+>     $variable: IDENTIFIER
+>     
+>     $indices: "[" expression {"," expression} "]"
+>     
+>     $ordinal: expression
+>     
+>     $moniker: expression
+
+Some examples of this clause type are as follows:
+```
+checkout $draft from /acme/products/WizBang1000/v1.2  ! Returns draft v1.3
+
+checkout $draft at level 1 from /acme/products/WizBang1000/v1.2  ! Returns draft v2
+
+checkout $draft at level 3 from /acme/products/WizBang1000/v1.2  ! Returns draft v1.2.1
+```
+
+Notice that there is never a value of 0 in a version level.
+
 #### Save Clause
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
@@ -1114,57 +1223,6 @@ signed document associated with a global moniker expression.
 An example of this clause type is as follows:
 ```
 notarize report as /cool-things-R-us/reports/2020/Q3/v1.4
-```
-
-#### Checkout Clause
-A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
-signed document in the Bali Nebula™, checkout a new draft version of that
-document, assign the draft version of the document to a recipient variable or
-attribute. An optional version level can be specified as a separate expression.
->     
->     $checkoutClause: "checkout" recipient ["at" "level" ordinal] "from" moniker
->     
->     $recipient: name | attribute
->     
->     $name: SYMBOL
->     
->     $attribute: variable indices
->     
->     $variable: IDENTIFIER
->     
->     $indices: "[" expression {"," expression} "]"
->     
->     $ordinal: expression
->     
->     $moniker: expression
-
-Some examples of this clause type are as follows:
-```
-checkout $draft from /acme/products/WizBang1000/v1.2  ! Returns draft v1.3
-
-checkout $draft at level 1 from /acme/products/WizBang1000/v1.2  ! Returns draft v2
-
-checkout $draft at level 3 from /acme/products/WizBang1000/v1.2  ! Returns draft v1.2.1
-```
-
-Notice that there is never a value of 0 in a version level.
-
-#### Publish Clause
-A _publish clause_ tells the BVM to evaluate an expression and publish it as a
-global event to the Bali Nebula™. Other processes that are interested in that
-type of event will be notified asynchronously of its occurrence.
->     
->     $publishClause: "publish" event
->     
->     $event: expression
-
-An example of this clause type is as follows:
-```
-publish [
-    $type: $update
-    $before: /bali/types/elements/Angle/v1
-    $after: /bali/types/elements/Angle/v1.1
-]
 ```
 
 #### Post Clause
@@ -1247,60 +1305,23 @@ An example of this clause type is as follows:
 reject message
 ```
 
-#### Let Clause
-An _let clause_ tells the BVM to evaluate an expression and optionally
-assign the result to a recipient in various ways.
+#### Publish Clause
+A _publish clause_ tells the BVM to evaluate an expression and publish it as a
+global event to the Bali Nebula™. Other processes that are interested in that
+type of event will be notified asynchronously of its occurrence.
 >     
->     $letClause: ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+>     $publishClause: "publish" event
+>     
+>     $event: expression
 
-Each assignment operator has different symantics associated with it:
- * `:=` The recipient is **assigned** the value of the expression.
- * `?=` The recipient is assigned the value of the expression if it doesn't already have a value.
- * `+=` The recipient is assigned the value of the recipient **plus** the expression.
- * `-=` The recipient is assigned the value of the recipient **minus** the expression.
- * `*=` The recipient is assigned the value of the recipient **times** the expression.
- * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
-
-The symantics of the characters preceding the equals sign are consistent
-throughout Bali, A colon is always used for assignment, and the arithmetic
-operators are always used for arithmetic.
-
-The recipient of an assignment can be either the name of a variable or an
-indexed attribute within a named composite component. If the latter, the
-attribute of the composite component is updated in place by the assignment.
->     
->     $recipient: name | attribute
->     
->     $name: SYMBOL
->     
->     $attribute: variable indices
->     
->     $variable: IDENTIFIER
->     
->     $indices: "[" expression {"," expression} "]"
-
-Here is an example of updating some attributes of a named composite component
-using let statements:
+An example of this clause type is as follows:
 ```
-$heroine: [
-    $firstName: "Elizabeth"
-    $lastName: "Bennet"
-    $address: [
-        "Longbourn Estate"
-        "Hertfordshire"
-        "England"
-    ]
+publish [
+    $type: $update
+    $before: /bali/types/elements/Angle/v1
+    $after: /bali/types/elements/Angle/v1.1
 ]
-
-let heroine[$lastName] := "Darcy"
-let heroine[$address, 1] := "Pemberley Estate"
-let heroine[$address, 2] := "Derbyshire"
 ```
-
-Notice that using a sequence of indices it is possible to access any depth of
-attribute within a named composite component. Also, when declaring the `$heroine`
-variable a **symbol** (with a "$") is used but when accessing its attributes an
-**identifier** (no "$") is used.
 
 #### On Clause
 An _on clause_ is an optional clause following a main clause that tells the
@@ -1347,7 +1368,7 @@ some simple processing to determine the value.
 >         magnitude   |  ! "|" expression "|"
 >         comparison  |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
 >         complement  |  ! "NOT" expression
->         logical        ! expression ("AND" | "SANS" | "XOR" | "OR") expression
+>         logical        ! expression ("AND" | "SANS" | "OR" | "XOR") expression
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
@@ -1634,13 +1655,13 @@ NOT aProbability
 #### Logical Expression
 The standard logic operations are supported using logical operators.
 >     
->     $logical: expression ("AND" | "SANS" | "XOR" | "OR") expression
+>     $logical: expression ("AND" | "SANS" | "OR" | "XOR") expression
 
 Each operator results in a call to an intrinsic function:
  * `AND` calls `and(first, second)`
  * `SANS` calls `sans(first, second)`
- * `XOR` calls `xor(first, second)`
  * `OR` calls `or(first, second)`
+ * `XOR` calls `xor(first, second)`
 
 Note, the `a SANS b` operation is equivalent to `a AND NOT b`. And the `a XOR b`
 operation is equivalent to `(a SANS b) OR (b SANS a)`.
