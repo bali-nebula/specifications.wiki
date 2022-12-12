@@ -112,8 +112,8 @@ symbol to get your attention.
 >     
 >     $annotation: NOTE | COMMENT
 
-Annotations are like comments in other programming languages except that it is
-**not** ignored. All annotations are accessible at run-time and is preserved
+Annotations are like comments in other programming languages except that they
+are **not** ignored. All annotations are accessible at run-time and is preserved
 during parsing and formatting round-trip processing of documents.
 
 #### Note
