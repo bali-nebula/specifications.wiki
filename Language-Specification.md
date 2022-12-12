@@ -40,13 +40,18 @@ There are only a couple of notational conventions to be aware of when reading th
 document.
 
 All rule definitions and token regular expressions for the language grammar will
-be shown using a
+be shown using _Bali Wirth Syntax Notation_ (BWSN) a
 [WSN](https://en.wikipedia.org/wiki/Wirth_syntax_notation#WSN_defined_in_itself)-like
 notation in quoted blocks with a vertical line to the left of it. For example,
-here is the definition of the notation itself, in homage to
+here is the definition of the notation using itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
+>         
+>     !>
+>         A formal definition of Bali Wirth Syntax Notation (BWSN) using
+>         Bali Wirth Syntax Notation itself.
+>     <!
 >     
->     $syntax: <production>
+>     $syntax: <production | COMMENT>
 >     
 >     $production: SYMBOL ":" rule [NOTE] <EOL>
 >     
@@ -64,6 +69,11 @@ here is the definition of the notation itself, in homage to
 >     
 >     $literal: "'" <~"'"> "'" | '"' <~'"'> '"'
 >     
+>     
+>     !>
+>         TOKEN DEFINITIONS
+>     <!
+>     
 >     $SYMBOL: "$" IDENTIFIER
 >     
 >     $IDENTIFIER: LETTER {LETTER | DIGIT}
@@ -71,6 +81,8 @@ here is the definition of the notation itself, in homage to
 >     $CATAGORY: "LETTER" | "DIGIT"  ! The Unicode code points catagories L and N.
 >     
 >     $NOTE: "! " {~EOL}
+>     
+>     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
 >     
 >     $EOL: "\n"
 >     
