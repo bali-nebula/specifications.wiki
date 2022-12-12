@@ -136,7 +136,7 @@ Here is another example of a note:
 A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 >     
->     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"
+>     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
 
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
