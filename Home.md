@@ -7,7 +7,7 @@ free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Welcome
 The _Bali Nebula™_ project defines a high level, secure, scalable cloud-based
-operating system, that is [currently](https://github.com/craterdog-bali/aws-bali-nebula/wiki)
+operating system, that is [currently](https://github.com/bali-nebula/aws-deployment/wiki)
 located in the [Amazon Web Services](https://aws.amazon.com/) (AWS) cloud. The
 Bali Nebula™ operating system significantly uplevels the concepts found in a
 typical operating system:
