@@ -11,7 +11,7 @@ The following diagram shows the method semantics for accessing Bali documents ac
  * _Whether or not the document already exists, and if so whether it is mutable._
  * _Whether or not the desired document allows access to the client._
 
-![Semantics](docs/images/HTTPWebServiceMethods.png)
+![Semantics](https://raw.githubusercontent.com/wiki/bali-nebula/specifications/docs/images/HTTPWebServiceMethods.png)
 
 Details of the resulting status codes and bodies for each method in each dimension are covered next.
 

@@ -9,7 +9,7 @@ free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 With the [use cases](Use-Case-Model) in mind we can define a high level architecture
 for the Bali Nebula™ consisting of the following pyramid of tiered dependencies:
 
-![Pyramid](docs/images/Pyramid.jpg)
+![Pyramid](https://raw.githubusercontent.com/wiki/bali-nebula/specifications/docs/images/Pyramid.jpg)
 
 The dependencies between modules in the pyramid above are from top-to-bottom and
 from right-to-left. We will walk through them in the reverse direction of
@@ -23,7 +23,7 @@ parsing capabilities to allow components to be rendered as documents and
 documents to be parsed into components. All documents are created using
 [_Bali Document Notation™_](Language-Specification) (or "Bali" for short).
 
-![Lifecycle](docs/images/Lifecycle.jpg)
+![Lifecycle](https://raw.githubusercontent.com/wiki/bali-nebula/specifications/docs/images/Lifecycle.jpg)
 
 No information is lost during these round-trip translations.
 

@@ -179,7 +179,7 @@ Bali is a component-based language. Primitive component types and collections of
 components are used to build up larger components. Components can then be
 formatted as documents in a canonical way using Bali.
 
-![Lifecycle](docs/images/Lifecycle.jpg)
+![Lifecycle](https://raw.githubusercontent.com/wiki/bali-nebula/specifications/docs/images/Lifecycle.jpg)
 
 Documents containing Bali can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
