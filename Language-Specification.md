@@ -856,15 +856,12 @@ blank lines between statements to be preserved.
 The main clause types provide the **procedural** aspects of Bali.
 >     
 >     $mainClause:
->         assignClause   |
->         controlClause  |
->         documentClause |
->         messageClause
+>         control    |
+>         assignment |
+>         messaging  |
+>         repository
 >     
->     $assignClause:
->         letClause         ! ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
->     
->     $controlClause:
+>     $control:
 >         ifClause       |  ! "if" condition "do" procedure
 >         selectClause   |  ! "select" target <"matching" pattern "do" procedure>
 >         whileClause    |  ! "while" condition "do" procedure
@@ -874,86 +871,25 @@ The main clause types provide the **procedural** aspects of Bali.
 >         returnClause   |  ! "return" result
 >         throwClause       ! "throw" exception
 >     
->     $documentClause:
->         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
->         saveClause     |  ! "save" document "as" recipient
->         discardClause  |  ! "discard" document
->         notarizeClause    ! "notarize" document "as" moniker
+>     $assignment:
+>         letClause         ! ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
 >     
->     $messageClause:
+>     $messaging:
 >         postClause     |  ! "post" message "to" bag
 >         retrieveClause |  ! "retrieve" recipient "from" bag
 >         acceptClause   |  ! "accept" message
 >         rejectClause   |  ! "reject" message
 >         publishClause     ! "publish" event
+>     
+>     $repository:
+>         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
+>         saveClause     |  ! "save" document "as" recipient
+>         discardClause  |  ! "discard" document
+>         notarizeClause    ! "notarize" document "as" moniker
 
 The remainder of this section will focus on the syntax rules for each type of
-clause starting with the assign clauses and the control clauses, followed by the
-document clauses and the messaging clauses.
-
-#### Let Clause
-A _let clause_ tells the BVM to evaluate an expression and optionally
-assign the result to a recipient in various ways.
->     
->     $letClause: ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
-
-Each assignment operator has different symantics associated with it:
- * `:=` The recipient is **assigned** the value of the expression.
- * `?=` The recipient is assigned the value of the expression if it doesn't already have a value.
- * `+=` The recipient is assigned the value of the recipient **plus** the expression.
- * `-=` The recipient is assigned the value of the recipient **minus** the expression.
- * `*=` The recipient is assigned the value of the recipient **times** the expression.
- * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
-
-The symantics of the characters preceding the equals sign are consistent
-throughout Bali, A colon is always used for assignment, and the arithmetic
-operators are always used for arithmetic.
-
-The recipient of an assignment can be either the name of a variable or an
-indexed attribute within a named composite component. If the latter, the
-attribute of the composite component is updated in place by the assignment.
->     
->     $recipient: name | attribute
->     
->     $name: SYMBOL
->     
->     $attribute: variable indices
->     
->     $variable: IDENTIFIER
->     
->     $indices: "[" expression {"," expression} "]"
-
-Here is an example of updating some attributes of a named composite component
-using let statements:
-```
-$heroine: [
-    $firstName: "Elizabeth"
-    $lastName: "Bennet"
-    $address: [
-        "Longbourn Estate"
-        "Hertfordshire"
-        "England"
-    ]
-]
-
-let heroine[$lastName] := "Darcy"
-let heroine[$address, 1] := "Pemberley Estate"
-let heroine[$address, 2] := "Derbyshire"
-```
-
-Notice that using a sequence of indices it is possible to access any depth of
-attribute within a named composite component. Also, when declaring the `$heroine`
-variable a **symbol** (with a "$") is used but when accessing its attributes an
-**identifier** (no "$") is used.
-
-Since the recipient part of a let clause is optional it is possible to just have
-an expression as the let clause. Here are a few examples where the recipient is
-not present:
-```
-list.addValue(value)  ! There is no return value to assign to a recipient.
-now()  ! The result of the intrinsic function is the result of the procedure.
-guestName  ! The value of this variable is substituted for {guestName} in a string.
-```
+clause starting with the control clauses and the assigment clauses, followed by the
+messaging clauses and the repository clauses.
 
 #### If Clause
 An _if clause_ tells the BVM to execute a procedure if a boolean
@@ -1135,6 +1071,168 @@ An example of this clause type is as follows:
 throw typeException
 ```
 
+#### Let Clause
+A _let clause_ tells the BVM to evaluate an expression and optionally
+assign the result to a recipient in various ways.
+>     
+>     $letClause: ["let" recipient (":=" | "?=" | "+=" | "-=" | "*=" | "/=")] expression
+
+Each assignment operator has different symantics associated with it:
+ * `:=` The recipient is **assigned** the value of the expression.
+ * `?=` The recipient is assigned the value of the expression if it doesn't already have a value.
+ * `+=` The recipient is assigned the value of the recipient **plus** the expression.
+ * `-=` The recipient is assigned the value of the recipient **minus** the expression.
+ * `*=` The recipient is assigned the value of the recipient **times** the expression.
+ * `/=` The recipient is assigned the value of the recipient **divided by** the expression.
+
+The symantics of the characters preceding the equals sign are consistent
+throughout Bali, A colon is always used for assignment, and the arithmetic
+operators are always used for arithmetic.
+
+The recipient of an assignment can be either the name of a variable or an
+indexed attribute within a named composite component. If the latter, the
+attribute of the composite component is updated in place by the assignment.
+>     
+>     $recipient: name | attribute
+>     
+>     $name: SYMBOL
+>     
+>     $attribute: variable indices
+>     
+>     $variable: IDENTIFIER
+>     
+>     $indices: "[" expression {"," expression} "]"
+
+Here is an example of updating some attributes of a named composite component
+using let statements:
+```
+$heroine: [
+    $firstName: "Elizabeth"
+    $lastName: "Bennet"
+    $address: [
+        "Longbourn Estate"
+        "Hertfordshire"
+        "England"
+    ]
+]
+
+let heroine[$lastName] := "Darcy"
+let heroine[$address, 1] := "Pemberley Estate"
+let heroine[$address, 2] := "Derbyshire"
+```
+
+Notice that using a sequence of indices it is possible to access any depth of
+attribute within a named composite component. Also, when declaring the `$heroine`
+variable a **symbol** (with a "$") is used but when accessing its attributes an
+**identifier** (no "$") is used.
+
+Since the recipient part of a let clause is optional it is possible to just have
+an expression as the let clause. Here are a few examples where the recipient is
+not present:
+```
+list.addValue(value)  ! There is no return value to assign to a recipient.
+now()  ! The result of the intrinsic function is the result of the procedure.
+guestName  ! The value of this variable is substituted for {guestName} in a string.
+```
+
+#### Post Clause
+A _post clause_ tells the BVM to evaluate an expression and post it as a message
+to a shared message bag in the Bali Nebula™ referred to by another expression.
+Other processes can then retrieve the message from the same bag.
+>     
+>     $postClause: "post" message "to" bag
+>     
+>     $message: expression
+>     
+>     $bag: expression
+
+An example of this clause type is as follows:
+```
+post [
+    $question: "Why aren't the messages in message bags ordered?"
+    $answer: "
+        The messages are received and stored by servers that are distributed
+        across the Bali Nebula™ so the order that they are received is
+        meaningless, or at least "relative" according to Einstein.
+    "
+] to /bali/FAQs
+```
+
+#### Retrieve Clause
+A _retrieve clause_ tells the BVM to evaluate an expression as a shared message
+bag in the Bali Nebula™ from which to select a random message to be _leased_ to
+the calling process until the lease runs out or the calling process accepts or
+rejects the message. If the message is accepted it is removed permanently from
+the message bag, otherwise the lease expires and the message is available to
+other processes that want to retrieve it. This messaging model is derived from
+the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
+>     
+>     $retrieveClause: "retrieve" recipient "from" bag
+>     
+>     $recipient: name | attribute
+>     
+>     $name: SYMBOL
+>     
+>     $attribute: variable indices
+>     
+>     $variable: IDENTIFIER
+>     
+>     $indices: "[" expression {"," expression} "]"
+>     
+>     $bag: expression
+
+An example of this clause type is as follows:
+```
+retrieve $message from /acme/orders/new
+```
+
+#### Accept Clause
+An _accept clause_ tells the BVM that the calling process has has successfully
+handled a message it retrieved from a shared message bag in the Bali Nebula™.
+This causes the message to be removed permanently from the shared bag.
+>     
+>     $acceptClause: "accept" message
+>     
+>     $message: expression
+
+An example of this clause type is as follows:
+```
+accept message
+```
+
+#### Reject Clause
+A _reject clause_ tells the BVM that the calling process was unable to handle a
+message it retrieved from a shared message bag in the Bali Nebula™. This causes
+the lease on the message to expire and the message to be available to other
+processes for retrieval.
+>     
+>     $rejectClause: "reject" message
+>     
+>     $message: expression
+
+An example of this clause type is as follows:
+```
+reject message
+```
+
+#### Publish Clause
+A _publish clause_ tells the BVM to evaluate an expression and publish it as a
+global event to the Bali Nebula™. Other processes that are interested in that
+type of event will be notified asynchronously of its occurrence.
+>     
+>     $publishClause: "publish" event
+>     
+>     $event: expression
+
+An example of this clause type is as follows:
+```
+publish [
+    $type: $update
+    $before: /bali/types/elements/Angle/v1
+    $after: /bali/types/elements/Angle/v1.1
+]
+```
+
 #### Checkout Clause
 A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
 signed document in the Bali Nebula™, checkout a new draft version of that
@@ -1235,104 +1333,6 @@ signed document associated with a global moniker expression.
 An example of this clause type is as follows:
 ```
 notarize report as /cool-things-R-us/reports/2020/Q3/v1.4
-```
-
-#### Post Clause
-A _post clause_ tells the BVM to evaluate an expression and post it as a message
-to a shared message bag in the Bali Nebula™ referred to by another expression.
-Other processes can then retrieve the message from the same bag.
->     
->     $postClause: "post" message "to" bag
->     
->     $message: expression
->     
->     $bag: expression
-
-An example of this clause type is as follows:
-```
-post [
-    $question: "Why aren't the messages in message bags ordered?"
-    $answer: "
-        The messages are received and stored by servers that are distributed
-        across the Bali Nebula™ so the order that they are received is
-        meaningless, or at least "relative" according to Einstein.
-    "
-] to /bali/FAQs
-```
-
-#### Retrieve Clause
-A _retrieve clause_ tells the BVM to evaluate an expression as a shared message
-bag in the Bali Nebula™ from which to select a random message to be _leased_ to
-the calling process until the lease runs out or the calling process accepts or
-rejects the message. If the message is accepted it is removed permanently from
-the message bag, otherwise the lease expires and the message is available to
-other processes that want to retrieve it. This messaging model is derived from
-the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
->     
->     $retrieveClause: "retrieve" recipient "from" bag
->     
->     $recipient: name | attribute
->     
->     $name: SYMBOL
->     
->     $attribute: variable indices
->     
->     $variable: IDENTIFIER
->     
->     $indices: "[" expression {"," expression} "]"
->     
->     $bag: expression
-
-An example of this clause type is as follows:
-```
-retrieve $message from /acme/orders/new
-```
-
-#### Accept Clause
-An _accept clause_ tells the BVM that the calling process has has successfully
-handled a message it retrieved from a shared message bag in the Bali Nebula™.
-This causes the message to be removed permanently from the shared bag.
->     
->     $acceptClause: "accept" message
->     
->     $message: expression
-
-An example of this clause type is as follows:
-```
-accept message
-```
-
-#### Reject Clause
-A _reject clause_ tells the BVM that the calling process was unable to handle a
-message it retrieved from a shared message bag in the Bali Nebula™. This causes
-the lease on the message to expire and the message to be available to other
-processes for retrieval.
->     
->     $rejectClause: "reject" message
->     
->     $message: expression
-
-An example of this clause type is as follows:
-```
-reject message
-```
-
-#### Publish Clause
-A _publish clause_ tells the BVM to evaluate an expression and publish it as a
-global event to the Bali Nebula™. Other processes that are interested in that
-type of event will be notified asynchronously of its occurrence.
->     
->     $publishClause: "publish" event
->     
->     $event: expression
-
-An example of this clause type is as follows:
-```
-publish [
-    $type: $update
-    $before: /bali/types/elements/Angle/v1
-    $after: /bali/types/elements/Angle/v1.1
-]
 ```
 
 #### On Clause
