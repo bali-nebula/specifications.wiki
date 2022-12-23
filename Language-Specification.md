@@ -6,11 +6,11 @@ you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
 ### Overview
-Bali Document Notation™ (Bali) is a formal programming language. It provides a
-rich set of entity types with which to document information and processes.
-Documents of this type can be compiled, stored and executed in the
-[Bali Nebula™](Home) on the [Bali Virtual Machine™](Machine-Specification)
-(BVM).
+_Bali Document Notation™_ (aka "Bali") is a formal programming language that
+provides a rich set of entity types with which to document information and
+processes. Documents of this type can be compiled, stored and executed in
+the [Bali Nebula™](Home) on the [Bali Virtual Machine™](Machine-Specification)
+(aka "the BVM").
 
 #### Contents
 This language specification is organized by entity type. Each section provides
@@ -28,9 +28,10 @@ some simple examples.
 
 #### Conventions
 We assume the following to be true:
- * Carriage returns (`"\r"`s) are a waste of space.
+ * Carriage returns (`"\r"`s) are a waste of space (sorry Microsoft®, but it's
+ true).
  * Tabs (`"\t"`s) are confusing and have nonstandard widths which complicates
- formatting.
+ formatting (sorry Google™, but it's also true).
 
 Neither are allowed as "whitespace" characters in Bali Document Notation™ (Bali).
 In fact, the only allowed whitespace characters are the space (`" "`) and
@@ -40,7 +41,7 @@ There are only a couple of notational conventions to be aware of when reading th
 document.
 
 All rule definitions and token regular expressions for the language grammar will
-be shown using _Bali Wirth Syntax Notation_ (BWSN) a
+be shown using _Bali Wirth Syntax Notation™_ (aka "BWSN") a
 [WSN](https://en.wikipedia.org/wiki/Wirth_syntax_notation#WSN_defined_in_itself)-like
 notation in quoted blocks with a vertical line to the left of it. For example,
 here is the definition of the notation using itself, in homage to
@@ -88,11 +89,11 @@ here is the definition of the notation using itself, in homage to
 >     
 >     $SPACE: " "  ! All spaces are ignored.
 
-The rule names are in **lowerCamelCase** and the token names are in
-**UPPERCASE**. As with Bali a rule or token name being defined has a "$"
-prepended to it, and when it is used in a definition it does not have the
-leading "$". One side benefit to this approach is that no terminating "." is
-needed at the end of a rule definition.
+The rule names are in `lowerCamelCase` and the token names are in `UPPERCASE`.
+As with Bali a rule or token name being defined has a "$" prepended to it, and
+when it is used in a definition it does not have the leading "$". One side
+benefit to this approach is that no terminating "." is needed at the end of a
+production definition.
 
 All example code is either shown as inline code like `true`, or as a block of
 code like this:
@@ -108,13 +109,13 @@ code like this:
 ### Annotations
 The above examples introduce the concept of annotations. All annotations are
 represented as tokens that begin with a "!" character, reminiscent of the ⚠
-symbol to get your attention.
+symbol to grab your attention.
 >     
 >     $annotation: NOTE | COMMENT
 
 Annotations are like comments in other programming languages except that they
-are **not** ignored. All annotations are accessible at run-time and is preserved
-during parsing and formatting round-trip processing of documents.
+are **not** ignored. All annotations are accessible at run-time and are
+preserved during parsing and formatting round-trip processing of documents.
 
 #### Note
 A note is a type of annotation that is represented by a token. A note begins
@@ -127,9 +128,8 @@ actual note. This enhances readablility and promotes consistency.
 
 Here is another example of a note:
 ```
-~1234  ! This angle will be normalized to the range [0..τ).
+~12.345  ! This angle will be normalized to the range [~0..~τ).
 ```
-
 [Why tau?](https://tauday.com/tau-manifesto)
 
 #### Comment
@@ -171,7 +171,6 @@ if size < maximum do {
 }
 <!
 ```
-
 The last example shows the use of a nested comment.
 
 ### Components
