@@ -171,7 +171,7 @@ if size < maximum do {
 }
 <!
 ```
-The last example shows the use of a nested comment.
+The last example shows a nested comment.
 
 ### Components
 Bali is a component-based language. Primitive component types and collections of
@@ -184,11 +184,10 @@ Documents containing Bali can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
 #### Document
-The UTF-8 encoded source code for a document is the Bali for any component
-followed by an end-of-file (EOF) marker.
+The UTF-8 encoded source code for a document is the Bali Document Notation™ for
+any component followed by an end-of-file (EOF) marker.
 >     
 >     $source: component EOF
-
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition.
 
