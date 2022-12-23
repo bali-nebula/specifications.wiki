@@ -305,7 +305,7 @@ An angle element represents a mathematical angle measured in radians and
 strange to you see the [Tau Manifesto](https://tauday.com/tau-manifesto) for a
 fun and thought provoking read.
 >     
->     $ANGLE: "~" (REAL | ZERO)
+>     $ANGLE: "~" (ZERO | MAGNITUDE)
 
 An angle element is represented by a token. All angles begin with a "~"
 character followed by a constant, a scalar, or the value zero. If the scalar
@@ -367,7 +367,7 @@ location by appending the appropriate context.
 >     
 >     $MOMENT: "<" [SIGN] YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
 >     
->     $YEAR: ORDINAL | ZERO
+>     $YEAR: ZERO | ORDINAL
 >     
 >     $MONTH: "0" "1".."9" | "1" "0".."2"
 >     
@@ -401,11 +401,17 @@ at the north pole. The values `1`, `i`, `-1`, and `-i` are arranged evenly
 counter-clockwise (looking downward) around the equator of the sphere. All
 other numbers map somewhere onto the surface of the sphere.
 >     
->     $NUMBER: INFINITY | IMAGINARY | REAL | ZERO | UNDEFINED | "(" (RECTANGULAR | POLAR) ")"
+>     $NUMBER: REAL | IMAGINARY | COMPLEX
 >     
->     $RECTANGULAR:  REAL ", " IMAGINARY
+>     $REAL: ZERO | FLOAT | INFINITY | UNDEFINED
 >     
->     $POLAR: REAL "e^" ANGLE "i"
+>     $IMAGINARY:  [SIGN] [MAGNITUDE] "i"
+>     
+>     $COMPLEX: "(" (RECTANGULAR | POLAR) ")"
+>     
+>     $RECTANGULAR:  FLOAT ", " IMAGINARY
+>     
+>     $POLAR: MAGNITUDE "e^" ANGLE "i"
 
 A number that has no _real_ part or has no _imaginary_ part is represented as
 an imaginary number or a real number respectively. Zero and infinity each have
@@ -511,7 +517,7 @@ to match the text string patterns in other elements.
 A percentage element represents the standard meaning of a percentage using the
 standard notation.
 >     
->     $PERCENTAGE: (REAL | ZERO) "%"
+>     $PERCENTAGE: REAL "%"
 
 #### Probability
 A probability element represents the standard mathematical meaning of a
@@ -618,9 +624,9 @@ components residing in the Bali Nebula™.
 >     
 >     $MONIKER: <"/" NAME>
 >     
->     $SEPARATOR: "-" | "+" | "."
->     
 >     $NAME: LETTER {[SEPARATOR] (LETTER | DIGIT)}
+>     
+>     $SEPARATOR: "-" | "+" | "."
 
 A moniker string is represented by a token. Monikers are a string of names each
 beginning with a "/" character. It represents a unique identifier in the global
@@ -787,16 +793,16 @@ value within a multiline collection. Also notice that an empty list is
 represented as `[ ]`.
 
 #### Range
-A range entity represents a range of values associated with some implicit or
-explicit context. Implicit contexts include the unicode runes, integers and
-real numbers. Explict contexts include sets of symbols and other naturally
-ordered entities.
+A range entity represents a range of values specified by the first and last
+values in the range. The type of bracket on each end of the range determines
+whether or not the endpoint on that end is included in the range.
 >     
->     $range: ( "[" | "(" ) [primitive] ".." [primitive] ( ")" | "]" )
+>     $range: ( "[" | "(" ) [numeric] ".." [numeric] ( ")" | "]" )
 >    
->     $primitive: element | string
+>     numeric: ANGLE | DURATION | MOMENT | PERCENTAGE | PROBABILITY | REAL | RUNE
 
-The primitive endpoint values may be either of an element or string type.
+The endpoint values must be convertable to a numeric value and the first value
+must be less than the last value.
 
 The brackets for the range determines whether or not the endpoints specified
 are included in the range of values:
@@ -807,11 +813,17 @@ are included in the range of values:
 
 Here are some collections showing example ranges:
 ```
-[..]  ! All real numbers.
+[1..]       ! All natural numbers.
 
-(0..]  ! All positive numbers.
+[..]        ! All integers.
 
-[0..tau)  ! All legal angle values where tau has the value 2π.
+(0..)       ! All positive real numbers.
+
+(..)        ! All real numbers.
+
+[1..100]    ! All ordinal numbers in the range 1 to 100.
+
+[~0..~τ)    ! All legal angles where τ has the value 2π.
 
 ["a".."z"]  ! All ASCII lowercase letters.
 ```
@@ -1700,6 +1712,25 @@ fragment for notes, narratives and comments.
 >     
 >     $EOL: "\n"
 
+#### Float
+A float is a token fragment that is used to represent floating point numbers. It
+is a magnitude with an optional prepended sign.
+>     
+>     $FLOAT: [SIGN] MAGNITUDE
+
+Here are a few examples of this token type:
+```
+42
+
+-π
+
+φ
+
+5.32E-10
+
+-1.23E45
+```
+
 #### Fraction
 A fraction is a token fragment that is used to construct other numeric tokens.
 >     
@@ -1730,7 +1761,7 @@ EOL
 #### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
 >     
->     $IMAGINARY:  [SIGN | REAL] "i"
+>     $IMAGINARY:  [SIGN] [MAGNITUDE] "i"
 
 Here are a few examples of this token type:
 ```
@@ -1744,7 +1775,7 @@ i
 #### Infinity
 An infinite value is a token fragment that is used in numeric token types.
 >     
->     $INFINITY: "infinity" | "∞"
+>     $INFINITY: [SIGN] ("infinity" | "∞")
 
 #### Keyword
 A keyword is a token that is used in the construction of statements and
@@ -1756,19 +1787,10 @@ two keywords with the same starting characters is matched before the shorter.
 >         "publish" | "post" | "on" | "notarize" | "matching" | "loop" | "level" | "let" | "in" | "if" |
 >         "from" | "each" | "do" | "discard" | "continue" | "checkout" | "break" | "at" | "as" | "accept"
 
-#### Ordinal
-An ordinal is a token fragment that is used to construct other numeric tokens.
-It represents a positive integer so zero is not an ordinal.
+#### Magnitude
+A magnitude is a token fragment that is used in various numeric token types.
 >     
->     $ORDINAL: "1".."9" {"0".."9"}
-
-#### Real
-A real is a token fragment that is used in various numeric token types. Note
-that this definition of real does **not** include zero but oh well... If you
-are curious why, think about where zero falls on the
-[Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere).
->     
->     $REAL: [SIGN] (E | PI | PHI | TAU | SCALAR)
+>     $MAGNITUDE: E | PI | PHI | TAU | SCALAR
 >     
 >     $E: "e"
 >     
@@ -1778,15 +1800,37 @@ are curious why, think about where zero falls on the
 >     
 >     $TAU: "tau" | "τ"
 >     
->     $SCALAR: (ORDINAL [FRACTION] | ZERO FRACTION) [EXPONENT]
+>     $SCALAR: (ZERO FRACTION | ORDINAL [FRACTION]) [EXPONENT]
 >     
 >     $EXPONENT: "E" [SIGN] ORDINAL
+
+#### Ordinal
+An ordinal is a token fragment that is used to construct other numeric tokens.
+It represents a positive integer so zero is not an ordinal.
+>     
+>     $ORDINAL: "1".."9" {"0".."9"}
+
+#### Real
+A real is a token fragment that is used in numeric token types.
+>     
+>     $REAL: ZERO | FLOAT | INFINITY | UNDEFINED
+
+Here are a few examples of this token type:
+```
+0
+
+1.23E45i
+
+∞
+
+undefined
+```
 
 #### Rune
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
 >     
->     $RUNE: ESCAPE | ~EOL
+>     $RUNE: ESCAPE | ~('"' | EOL)
 >     
 >     $ESCAPE: '\' ('\' | 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '"' | "'" | UNICODE)
 >     
