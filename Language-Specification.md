@@ -143,9 +143,9 @@ be commented out for testing purposes.
 
 The comment token type is the first of two token types that span multiple lines
 (the second being [narratives](#Narrative)). To make this clear we include in
-the delimiters angle brackets that point in the direction of the multiline
+the delimiters angle brackets that point in the direction of the multi-line
 comment. This makes it easy to distinguish between a single line note and a
-multiline comment.
+multi-line comment.
 
 Here are a couple examples of comments:
 ```
@@ -723,7 +723,7 @@ Each moniker is a string of names each beginning with a "/" character. Each
 name must begin with a letter and may be followed by additional letters and
 digits separated by optional separators.
 
-Here are a few examples of monikers:
+Here are a few examples of moniker strings:
 ```
 /bali
 
@@ -733,22 +733,21 @@ Here are a few examples of monikers:
 ```
 
 #### Narrative
-A narrative string represents a sequence of unicode characters spanning multiple
-lines. It is useful for capturing a narrative without having to escape special
-characters like quotes and end-of-line markers.
+A narrative string is a token that represents a sequence of unicode characters
+(runes) spanning multiple lines. It is useful for capturing a text narrative
+without having to escape special characters like quotes and end-of-line
+(i.e. EOL) markers.
 >     
 >     $NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {SPACE} '<"'
 
-A narrative string is represented by a token. Each narrative is delimited by
-double quotes and spans multiple lines. Narratives can embed other narratives.
-
-The narrative token type is the second of two token types that span multiple
-lines (the first being [comments](#Comment)). To make this clear we include in
-the delimiters angle brackets that point in the direction of the multiline
+The narrative string type is the second of two types that span multiple lines
+(the first being [comments](#Comment)). As with comments we include as part of
+the delimiters angle brackets that point in the direction of the multi-line
 narrative. This makes it easy to distinguish between a single line quote and a
-multiline narrative.
+multi-line narrative. Also as with comments narratives are recursive and may
+embed other narratives.
 
-Here is an example of narrative token:
+Here is a simple example of a narrative strings:
 ```
 ">
     Dear {guestName},
@@ -759,20 +758,20 @@ Here is an example of narrative token:
 <"
 ```
 
-A narrative string may contain code blocks between curly brackets (like the
-example above) that allow the narrative to be used as a template to be filled in
-at run-time.
+As shown in the example above a narrative string may contain code blocks between
+curly brackets that allow the narrative to be used as a template to be filled in
+at run-time by the Bali Virtual Machine™ (BVM).
 
 #### Quote
-A quoted string represents a sequence of unicode characters (runes) within a
-pair of double quotes. It is useful for capturing information about things that
-doesn't take up more than one line.
+A quote string is a token that represents a sequence of unicode characters
+(runes) within a pair of double quotes. They are used for capturing information
+about things that don't take up more than one line.
 >     
 >     $QUOTE: '"' {RUNE} '"'
 
-Here are a few examples of quote tokens:
+Here are a few examples of quote strings:
 ```
-""  ! An empty quote.
+""  ! This is an empty quote.
 
 "To be, or not to be, that is the question..."
 
@@ -780,8 +779,8 @@ Here are a few examples of quote tokens:
 ```
 
 #### Version
-A version string represents a sequence of ordinal numbers that specify the
-different version levels for a version number.
+A version string is a token that represents a sequence of ordinal numbers that
+specify the different version levels for a version number.
 >     
 >     $VERSION: "v" ORDINAL {"." ORDINAL}
 
@@ -789,7 +788,7 @@ Since an ordinal number cannot be zero, none of the version levels can be zero.
 What is the "zeroth" version of something anyway? It causes endless confusion
 so we don't support such a thing.
 
-Here are a few examples of quote tokens:
+Here are a few examples of version strings:
 ```
 v1
 
@@ -799,15 +798,13 @@ v3.16.5
 ```
 
 ### Collections
-Collections maintain a sequence of values that are elements, strings, or
-components. Unlike elements and strings, collections are not atomic and are in
-fact mutable.
+A collection is a type of entity that is made up of a sequence of values each of
+which is a component. Each collection is mutable and its values may be iterated
+over.
 >     
 >     $collection: catalog | list | range
 
-Each collection contains a sequence of values, each value being a component. This
-recursive nature of components is what gives Bali its descriptive power. For more
-details on collection types, see the [Collections](#Collections) section.
+This recursive nature of components is what gives Bali its descriptive power.
 
 #### Catalog
 A catalog collection maintains a sequence of associations. Associations can be
@@ -843,11 +840,11 @@ Here are some collections showing examples of catalogs:
     "pi": ~π
     "phi": ϕ  ! The golden mean.
     "e": e
-]  ! A multiline catalog.
+]  ! A multi-line catalog.
 ```
 
 Notice that trailing notes are allowed at the end of a collection and at the end
-of an association within a multiline collection. Notice that an empty catalog is
+of an association within a multi-line collection. Notice that an empty catalog is
 represented as `[:]` rather than `[ ]` like with an empty list.
 
 #### List
@@ -876,11 +873,11 @@ collections showing examples of lists:
     $blue
     $indigo  ! The forgotten color.
     $violet
-]  ! A multiline list.
+]  ! A multi-line list.
 ```
 
 Again trailing notes are allowed at the end of a collection and at the end of an
-value within a multiline collection. Also notice that an empty list is
+value within a multi-line collection. Also notice that an empty list is
 represented as `[ ]`.
 
 #### Range
@@ -1797,7 +1794,7 @@ starting characters is matched before the shorter.
 >         "*=" | "*" | ")" | "(" | "&" | "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
 #### EOL
-An end-of-line character is a token that is used for separating multiline
+An end-of-line character is a token that is used for separating multi-line
 parameters, associations, components, and statements. It is also used as a token
 fragment for notes, narratives and comments.
 >     
@@ -1938,7 +1935,7 @@ in numeric tokens.
 >     $SIGN: "+" | "-"
 
 #### Space
-A space is a token fragment that is used in the definition of the two multiline
+A space is a token fragment that is used in the definition of the two multi-line
 token types ([comment](#Comment) and [narrative](#Narrative)).
 >     
 >     $SPACE: " "
