@@ -432,7 +432,7 @@ of an unsigned real magnitude and an imaginary angle in the range `[~0..~τ)`.
 Using the Riemann sphere makes our number system just about as mathematically
 complete as is known to be possible. The mapping removes many of the
 idiosyncrasies associated with the "normal" complex plane. This simplifies most
-of the mathematical operations involving `0` and `infinity`:
+of the mathematical operations involving zero and infinity:
 ```
 z + 0 = 0
 z + ∞ = ∞
@@ -514,7 +514,7 @@ it does have meaning on the real number line. For example, the range `(-∞..∞
 includes all real numbers.
 
 #### Pattern
-A pattern element represents a
+A pattern element is a token that represents a
 [regular expression](https://github.com/google/re2/wiki/Syntax) that can be used
 to match the text string patterns in other elements.
 >     
@@ -526,19 +526,66 @@ to match the text string patterns in other elements.
 >     
 >     $ANY: "any"
 
+Each pattern is either a keyword (`none` or `any`) or a quote element followed
+by a question mark. But the text string in the quotes must be a valid regular
+expression.
+
+Here are a few examples of pattern tokens:
+```
+none          ! Matches no text string.
+
+"b[aeiou]t"?  ! Matches "bat", "bet", "bit", "bot", and "but".
+
+any           ! Matches any text string.
+
+<-1-02-03T04:05:06.789>
+```
+
 #### Percentage
-A percentage element represents the standard meaning of a percentage using the
-standard notation.
+A percentage element is a token that represents the normal meaning of a
+percentage using the standard notation.
 >     
 >     $PERCENTAGE: REAL "%"
 
+Each percentage is a real value followed by the percent sign. The actual value
+of the percent is that real number divided by 100.
+
+Here are a few examples of pattern tokens:
+```
+-5%
+
+0%
+
+23.5%
+
+100%
+
+123.4%
+```
+
 #### Probability
-A probability element represents the standard mathematical meaning of a
-probability in the range `[0..1]`.
+A probability element is a token that represents the standard mathematical
+meaning of a probability in the range `[.0..1.]`.
 >     
 >     $PROBABILITY: FRACTION | ONE
 >     
 >     $ONE: "1."
+
+Each probability is either a decimal fraction or a one followed by a decimal
+point. This special notation for the probability of one (i.e. `1.`) allows it to
+be differentiated from the number one (i.e. `1`). An easy way to remember this
+rule is _"All probabilities contain a decimal point."_.
+
+A few example probability tokens makes this more clear:
+```
+.0    ! Will never occur.
+
+.001  ! Is unlikely to occur.
+
+.5    ! Has an even chance of occurring.
+
+1.    ! Will always occur.
+```
 
 #### Resource
 A resource element represents a universal resource identifier
