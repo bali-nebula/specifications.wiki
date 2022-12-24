@@ -147,7 +147,7 @@ the delimiters angle brackets that point in the direction of the multiline
 comment. This makes it easy to distinguish between a single line note and a
 multiline comment.
 
-Here are a couple examples of comment tokens:
+Here are a couple examples of comments:
 ```
 !>
 This is a very simple comment.
@@ -295,11 +295,13 @@ true  ! This is an element.
 ```
 
 ### Elements
-Each type of element entity is truly atomic and immutable.
+An elements is a type of entity that is truly _atomic_ and _immutable_.
 >     
 >     $element:
 >         ANGLE | BOOLEAN | DURATION | MOMENT | NUMBER | PATTERN |
 >         PERCENTAGE | PROBABILITY | RESOURCE | SYMBOL | TAG
+
+Each element type is defined as a type of token.
 
 #### Angle
 An angle element is a token representing a mathematical angle measured in
@@ -308,13 +310,18 @@ radians.
 >     $ANGLE: "~" (ZERO | MAGNITUDE)
 
 Each angle begins with a "~" character followed by the value zero, a constant,
-or a scalar value. If the scalar value is outside the range `[0..τ)` it will
-automatically be **normalized** to that range where τ is equal to 2π. If this
-notation looks strange to you refer to the
-[Tau Manifesto](https://tauday.com/tau-manifesto)
-for a fun and thought provoking read.
+or a scalar value. If the value of the angle is outside the range `[0..τ)` of
+real numbers it will automatically be **normalized** to be in that range.
 
-Here are several examples of angle elements:
+The constant τ is equal to 2π. If this constant looks foreign (Greek) to you
+refer to the [Tau Manifesto](https://tauday.com/tau-manifesto) for a fun and
+thought provoking read.
+
+If you are unfamiliar with the range notation (i.e. `[0..τ)`) see the section
+on [ranges](#Range) for a descriptions of what they are and what the round and
+square brackets shown in the normalization range mean.
+
+Here are several examples of angles:
 ```
 ~π  ! This is equivalent to ~pi
 
@@ -326,8 +333,7 @@ Here are several examples of angle elements:
 ```
 
 The last two examples have the same value of zero due to the normalization
-process. See the section on [ranges](#Range) for a descriptions of what the
-round and square brackets shown in the normalization range mean.
+process.
 
 #### Boolean
 A boolean element is a token that represents the standard boolean values `true`
@@ -353,8 +359,10 @@ Each durations begin with a "~" character followed by an optional sign and then
 a timespan of weeks, or a combination of timespans of years, months, days,
 hours, minutes, and seconds.
 
-Here are several examples of duration elements:
+Here are several examples of durations:
 ```
+~P0W  ! No time duration at all.
+
 ~P13.0446428W
 
 ~-P4Y
@@ -390,7 +398,7 @@ Each moment in time is delimited by angle brackets. A moment must have a year
 followed by optional month, day, hour, minute, second and fraction of a second.
 A moment can be negative to denote a moment before the common era (BCE).
 
-Here are a few examples of moment tokens:
+Here are a few examples of moments:
 ```
 <1776>
 
@@ -476,7 +484,7 @@ crutch that leads to misleading convergence information for oscillating
 functions. In the case of numerical analysis it is probably better to track
 the course of the function as it converges than to look at the final value.
 
-Here are a bunch of examples of number tokens:
+Here are a bunch of examples of numbers:
 ```
 undefined
 
@@ -502,16 +510,17 @@ i
 
 infinity
 
-(1, -i)
+(1, -1i)
 
-(-3, 4i)  ! In rectangular form.
+(-3, 4i)        ! An example of rectangular form.
 
-(1.23E45e^~πi)  ! In polar form.
+(1.23E45e^~πi)  ! An example of polar form.
 ```
 
-One final note, even though the value `-∞` has no meaning on the Riemann Sphere
-it does have meaning on the real number line. For example, the range `(-∞..∞)`
-includes all real numbers.
+One final note, even though the values `-∞` and `+∞` have no meaning on the
+Riemann Sphere they do have meaning on the real number line. For example, the
+numbers in the range `(-∞..+∞)` include all real numbers (see the section on
+[ranges](#Range) for a better understanding of this concept).
 
 #### Pattern
 A pattern element is a token that represents a
@@ -530,7 +539,7 @@ Each pattern is either a keyword (`none` or `any`) or a quote element followed
 by a question mark. But the text string in the quotes must be a valid regular
 expression.
 
-Here are a few examples of pattern tokens:
+Here are a few examples of patterns:
 ```
 none          ! Matches no text string.
 
@@ -550,7 +559,7 @@ percentage using the standard notation.
 Each percentage is a real value followed by the percent sign. The actual value
 of the percent is that real number divided by 100.
 
-Here are a few examples of pattern tokens:
+Here are a few examples of percentages:
 ```
 -5%
 
@@ -565,18 +574,18 @@ Here are a few examples of pattern tokens:
 
 #### Probability
 A probability element is a token that represents the standard mathematical
-meaning of a probability in the range `[.0..1.]`.
+meaning of a probability in the range `[0..1]` of real numbers (see the
+section on [ranges](#Range) if this notation is new to you).
 >     
 >     $PROBABILITY: FRACTION | ONE
 >     
 >     $ONE: "1."
 
-Each probability is either a decimal fraction or a one followed by a decimal
-point. This special notation for the probability of one (i.e. `1.`) allows it to
-be differentiated from the number one (i.e. `1`). An easy way to remember this
-rule is _"All probabilities contain a decimal point."_.
+Each probability is either a decimal fraction (including `.0`) or a one followed
+by a decimal point (i.e. `1.`). This special notation for probabilities allows
+them to be differentiated from real numbers like `0`, `0.5`, and `1`).
 
-A few example probability tokens makes this more clear:
+A few example probabilities this distinction more clear:
 ```
 .0    ! Will never occur.
 
@@ -588,9 +597,9 @@ A few example probability tokens makes this more clear:
 ```
 
 #### Resource
-A resource element represents a universal resource identifier
-[URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used to
-refer to and access anything on the web.
+A resource element is a token that represents a _universal resource identifier_
+or [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used
+to refer to and access anything on the web.
 >     
 >     $RESOURCE: "<" SCHEME ":" ["//" AUTHORITY] "/" PATH ["?" QUERY] ["#" FRAGMENT] ">"
 >     
@@ -604,67 +613,89 @@ refer to and access anything on the web.
 >     
 >     $FRAGMENT: {~">"}
 
+The different parts of a resource have the standard syntax and meaning. The only
+thing special about the Bali Document Notation™ (Bali) for a URI is that each
+resource is enclosed in angle brackets.
+
+Here are a few examples of resources:
+```
+<https://google.com>
+
+<https://github.com/bali-nebula/specifications/wiki/Language-Specification#Elements>
+
+<mailto:craterdog@gmail.com>
+```
+
 #### Symbol
-A symbol element represents the name of a local component value as compared with
-a [Moniker](#Moniker) string which represents the name of a global component in
-the Bali Nebula™.
+A symbol element is a token that represents the name of a local component value
+as compared with a [moniker](#Moniker) string which represents the name of a
+global component residing in the Bali Nebula™. The component may be a variable,
+attribute, parameter or procedure.
 >     
 >     $SYMBOL: "$" IDENTIFIER
 
-The _name_ of a variable is the symbol for that variable. Symbols are prefixed
-with the a "$" character. The _variable_ itself is just a token containing the
-identifier for the variable without the "$" prefix.
+The _name_ of the component is the symbol for that component. Each symbols is
+prefixed with the a "$" character. The value of the component itself is just
+the identifier part of the symbol without the "$" prefix.
 
-The name (symbol) of a variable is used when a value is being assigned to it,
-either using a statement clause or in an explicit attribute or parameter
-declaration. The variable is used when accessing the value associated with it.
-Most programming languages don't make this symantic distinction visible, but by
-doing so, Bali allows symbols to be assigned as the value of other symbols which
-is very powerful for certain applications.
+A symbol is specified when a component value is being assigned to it, either
+in a `let` clause or in an explicit attribute or parameter declaration. The
+identifier for the symbol is used when accessing the component value associated
+with it.
+
+Most programming languages don't make the distinction between name of a
+component and the value of the component, but by doing so, Bali allows symbols
+to be assigned as the value of other symbols which is very powerful for certain
+applications.
+
+Here are a few examples of symbols:
+```
+$index
+
+$x
+
+$List
+
+$getValue
+```
 
 #### Tag
-A tag element represents a unique random identifier that is guaranteed to be
-unique within a sample space that is much smaller than the square root of the
-number of tags with the same number of bytes. This eliminates the need for a
-central service to generate unique identifiers.
+A tag element is a token that represents a random identifier that is guaranteed
+to be unique within a sample space that is much smaller than the square root of
+the total number of possible tags of the same size. This eliminates the need for
+a central service for generating unique identifiers.
 >     
 >     $TAG: "#" <BASE32>
 >     
 >     $BASE32: "0".."9" | "A".."D" | "F".."H" | "J".."N" | "P".."T" | "V".."Z"
 
 The characters used for the base 32 encoding eliminate the vowels "E", "I", "O"
-and "U" to avoid confusion with zero and one and to help avoid random offensive
-words occurring.
+and "U" to avoid confusion with zero and one and to help avoid random
+(potentially offensive) words occurring.
 
 ### Strings
-Each type of string entity is made up of a sequence of more basic values that is
-treated as a single entity. Strings are immutable but their values may be
-iterated over.
+A string is a type of entity that is made up of a sequence of more basic values
+but is treated as a single entity. Each string is immutable but its basic values
+may be iterated over.
 >     
 >     $string: BINARY | MONIKER | NARRATIVE | QUOTE | VERSION
 
-Each string type supports the methods defined for all sequential, indexed types:
- * `isEmpty()`
- * `getSize()`
- * `getValue(index)`
- * `getValues(range)`
- * `getIndex(value)`
+As with elements, each string type is defined as a type of token.
 
 #### Binary
-A binary string represents a sequence of bytes that have been encoded using base
-2, 16, 32, or 64 encoding.
+A binary string is a token that represents a sequence of bytes that have been
+encoded using base 64 encoding.
 >     
 >     $BINARY: "'" {BASE64 | SPACE | EOL} "'"
 >     
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
-A binary string is represented by a token. Binary strings are delimited by
-single quotes and may contain any number of base 64 or unicode whitespace
-characters.
+Each binary strings is delimited by single quotes and may contain any number of
+base 64 encoded characters or whitespace characters.
 
-Here are several examples of binary tokens:
+Here are several examples of binary strings:
 ```
-''
+''  ! This is an empty binary string.
 
 'NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ'
 
@@ -675,12 +706,12 @@ Here are several examples of binary tokens:
     SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
     oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
     JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
-'
+'  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
 ```
 
 #### Moniker
-A moniker string represents a sequence of names in the global name space for
-components residing in the Bali Nebula™.
+A moniker string is a token that represents a sequence of names in the global
+name space for components residing in the Bali Nebula™.
 >     
 >     $MONIKER: <"/" NAME>
 >     
@@ -688,17 +719,17 @@ components residing in the Bali Nebula™.
 >     
 >     $SEPARATOR: "-" | "+" | "."
 
-A moniker string is represented by a token. Monikers are a string of names each
-beginning with a "/" character. It represents a unique identifier in the global
-name space of the Bali Nebula™.
+Each moniker is a string of names each beginning with a "/" character. Each
+name must begin with a letter and may be followed by additional letters and
+digits separated by optional separators.
 
-Here are a few examples of moniker tokens:
+Here are a few examples of monikers:
 ```
 /bali
 
 /bali/types/strings/Moniker
 
-/acme/products/WizBang1000/v1.2
+/acme/products/end-of-life/WizBang1000/v1.2
 ```
 
 #### Narrative
