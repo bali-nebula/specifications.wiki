@@ -188,23 +188,27 @@ The UTF-8 encoded source code for a document is the Bali Document Notation™ fo
 any component followed by an end-of-file (EOF) marker.
 >     
 >     $source: component EOF
+
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition.
 
 #### Component
 Each component must have a main entity that defines the state of the component.
-It may also have a context that is used to parameterize the state, as well as an
+It may also have a context that is used to parameterize the state as well as an
 optional note if the component is followed by an EOL marker.
 >     
 >     $component: entity [context] [NOTE]
 
-Here are several simple examples of components with and without contexts:
+Here are several simple examples of components with and without contexts and
+notes:
 ```
 "Derk Norton"
 
-12.95($currency: $USD)
+12.95($currency: $USD)  ! Automatic withdrawal.
 
 <1970-01-01T00:00:00.000>($country: $England, $city: $Greenwich)
+
+[1..∞)  ! The ordinal numbers.
 ```
 
 #### Context
@@ -246,7 +250,7 @@ Here are some example contexts:
 ```
 
 #### Entity
-The entity for a component must be one of four kinds of types:
+The main entity for a component must be one of four kinds of types:
 >     
 >     $entity: element | string | collection | procedure
 
@@ -254,14 +258,14 @@ Each kind has a general set of characteristics:
  * [Elements](#Elements) are atomic and immutable.
  * [Strings](#Strings) are also immutable but may be seen as a sequence of some
  more basic type of information that can be iterated over like bytes, ordinal
- numbers, unicode characters (runes), or names in a name space.
+ numbers, unicode characters (aka "runes"), or the names in a name space.
  * [Collections](#Collections) are sequences of other components and therefore
  not atomic. They too can be iterated over but unlike strings **are** mutable.
  * [Procedures](#Procedures) represent sequences of statements that can be
- executed by the Bali Virtual Machine™ (BVM). Procedures are not generally
- viewed as being mutable but there is no hard restriction on this.
+ executed by the Bali Virtual Machine™ (aka "the BVM"). Procedures are not
+ generally viewed as being mutable but there is no hard restriction on this.
 
-Here are some simple examples of the four entity types:
+Here are some simple examples of each kind of entity type:
 ```
 true  ! This is an element.
 
@@ -282,8 +286,8 @@ true  ! This is an element.
     !>
     COMMENTED OUT FOR TESTING...
     with each $value in list do {
-        $value += counter
-        $counter += 1
+        let $value += counter
+        let $counter += 1
     }
     <!
     return list
@@ -298,38 +302,42 @@ Each type of element entity is truly atomic and immutable.
 >         PERCENTAGE | PROBABILITY | RESOURCE | SYMBOL | TAG
 
 #### Angle
-An angle element represents a mathematical angle measured in radians and
-**normalized** to the range `[0..τ)` where τ is equal to 2π. If this looks
-strange to you see the [Tau Manifesto](https://tauday.com/tau-manifesto) for a
-fun and thought provoking read.
+An angle element is a token representing a mathematical angle measured in
+radians.
 >     
 >     $ANGLE: "~" (ZERO | MAGNITUDE)
 
-An angle element is represented by a token. All angles begin with a "~"
-character followed by a constant, a scalar, or the value zero. If the scalar
-value is outside the range `[0..τ)` it will be automatically normalized.
+Each angle begins with a "~" character followed by the value zero, a constant,
+or a scalar value. If the scalar value is outside the range `[0..τ)` it will
+automatically be **normalized** to that range where τ is equal to 2π. If this
+notation looks strange to you refer to the
+[Tau Manifesto](https://tauday.com/tau-manifesto)
+for a fun and thought provoking read.
 
-Here are several examples of angle tokens:
+Here are several examples of angle elements:
 ```
-~pi
+~π  ! This is equivalent to ~pi
 
 ~0.707106781186548
 
 ~0
 
-~τ
+~τ  ! This is equivalent to ~tau
 ```
 
-The last two examples have the same value of zero due to the normalization.
+The last two examples have the same value of zero due to the normalization
+process. See the section on [ranges](#Range) for a descriptions of what the
+round and square brackets shown in the normalization range mean.
 
 #### Boolean
-A boolean element represents the standard boolean values `true` and `false`.
+A boolean element is a token that represents the standard boolean values `true`
+and `false`.
 >     
 >     $BOOLEAN: "false" | "true"
 
 #### Duration
-A duration element represents a positive or negative duration of time. It is
-independent of location and of any particular date in time.
+A duration element is a token that represents a positive or negative duration
+of time. It is independent of location and of any particular date in time.
 >     
 >     $DURATION: "~" [SIGN] "P" (WEEKS | DATES [TIMES])
 >     
@@ -341,11 +349,11 @@ independent of location and of any particular date in time.
 >     
 >     $TIMESPAN: ZERO | ORDINAL [FRACTION]
 
-A duration element is represented by a token. All durations begin with a "~"
-character followed by an optional sign and then a timespan of weeks, or a
-combination of timespans of years, months, days, hours, minutes, and seconds.
+Each durations begin with a "~" character followed by an optional sign and then
+a timespan of weeks, or a combination of timespans of years, months, days,
+hours, minutes, and seconds.
 
-Here are several examples of duration tokens:
+Here are several examples of duration elements:
 ```
 ~P13.0446428W
 
@@ -359,9 +367,10 @@ Here are several examples of duration tokens:
 ```
 
 #### Moment
-A moment element on the other hand represents a particular moment in time with
-respect to Greenwich, England. It can be parameterized to refer to a different
-location by appending the appropriate context.
+A moment element on the other hand is a token that represents a particular
+moment in time with respect to Greenwich, England (i.e. UTC). It can be
+parameterized to refer to a different location by appending the appropriate
+context.
 >     
 >     $MOMENT: "<" [SIGN] YEAR ["-" MONTH ["-" DAY ["T" HOUR [":" MINUTE [":" SECOND [FRACTION]]]]]] ">"
 >     
@@ -377,10 +386,9 @@ location by appending the appropriate context.
 >     
 >     $SECOND: "0".."5" "0".."9" | "6" "0".."1"
 
-A moment element is represented by a token. All moments in time are delimited by
-angle brackets. A moment must have a year followed by optional month, day, hour,
-minute, second and fraction of a second. A moment can be negative to denote a
-moment before the common era (BCE).
+Each moment in time is delimited by angle brackets. A moment must have a year
+followed by optional month, day, hour, minute, second and fraction of a second.
+A moment can be negative to denote a moment before the common era (BCE).
 
 Here are a few examples of moment tokens:
 ```
@@ -392,7 +400,7 @@ Here are a few examples of moment tokens:
 ```
 
 #### Number
-A number element represents a complex number mapped to the
+A number element is a token that represents a complex number mapped to the
 [Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere)
 which has a single _zero_ value at the south pole and a single _infinite_ value
 at the north pole. The values `1`, `i`, `-1`, and `-i` are arranged evenly
@@ -407,16 +415,19 @@ other numbers map somewhere onto the surface of the sphere.
 >     
 >     $COMPLEX: "(" (RECTANGULAR | POLAR) ")"
 >     
->     $RECTANGULAR:  FLOAT ", " IMAGINARY
+>     $RECTANGULAR:  FLOAT ", " FLOAT "i"
 >     
 >     $POLAR: MAGNITUDE "e^" ANGLE "i"
 
 A number that has no _real_ part or has no _imaginary_ part is represented as
-an imaginary number or a real number respectively. Zero and infinity each have
-their own representation. The representation of a full complex number is
-delimited by round brackets and consists of a real part and an imaginary part.
-The imaginary part of a complex number is any floating point value for the
-rectangular form or is an **angle** for the polar form.
+a pure imaginary number or a pure real number respectively. Zero and infinity
+each have their own representation. The representation of a full complex number
+is delimited by round brackets and may be in either rectangular form or polar
+form.
+
+A complex number in rectangular form consists of a real floating point value
+and an imaginary floating point value. A complex number in polar form consists
+of an unsigned real magnitude and an imaginary angle in the range `[~0..~τ)`.
 
 Using the Riemann sphere makes our number system just about as mathematically
 complete as is known to be possible. The mapping removes many of the
@@ -497,6 +508,10 @@ infinity
 
 (1.23E45e^~πi)  ! In polar form.
 ```
+
+One final note, even though the value `-∞` has no meaning on the Riemann Sphere
+it does have meaning on the real number line. For example, the range `(-∞..∞)`
+includes all real numbers.
 
 #### Pattern
 A pattern element represents a
@@ -717,7 +732,7 @@ recursive nature of components is what gives Bali its descriptive power. For mor
 details on collection types, see the [Collections](#Collections) section.
 
 #### Catalog
-A catalog entity maintains a sequence of associations. Associations can be
+A catalog collection maintains a sequence of associations. Associations can be
 listed inline (separated by commas) or on separate lines. If the associations
 are on separate lines they may each include a trailing note.
 >     
@@ -738,7 +753,7 @@ are on separate lines they may each include a trailing note.
 
 An association is similar to a parameter except that it is an association
 between a key and a value rather than a name and value. The key can be of
-either of the immutable primitive entity types.
+either of the immutable primitive entity types (i.e. elements or strings).
 
 Here are some collections showing examples of catalogs:
 ```
@@ -758,7 +773,7 @@ of an association within a multiline collection. Notice that an empty catalog is
 represented as `[:]` rather than `[ ]` like with an empty list.
 
 #### List
-A list entity maintains a sequence of values that are components.
+A list collection maintains a sequence of values that are components.
 >     
 >     $list: "[" values "]"
 >     
@@ -791,7 +806,7 @@ value within a multiline collection. Also notice that an empty list is
 represented as `[ ]`.
 
 #### Range
-A range entity represents a range of values specified by the first and last
+A range collection represents a range of values specified by the first and last
 values in the range. The type of bracket on each end of the range determines
 whether or not the endpoint on that end is included in the range.
 >     
