@@ -807,9 +807,8 @@ over.
 This recursive nature of components is what gives Bali its descriptive power.
 
 #### Catalog
-A catalog collection maintains a sequence of associations. Associations can be
-listed inline (separated by commas) or on separate lines. If the associations
-are on separate lines they may each include a trailing note.
+A catalog is a type of collection that maintains a sequence of
+[associations](#Association).
 >     
 >     $catalog: "[" associations "]"
 >     
@@ -826,29 +825,34 @@ are on separate lines they may each include a trailing note.
 >     
 >     $value: component
 
-An association is similar to a parameter except that it is an association
-between a key and a value rather than a name and value. The key can be of
-either of the immutable primitive entity types (i.e. elements or strings).
+Each catalog is delimited by square brackets and its associations can either be
+listed inline (separated by commas) or on separate lines. If the associations
+are on separate lines each may include a trailing note.
 
-Here are some collections showing examples of catalogs:
+Each association maintains a binding between a primitive (immutable) key and a
+component value. The value part of an association may be changed but the key
+cannot.
+
+Here are a few examples of catalog collections:
 ```
-[:]  ! An empty catalog.
+[:]  ! This is an empty catalog.
 
-[$foo: 1, $bar: 2]  ! An inline catalog.
+[$foo: 1, $bar: 2]  ! This is an inline catalog.
 
 [
     "pi": ~π
-    "phi": ϕ  ! The golden mean.
+    "phi": φ  ! The golden mean.
     "e": e
-]  ! A multi-line catalog.
+]  ! This is a multi-line catalog.
 ```
 
 Notice that trailing notes are allowed at the end of a collection and at the end
-of an association within a multi-line collection. Notice that an empty catalog is
-represented as `[:]` rather than `[ ]` like with an empty list.
+of an association within a multi-line collection. Also, an empty catalog is
+represented as `[:]` rather than `[ ]` to distinguish it from an empty list
+which is discussed next.
 
 #### List
-A list collection maintains a sequence of values that are components.
+A list is a type of collection that maintains a sequence of component values.
 >     
 >     $list: "[" values "]"
 >     
@@ -857,9 +861,10 @@ A list collection maintains a sequence of values that are components.
 >         EOL <component EOL>       |
 >         ! No components.
 
-The components can be listed inline (separated by commas) or on separate lines. If
-the values are on separate lines they may include a trailing note. Here are some
-collections showing examples of lists:
+The components can be listed inline (separated by commas) or on separate lines.
+If the values are on separate lines they may include a trailing note.
+
+Here are a few examples of list collections:
 ```
 [ ]  ! An empty list.
 
@@ -876,30 +881,28 @@ collections showing examples of lists:
 ]  ! A multi-line list.
 ```
 
-Again trailing notes are allowed at the end of a collection and at the end of an
-value within a multi-line collection. Also notice that an empty list is
-represented as `[ ]`.
+Again trailing notes are allowed at the end of a collection and at the end of a
+component within a multi-line collection. An empty list is represented as `[ ]`.
 
 #### Range
-A range collection represents a range of values specified by the first and last
-values in the range. The type of bracket on each end of the range determines
-whether or not the endpoint on that end is included in the range.
+A range is a type of collection that specifies a sequence of numeric values by
+identifying the first and last values in the range.
 >     
 >     $range: ( "[" | "(" ) [numeric] ".." [numeric] ( ")" | "]" )
 >    
 >     numeric: ANGLE | DURATION | MOMENT | PERCENTAGE | PROBABILITY | REAL | RUNE
 
-The endpoint values must be convertable to a numeric value and the first value
-must be less than the last value.
-
-The brackets for the range determines whether or not the endpoints specified
-are included in the range of values:
+Each range is delimited by brackets. The type of bracket on each end of the
+range determines whether or not that endpoint is included in the range.
  * `(a..b)` - Neither endpoint is included.
  * `[a..b)` - Only the left endpoint is included.
  * `(a..b]` - Only the right endpoint is included.
  * `[a..b]` - Both endpoints are included.
 
-Here are some collections showing example ranges:
+Each endpoint value must be convertable to a numeric value and the first value
+must be less than the last value.
+
+Here are a few examples of range collections:
 ```
 [1..]       ! All natural numbers.
 
@@ -915,14 +918,6 @@ Here are some collections showing example ranges:
 
 ["a".."z"]  ! All ASCII lowercase letters.
 ```
-
-As collections, each of these types supports the methods defined for all
-sequential and indexed types:
- * `isEmpty()`
- * `getSize()`
- * `getValue(index)`
- * `getValues(range)`
- * `getIndex(value)`
 
 ### Procedures
 A procedure entity consists of a block of statements that implements an algorithm
