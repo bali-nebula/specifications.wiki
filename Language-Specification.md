@@ -826,8 +826,8 @@ A catalog is a type of collection that maintains a sequence of
 >     $value: component
 
 Each catalog is delimited by square brackets and its associations can either be
-listed inline (separated by commas) or on separate lines. If the associations
-are on separate lines each may include a trailing note.
+listed inline (separated by commas) or each on a separate line. If the
+associations are on separate lines each may include a trailing note.
 
 Each association maintains a binding between a primitive (immutable) key and a
 component value. The value part of an association may be changed but the key
@@ -861,8 +861,9 @@ A list is a type of collection that maintains a sequence of component values.
 >         EOL <component EOL>       |
 >         ! No components.
 
-The components can be listed inline (separated by commas) or on separate lines.
-If the values are on separate lines they may include a trailing note.
+Each list is delimited by square brackets and its component values can either be
+listed inline (separated by commas) or each on a separate line. If the values
+are on separate lines they may include a trailing note.
 
 Here are a few examples of list collections:
 ```
@@ -920,9 +921,8 @@ Here are a few examples of range collections:
 ```
 
 ## Procedures
-A procedure entity consists of a block of statements that implements an algorithm
-for performing tasks. Procedures can be nested to implement more complex
-algorithms.
+A procedure is a type of entity that is made up of a sequence of statements that
+define an algorithm for performing a task.
 >     
 >     $procedure: "{" statements "}"
 >     
@@ -931,8 +931,9 @@ algorithms.
 >         EOL {statement EOL} |
 >         ! No statements.
 
-The statements can be listed inline (separated by semicolons) or on separate
-lines.
+The statements can be listed inline (separated by semicolons) or each on a
+separate line. If the statements are on separate lines they may include a
+trailing note.
 
 ### Statement
 A statement describes an action to be performed by the Bali Virtual Machine™
