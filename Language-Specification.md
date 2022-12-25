@@ -961,7 +961,7 @@ The types of main clauses provide the **procedural** aspects of Bali.
 >         ifClause       |  ! "if" condition "do" procedure
 >         selectClause   |  ! "select" target <"matching" pattern "do" procedure>
 >         whileClause    |  ! "while" condition "do" procedure
->         withClause     |  ! "with" "each" value "in" sequence "do" procedure
+>         withClause     |  ! "with" "each" thing "in" sequence "do" procedure
 >         continueClause |  ! "continue" "loop"
 >         breakClause    |  ! "break" "loop"
 >         returnClause   |  ! "return" result
