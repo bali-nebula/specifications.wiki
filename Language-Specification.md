@@ -942,14 +942,14 @@ defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
 >     
->     $statement: [annotation EOL] [mainClause] [onClause] [NOTE]
+>     $statement: [annotation EOL] [mainClause [onClause] [NOTE]]
 
 A statement can also be prefaced with an annotation and/or augmented with a
-trailing note. If fact, all four parts of a statement are optional which allows
-blank lines between statements to be preserved.
+trailing note. If fact, all parts of a statement are optional which allows blank
+lines between statements to be preserved.
 
 ### Main Clause
-The main clause types provide the **procedural** aspects of Bali.
+The types of main clauses provide the **procedural** aspects of Bali.
 >     
 >     $mainClause:
 >         control    |
@@ -983,13 +983,17 @@ The main clause types provide the **procedural** aspects of Bali.
 >         discardClause  |  ! "discard" document
 >         notarizeClause    ! "notarize" document "as" moniker
 
+Notice that control statements contain additional procedures making the
+definition of a procedure recursive and providing the rich power expected of a
+programming language.
+
 The remainder of this section will focus on the syntax rules for each type of
 clause starting with the control clauses and the assigment clauses, followed by the
 messaging clauses and the repository clauses.
 
 ### If Clause
-An _if clause_ tells the BVM to execute a procedure if a boolean
-expression is true.
+An _if clause_ tells the BVM to execute the specified procedure if the specified
+boolean condition is true.
 >     
 >     $ifClause: "if" condition "do" procedure
 >     
@@ -997,20 +1001,20 @@ expression is true.
 >     
 >     $procedure: "{" statements "}"
 
-An example of this clause type is as follows:
+A simple example of this type of clause is as follows:
 ```
 if size < 0 do {
     return $less
 }
 ```
 
-Notice that there is no `else` clause as in other languages. The next clause
-type makes an else clause unnecessary.
+Notice that there is no `else` clause as in most other languages. The next type
+of clause makes an else clause unnecessary.
 
 ### Select Clause
-An _select clause_ tells the BVM to evaluate an expression and then execute the
-procedure associated with the first matching expression in a sequence of
-possible patterns.
+A _select clause_ tells the BVM to evaluate the specified target expression and
+then execute the procedure associated with the first matching pattern expression
+in a sequence of one or more possible pattern expressions.
 >     
 >     $selectClause: "select" target <"matching" pattern "do" procedure>
 >     
@@ -1020,7 +1024,10 @@ possible patterns.
 >     
 >     $procedure: "{" statements "}"
 
-An example of this clause type is as follows:
+This type of statement corresponds to a typical `switch` statement in other
+programming languages.
+
+A simple example of this type of clause is as follows:
 ```
 select color matching $red do {
     ! Do something red.
@@ -1033,29 +1040,30 @@ select color matching $red do {
 }
 ```
 
-Notice how the last matching block will match anything. It is like a typical
-`else` or `default` block in other programming languages.
+In this example the value of the variable `color` is matched against three
+possible symbols (`$red`, `$green` and `$blue`). The last matching block will
+match `any` pattern and is like a `default` clause in most languages.
 
-A select clause can be used to implement a multi-conditional if-then-else style
-statement as follows:
+A `select` clause can also be used to implement a typical multi-conditional
+if-then-else style statement as follows:
 ```
 select true matching size < 0 do {
     let $relationship := "less than"
 } matching size = 0 do {
     let $relationship := "equal to"
-} matching true do {
+} matching any do {
     let $relationship := "more than"
 }
 ```
 
-In this case, the select clause will execute the first pattern that matches
-`true` and ignore the rest. The _select clause_ and _if clause_ types are
-similar but the if clause checks a condition and the select clause matches
-patterns.
+In this case, the `select` clause causes the BVM to execute the procedure
+associated with the first pattern expression that evaluates as `true` and ignore
+the rest. Again, the last pattern matches anything so it corresponds to the
+typical `else` part of an if-then-else statement.
 
 ### While Clause
-A _while clause_ tells the BVM to repeatedly execute a procedure while a
-boolean condition is true.
+A _while clause_ tells the BVM to repeatedly execute the specified procedure
+while the specified boolean condition is true.
 >     
 >     $whileClause: "while" condition "do" procedure
 >     
@@ -1063,11 +1071,10 @@ boolean condition is true.
 >     
 >     $procedure: "{" statements "}"
 
-An example of this clause type is as follows:
+A simple example of this type of clause is as follows:
 ```
-while index < set.getSize() do {
-    list.addValue(set[index])
-    index += 1
+while size < capacity do {
+    let capacity *= 2  ! Double the capacity.
 }
 ```
 
@@ -1075,18 +1082,18 @@ while index < set.getSize() do {
 A _with clause_ tells the BVM to iterate through each value in the sequence
 represented by an expression and perform a procedure once for each value.
 >     
->     $withClause: "with" "each" segment "in" sequence "do" procedure
+>     $withClause: "with" "each" thing "in" sequence "do" procedure
 >     
->     $segment: SYMBOL
+>     $thing: SYMBOL
 >     
 >     $sequence: expression
 >     
 >     $procedure: "{" statements "}"
 
-The value from the sequence will be assigned to a symbol that can be referenced
-in the procedure.
+Each value from the sequence will be assigned to a symbol for that "thing" which
+can be then be referenced from within the procedure.
 
-An example of this clause type is as follows:
+A simple example of this type of clause is as follows:
 ```
 with each $color in list do {
     if color = $violet do {
@@ -1098,7 +1105,8 @@ with each $color in list do {
 
 Notice in the example that the comparison of two values uses the "=" operator
 rather than the "==" operator as in most other programming languages. This seems
-more intuitive and easier to read.
+more intuitive and easier to read. See the [expressions](#Expressions) for more
+details.
 
 ### Continue Clause
 A _continue clause_ tells the BVM to go back to the start of the first statement
