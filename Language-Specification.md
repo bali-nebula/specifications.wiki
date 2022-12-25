@@ -886,7 +886,7 @@ component within a multi-line collection. An empty list is represented as `[ ]`.
 
 ### Range
 A range is a type of collection that specifies a sequence of numeric values by
-identifying the first and last values in the range.
+identifying the first and last values (i.e. the endpoints) in the range.
 >     
 >     $range: ( "[" | "(" ) [numeric] ".." [numeric] ( ")" | "]" )
 >    
