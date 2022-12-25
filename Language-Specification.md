@@ -37,7 +37,7 @@ Neither are allowed as "whitespace" characters in Bali Document Notation™ (Bal
 In fact, the only allowed whitespace characters are the space (`" "`) and
 end-of-line (`"\n"`s) characters. It's simple and consistent.
 
-There are only a couple of notational conventions to be aware of when reading this
+There are only a few notational conventions to be aware of when reading this
 document.
 
 All rule definitions and token regular expressions for the language grammar will
@@ -1074,7 +1074,7 @@ while the specified boolean condition is true.
 A simple example of this type of clause is as follows:
 ```
 while size < capacity do {
-    let capacity *= 2  ! Double the capacity.
+    let capacity *= 2  ! Not enough room so double the capacity.
 }
 ```
 
@@ -1105,8 +1105,8 @@ with each $color in list do {
 
 Notice in the example that the comparison of two values uses the "=" operator
 rather than the "==" operator as in most other programming languages. This seems
-more intuitive and easier to read. See the [expressions](#Expressions) for more
-details.
+more intuitive and easier to read. See the [expressions](#Expressions) section
+for more details.
 
 ### Continue Clause
 A _continue clause_ tells the BVM to go back to the start of the first statement
@@ -1115,7 +1115,7 @@ starts the next iteration of the enclosing loop.
 >     
 >     $continueClause: "continue" "loop"
 
-An example using this clause type is as follows:
+A simple example of this type of clause is as follows:
 ```
 while firstIterator.hasNext() AND secondIterator.hasNext() do {
     let first := firstIterator.getNext()
@@ -1135,25 +1135,26 @@ out of the enclosing loop.
 >     
 >     $breakClause: "break" "loop"
 
-An example using this clause type is as follows:
+A simple example of this type of clause is as follows:
 ```
 with each value in list do {
-    if value = none {
-        break loop  ! No need to continue looking.
+    if value = candidate {
+	    let foundIt := true
+        break loop  ! No need to keep looking.
     }
 }
 ```
 
 ### Return Clause
-A _return clause_ tells the BVM to go to return control back to the calling
-procedure with a expression as the result. The calling procedure may be a
-method or function.
+A _return clause_ tells the BVM to return control back to the calling procedure
+with a expression as the result. The calling procedure will be the result of a
+method invocation.
 >     
 >     $returnClause: "return" result
 >     
 >     $result: expression
 
-A couple examples of this clause type is as follows:
+A couple simple example of this type of clause are as follows:
 ```
 return none  ! There was no result.
 
@@ -1161,10 +1162,10 @@ return /bali/types/strings/Binary/v1
 ```
 
 ### Throw Clause
-A _throw clause_ tells the BVM to walk the exception handler stack for this
-clause and all calling clauses for an exception clause that matches the type of
-an expression. If a matching exception clause is found the BVM transfers control
-to the first statement in that exception block.
+A _throw clause_ tells the BVM to search the exception handler stack for the
+current statement and all calling statements for an exception clause that
+matches the type of the specified expression. If a matching exception clause is
+found the BVM transfers control to the first statement in that exception clause.
 >     
 >     $throwClause: "throw" exception
 >     
