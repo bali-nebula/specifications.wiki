@@ -1,18 +1,18 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="50%">
 
-### _\* \* \* NOTICE \* \* \*_
+## _\* \* \* NOTICE \* \* \*_
 _This project is still under development and is for reference purposes only. If
 you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
-### Overview
+## Overview
 _Bali Document Notation™_ (aka "Bali") is a formal programming language that
 provides a rich set of entity types with which to document information and
 processes. Documents of this type can be compiled, stored and executed in
 the [Bali Nebula™](Home) on the [Bali Virtual Machine™](Machine-Specification)
 (aka "the BVM").
 
-#### Contents
+### Contents
 This language specification is organized by entity type. Each section provides
 a formal definition of the syntax rules for each entity type (or regular
 expressions for each token type) as well as an informal description along with
@@ -26,7 +26,7 @@ some simple examples.
  * [Expressions](#Expressions)
  * [Etc.](#Etc)
 
-#### Conventions
+### Conventions
 We assume the following to be true:
  * Carriage returns (`"\r"`s) are a waste of space (sorry Microsoft®, but it's
  true).
@@ -106,7 +106,7 @@ code like this:
 ]($type: /history/detectives/Headstones)
 ```
 
-### Annotations
+## Annotations
 The above examples introduce the concept of annotations. All annotations are
 represented as tokens that begin with a "!" character, reminiscent of the ⚠
 symbol to grab your attention.
@@ -117,7 +117,7 @@ Annotations are like comments in other programming languages except that they
 are **not** ignored. All annotations are accessible at run-time and are
 preserved during parsing and formatting round-trip processing of documents.
 
-#### Note
+### Note
 A note is a type of annotation that is represented by a token. A note begins
 with an exclamation mark and ends at the end of the same line.
 >     
@@ -132,7 +132,7 @@ Here is another example of a note:
 ```
 [Why tau?](https://tauday.com/tau-manifesto)
 
-#### Comment
+### Comment
 A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 >     
@@ -173,7 +173,7 @@ if size < maximum do {
 ```
 The last example shows a nested comment.
 
-### Components
+## Components
 Bali is a component-based language. Primitive component types and collections of
 components are used to build up larger components. Components can then be
 formatted as documents in a canonical way using Bali.
@@ -183,7 +183,7 @@ formatted as documents in a canonical way using Bali.
 Documents containing Bali can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
-#### Document
+### Document
 The UTF-8 encoded source code for a document is the Bali Document Notation™ for
 any component followed by an end-of-file (EOF) marker.
 >     
@@ -192,7 +192,7 @@ any component followed by an end-of-file (EOF) marker.
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition.
 
-#### Component
+### Component
 Each component must have a main entity that defines the state of the component.
 It may also have a context that is used to parameterize the state as well as an
 optional note if the component is followed by an EOL marker.
@@ -211,7 +211,7 @@ notes:
 [1..∞)  ! The ordinal numbers.
 ```
 
-#### Context
+### Context
 The context of a component provides a sequence of parameters that constrain the
 entity in some way. In other languages this is referred to as a parameterized
 type or simply as supporting "generics".
@@ -249,7 +249,7 @@ Here are some example contexts:
 )
 ```
 
-#### Entity
+### Entity
 The main entity for a component must be one of four kinds of types:
 >     
 >     $entity: element | string | collection | procedure
@@ -294,7 +294,7 @@ true  ! This is an element.
 }  ! This is a procedure.
 ```
 
-### Elements
+## Elements
 An elements is a type of entity that is truly _atomic_ and _immutable_.
 >     
 >     $element:
@@ -303,7 +303,7 @@ An elements is a type of entity that is truly _atomic_ and _immutable_.
 
 Each element type is defined as a type of token.
 
-#### Angle
+### Angle
 An angle element is a token representing a mathematical angle measured in
 radians.
 >     
@@ -335,13 +335,13 @@ Here are several examples of angles:
 The last two examples have the same value of zero due to the normalization
 process.
 
-#### Boolean
+### Boolean
 A boolean element is a token that represents the standard boolean values `true`
 and `false`.
 >     
 >     $BOOLEAN: "false" | "true"
 
-#### Duration
+### Duration
 A duration element is a token that represents a positive or negative duration
 of time. It is independent of location and of any particular date in time.
 >     
@@ -374,7 +374,7 @@ Here are several examples of durations:
 ~P1Y2M3DT4H5M6S
 ```
 
-#### Moment
+### Moment
 A moment element on the other hand is a token that represents a particular
 moment in time with respect to Greenwich, England (i.e. UTC). It can be
 parameterized to refer to a different location by appending the appropriate
@@ -407,7 +407,7 @@ Here are a few examples of moments:
 <-1-02-03T04:05:06.789>
 ```
 
-#### Number
+### Number
 A number element is a token that represents a complex number mapped to the
 [Riemann sphere](https://en.wikipedia.org/wiki/Riemann_sphere)
 which has a single _zero_ value at the south pole and a single _infinite_ value
@@ -522,7 +522,7 @@ Riemann Sphere they do have meaning on the real number line. For example, the
 numbers in the range `(-∞..+∞)` include all real numbers (see the section on
 [ranges](#Range) for a better understanding of this concept).
 
-#### Pattern
+### Pattern
 A pattern element is a token that represents a
 [regular expression](https://github.com/google/re2/wiki/Syntax) that can be used
 to match the text string patterns in other elements.
@@ -550,7 +550,7 @@ any           ! Matches any text string.
 <-1-02-03T04:05:06.789>
 ```
 
-#### Percentage
+### Percentage
 A percentage element is a token that represents the normal meaning of a
 percentage using the standard notation.
 >     
@@ -572,7 +572,7 @@ Here are a few examples of percentages:
 123.4%
 ```
 
-#### Probability
+### Probability
 A probability element is a token that represents the standard mathematical
 meaning of a probability in the range `[0..1]` of real numbers (see the
 section on [ranges](#Range) if this notation is new to you).
@@ -596,7 +596,7 @@ A few example probabilities this distinction more clear:
 1.    ! Will always occur.
 ```
 
-#### Resource
+### Resource
 A resource element is a token that represents a _universal resource identifier_
 or [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used
 to refer to and access anything on the web.
@@ -626,7 +626,7 @@ Here are a few examples of resources:
 <mailto:craterdog@gmail.com>
 ```
 
-#### Symbol
+### Symbol
 A symbol element is a token that represents the name of a local component value
 as compared with a [moniker](#Moniker) string which represents the name of a
 global component residing in the Bali Nebula™. The component may be a variable,
@@ -659,7 +659,7 @@ $List
 $getValue
 ```
 
-#### Tag
+### Tag
 A tag element is a token that represents a random identifier that is guaranteed
 to be unique within a sample space that is much smaller than the square root of
 the total number of possible tags of the same size. This eliminates the need for
@@ -673,7 +673,7 @@ The characters used for the base 32 encoding eliminate the vowels "E", "I", "O"
 and "U" to avoid confusion with zero and one and to help avoid random
 (potentially offensive) words occurring.
 
-### Strings
+## Strings
 A string is a type of entity that is made up of a sequence of more basic values
 but is treated as a single entity. Each string is immutable but its basic values
 may be iterated over.
@@ -682,7 +682,7 @@ may be iterated over.
 
 As with elements, each string type is defined as a type of token.
 
-#### Binary
+### Binary
 A binary string is a token that represents a sequence of bytes that have been
 encoded using base 64 encoding.
 >     
@@ -709,7 +709,7 @@ Here are several examples of binary strings:
 '  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
 ```
 
-#### Moniker
+### Moniker
 A moniker string is a token that represents a sequence of names in the global
 name space for components residing in the Bali Nebula™.
 >     
@@ -732,7 +732,7 @@ Here are a few examples of moniker strings:
 /acme/products/end-of-life/WizBang1000/v1.2
 ```
 
-#### Narrative
+### Narrative
 A narrative string is a token that represents a sequence of unicode characters
 (runes) spanning multiple lines. It is useful for capturing a text narrative
 without having to escape special characters like quotes and end-of-line
@@ -762,7 +762,7 @@ As shown in the example above a narrative string may contain code blocks between
 curly brackets that allow the narrative to be used as a template to be filled in
 at run-time by the Bali Virtual Machine™ (BVM).
 
-#### Quote
+### Quote
 A quote string is a token that represents a sequence of unicode characters
 (runes) within a pair of double quotes. They are used for capturing information
 about things that don't take up more than one line.
@@ -778,7 +778,7 @@ Here are a few examples of quote strings:
 "This quote contains an escaped \"."
 ```
 
-#### Version
+### Version
 A version string is a token that represents a sequence of ordinal numbers that
 specify the different version levels for a version number.
 >     
@@ -797,7 +797,7 @@ v1.2
 v3.16.5
 ```
 
-### Collections
+## Collections
 A collection is a type of entity that is made up of a sequence of values each of
 which is a component. Each collection is mutable and its values may be iterated
 over.
@@ -806,7 +806,7 @@ over.
 
 This recursive nature of components is what gives Bali its descriptive power.
 
-#### Catalog
+### Catalog
 A catalog is a type of collection that maintains a sequence of
 [associations](#Association).
 >     
@@ -851,7 +851,7 @@ of an association within a multi-line collection. Also, an empty catalog is
 represented as `[:]` rather than `[ ]` to distinguish it from an empty list
 which is discussed next.
 
-#### List
+### List
 A list is a type of collection that maintains a sequence of component values.
 >     
 >     $list: "[" values "]"
@@ -884,7 +884,7 @@ Here are a few examples of list collections:
 Again trailing notes are allowed at the end of a collection and at the end of a
 component within a multi-line collection. An empty list is represented as `[ ]`.
 
-#### Range
+### Range
 A range is a type of collection that specifies a sequence of numeric values by
 identifying the first and last values in the range.
 >     
@@ -919,7 +919,7 @@ Here are a few examples of range collections:
 ["a".."z"]  ! All ASCII lowercase letters.
 ```
 
-### Procedures
+## Procedures
 A procedure entity consists of a block of statements that implements an algorithm
 for performing tasks. Procedures can be nested to implement more complex
 algorithms.
@@ -934,7 +934,7 @@ algorithms.
 The statements can be listed inline (separated by semicolons) or on separate
 lines.
 
-#### Statement
+### Statement
 A statement describes an action to be performed by the Bali Virtual Machine™
 (BVM), possibly conditionally. Most statements consists of a main clause that
 defines the primary action to be performed and an optional exception handling
@@ -947,7 +947,7 @@ A statement can also be prefaced with an annotation and/or augmented with a
 trailing note. If fact, all four parts of a statement are optional which allows
 blank lines between statements to be preserved.
 
-#### Main Clause
+### Main Clause
 The main clause types provide the **procedural** aspects of Bali.
 >     
 >     $mainClause:
@@ -986,7 +986,7 @@ The remainder of this section will focus on the syntax rules for each type of
 clause starting with the control clauses and the assigment clauses, followed by the
 messaging clauses and the repository clauses.
 
-#### If Clause
+### If Clause
 An _if clause_ tells the BVM to execute a procedure if a boolean
 expression is true.
 >     
@@ -1006,7 +1006,7 @@ if size < 0 do {
 Notice that there is no `else` clause as in other languages. The next clause
 type makes an else clause unnecessary.
 
-#### Select Clause
+### Select Clause
 An _select clause_ tells the BVM to evaluate an expression and then execute the
 procedure associated with the first matching expression in a sequence of
 possible patterns.
@@ -1052,7 +1052,7 @@ In this case, the select clause will execute the first pattern that matches
 similar but the if clause checks a condition and the select clause matches
 patterns.
 
-#### While Clause
+### While Clause
 A _while clause_ tells the BVM to repeatedly execute a procedure while a
 boolean condition is true.
 >     
@@ -1070,7 +1070,7 @@ while index < set.getSize() do {
 }
 ```
 
-#### With Clause
+### With Clause
 A _with clause_ tells the BVM to iterate through each value in the sequence
 represented by an expression and perform a procedure once for each value.
 >     
@@ -1099,7 +1099,7 @@ Notice in the example that the comparison of two values uses the "=" operator
 rather than the "==" operator as in most other programming languages. This seems
 more intuitive and easier to read.
 
-#### Continue Clause
+### Continue Clause
 A _continue clause_ tells the BVM to go back to the start of the first statement
 in the enclosing _with clause_ or _while clause_ procedure. It essentially
 starts the next iteration of the enclosing loop.
@@ -1119,7 +1119,7 @@ while firstIterator.hasNext() AND secondIterator.hasNext() do {
 return true  ! All values are the same.
 ```
 
-#### Break Clause
+### Break Clause
 A _break clause_ tells the BVM to go to the first statement following the
 enclosing _with clause_ or _while clause_ procedure. It essentially exits
 out of the enclosing loop.
@@ -1135,7 +1135,7 @@ with each value in list do {
 }
 ```
 
-#### Return Clause
+### Return Clause
 A _return clause_ tells the BVM to go to return control back to the calling
 procedure with a expression as the result. The calling procedure may be a
 method or function.
@@ -1151,7 +1151,7 @@ return none  ! There was no result.
 return /bali/types/strings/Binary/v1
 ```
 
-#### Throw Clause
+### Throw Clause
 A _throw clause_ tells the BVM to walk the exception handler stack for this
 clause and all calling clauses for an exception clause that matches the type of
 an expression. If a matching exception clause is found the BVM transfers control
@@ -1166,7 +1166,7 @@ An example of this clause type is as follows:
 throw typeException
 ```
 
-#### Let Clause
+### Let Clause
 A _let clause_ tells the BVM to evaluate an expression and optionally
 assign the result to a recipient in various ways.
 >     
@@ -1230,7 +1230,7 @@ now()  ! The result of the intrinsic function is the result of the procedure.
 guestName  ! The value of this variable is substituted for {guestName} in a string.
 ```
 
-#### Post Clause
+### Post Clause
 A _post clause_ tells the BVM to evaluate an expression and post it as a message
 to a shared message bag in the Bali Nebula™ referred to by another expression.
 Other processes can then retrieve the message from the same bag.
@@ -1253,7 +1253,7 @@ post [
 ] to /bali/FAQs
 ```
 
-#### Retrieve Clause
+### Retrieve Clause
 A _retrieve clause_ tells the BVM to evaluate an expression as a shared message
 bag in the Bali Nebula™ from which to select a random message to be _leased_ to
 the calling process until the lease runs out or the calling process accepts or
@@ -1281,7 +1281,7 @@ An example of this clause type is as follows:
 retrieve $message from /acme/orders/new
 ```
 
-#### Accept Clause
+### Accept Clause
 An _accept clause_ tells the BVM that the calling process has has successfully
 handled a message it retrieved from a shared message bag in the Bali Nebula™.
 This causes the message to be removed permanently from the shared bag.
@@ -1295,7 +1295,7 @@ An example of this clause type is as follows:
 accept message
 ```
 
-#### Reject Clause
+### Reject Clause
 A _reject clause_ tells the BVM that the calling process was unable to handle a
 message it retrieved from a shared message bag in the Bali Nebula™. This causes
 the lease on the message to expire and the message to be available to other
@@ -1310,7 +1310,7 @@ An example of this clause type is as follows:
 reject message
 ```
 
-#### Publish Clause
+### Publish Clause
 A _publish clause_ tells the BVM to evaluate an expression and publish it as a
 global event to the Bali Nebula™. Other processes that are interested in that
 type of event will be notified asynchronously of its occurrence.
@@ -1328,7 +1328,7 @@ publish [
 ]
 ```
 
-#### Checkout Clause
+### Checkout Clause
 A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
 signed document in the Bali Nebula™, checkout a new draft version of that
 document, assign the draft version of the document to a recipient variable or
@@ -1361,7 +1361,7 @@ checkout $draft at level 3 from /acme/products/WizBang1000/v1.2  ! Returns draft
 
 Notice that there is never a value of 0 in a version level.
 
-#### Save Clause
+### Save Clause
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
 draft document in the Bali Nebula™. It returns a citation to the saved document
 which is assigned to the recipient variable or attribute.
@@ -1401,7 +1401,7 @@ save draft as $citation
 save drafts[current] as citations[current]
 ```
 
-#### Discard Clause
+### Discard Clause
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
 document from the Bali Nebula™ associated with the resulting citation.
 >     
@@ -1414,7 +1414,7 @@ An example of this clause type is as follows:
 discard $citation  ! The citation was to a draft document.
 ```
 
-#### Notarize Clause
+### Notarize Clause
 A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
 the resulting draft document, and save it permanently in the Bali Nebula™ as a
 signed document associated with a global moniker expression.
@@ -1430,7 +1430,7 @@ An example of this clause type is as follows:
 notarize report as /cool-things-R-us/reports/2020/Q3/v1.4
 ```
 
-#### On Clause
+### On Clause
 An _on clause_ is an optional clause following a main clause that tells the
 BVM what to attempt to do when an exception is thrown during the execution of
 the main clause. It provides at least one pattern to compare the exception to
@@ -1455,7 +1455,7 @@ on $exception matching rangeException do {
 }
 ```
 
-### Expressions
+## Expressions
 An expression is a fundamental building block for many of the statements defined
 above. Each expression type returns a value at run-time usually after completing
 some simple processing to determine the value.
@@ -1489,7 +1489,7 @@ The value of the variable is returned when a variable is used in an expression.
 The rest of the expression types listed above are defined in full detail in the
 next sections.
 
-#### Intrinsic Expression
+### Intrinsic Expression
 An intrinsic expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
 >     
@@ -1515,7 +1515,7 @@ sum(x, y)
 setAttribute(composite, key, value)
 ```
 
-#### Precedence Expression
+### Precedence Expression
 When the default precedence ordering and associativity of the expression types
 listed above is not what is required, an explicit precedence can be stated by
 embedding it in round brackets.
@@ -1531,7 +1531,7 @@ x * (y + z)
 (z ^ n) + 1
 ```
 
-#### Dereference Expression
+### Dereference Expression
 When the result of an expression references something else, it can be
 dereferenced by prepending an "@" to the expression.
 >     
@@ -1546,7 +1546,7 @@ Here are a few examples of dereferencing expressions:
 @/bali/types/Elements/Number/v1
 ```
 
-#### Invocation Expression
+### Invocation Expression
 A method defined within a type can be invoked either synchronously (with a
 "." operator) or asynchronously (with a "<-" operator) by sending a message to
 the result of an expression that is the target of the message. The message may
@@ -1577,7 +1577,7 @@ list<-addValue(value)
 catalog.setValue(key, value)
 ```
 
-#### Item Expression
+### Item Expression
 Composite components consisting of collections and strings are made up of values
 that are organized in a hierarchy. A specific item within the hierarchy can be
 retrieved by applying implicit or explicit indices to a composite expression.
@@ -1609,7 +1609,7 @@ order[$address]
 customers[175, $firstName]
 ```
 
-#### Chaining Expression
+### Chaining Expression
 Sequential components can be chained together to form longer sequences using the
 chain operator.
 >     
@@ -1626,7 +1626,7 @@ firstName & lastName
 existingCustomers & newCustomers
 ```
 
-#### Exponential Expression
+### Exponential Expression
 The mathematical operation of raising a base number to an exponential power is
 performed using a power operator.
 >     
@@ -1647,7 +1647,7 @@ e ^ x
 (a + b) ^ c
 ```
 
-#### Inversion Expression
+### Inversion Expression
 Bali provides three different inversion operators.
 >     
 >     $inversion: ("-" | "/" | "*") expression
@@ -1666,7 +1666,7 @@ Here are a few examples of inversion expressions:
 *(3, 4i)  ! This results in (3, -4i)
 ```
 
-#### Arithmetic Expression
+### Arithmetic Expression
 The standard arithmetic operations are supported using arithmetic operators.
 >     
 >     $arithmetic: expression ("*" | "/" | "//" | "+" | "-") expression
@@ -1698,7 +1698,7 @@ value // base
 1 - x
 ```
 
-#### Magnitude Expression
+### Magnitude Expression
 The mathematical norm of a complex number is often known as its _magnitude_.
 >     
 >     $magnitude: "|" expression "|"
@@ -1715,7 +1715,7 @@ Here are a few examples of magnitude expressions:
 |(1, ~πi)|   ! The result is 1.
 ```
 
-#### Comparison Expression
+### Comparison Expression
 There are several ways to compare two expressions using a comparison operator.
 >     
 >     $comparison: expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
@@ -1743,7 +1743,7 @@ angle > ~π
 string MATCHES pattern
 ```
 
-#### Complement Expression
+### Complement Expression
 A logical complement of an expression is supported using the complement operator.
 >     
 >     $complement: "NOT" expression
@@ -1759,7 +1759,7 @@ NOT aBoolean
 NOT aProbability
 ```
 
-#### Logical Expression
+### Logical Expression
 The standard logic operations are supported using logical operators.
 >     
 >     $logical: expression ("AND" | "SANS" | "OR" | "XOR") expression
@@ -1773,12 +1773,12 @@ Each operator results in a call to an intrinsic function:
 Note, the `a SANS b` operation is equivalent to `a AND NOT b`. And the `a XOR b`
 operation is equivalent to `(a SANS b) OR (b SANS a)`.
 
-### Etc.
+## Etc.
 This final section documents the rest of the token fragments that are used to
 define the rules and tokens defined above. It completes the formal language
 specification.
 
-#### Delimiter
+### Delimiter
 A delimiter is a token that separates other tokens used during parsing. They are
 listed in reverse ASCII order so that the longer of two delimiters with the same
 starting characters is matched before the shorter.
@@ -1788,14 +1788,14 @@ starting characters is matched before the shorter.
 >         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," | "+=" | "+" |
 >         "*=" | "*" | ")" | "(" | "&" | "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
 
-#### EOL
+### EOL
 An end-of-line character is a token that is used for separating multi-line
 parameters, associations, components, and statements. It is also used as a token
 fragment for notes, narratives and comments.
 >     
 >     $EOL: "\n"
 
-#### Float
+### Float
 A float is a token fragment that is used to represent floating point numbers. It
 is a magnitude with an optional prepended sign.
 >     
@@ -1814,7 +1814,7 @@ Here are a few examples of this token type:
 -1.23E45
 ```
 
-#### Fraction
+### Fraction
 A fraction is a token fragment that is used to construct other numeric tokens.
 >     
 >     $FRACTION: "." <"0".."9">
@@ -1822,7 +1822,7 @@ A fraction is a token fragment that is used to construct other numeric tokens.
 Note that a fraction with a value like `.000` is valid since it may be used to
 designate the number of significant digits in a floating point number.
 
-#### Identifier
+### Identifier
 An identifier is a token that is used to represent the name of variables,
 functions, and messages. It is also used as a token fragment for symbols.
 >     
@@ -1841,7 +1841,7 @@ getSize
 EOL
 ```
 
-#### Imaginary
+### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
 >     
 >     $IMAGINARY:  [SIGN] [MAGNITUDE] "i"
@@ -1855,12 +1855,12 @@ i
 1.23E45i
 ```
 
-#### Infinity
+### Infinity
 An infinite value is a token fragment that is used in numeric token types.
 >     
 >     $INFINITY: [SIGN] ("infinity" | "∞")
 
-#### Keyword
+### Keyword
 A keyword is a token that is used in the construction of statements and
 expressions. They are listed in reverse alphabetical order so that the longer of
 two keywords with the same starting characters is matched before the shorter.
@@ -1870,7 +1870,7 @@ two keywords with the same starting characters is matched before the shorter.
 >         "publish" | "post" | "on" | "notarize" | "matching" | "loop" | "level" | "let" | "in" | "if" |
 >         "from" | "each" | "do" | "discard" | "continue" | "checkout" | "break" | "at" | "as" | "accept"
 
-#### Magnitude
+### Magnitude
 A magnitude is a token fragment that is used in various numeric token types.
 >     
 >     $MAGNITUDE: E | PI | PHI | TAU | SCALAR
@@ -1887,13 +1887,13 @@ A magnitude is a token fragment that is used in various numeric token types.
 >     
 >     $EXPONENT: "E" [SIGN] ORDINAL
 
-#### Ordinal
+### Ordinal
 An ordinal is a token fragment that is used to construct other numeric tokens.
 It represents a positive integer so zero is not an ordinal.
 >     
 >     $ORDINAL: "1".."9" {"0".."9"}
 
-#### Real
+### Real
 A real is a token fragment that is used in numeric token types.
 >     
 >     $REAL: ZERO | FLOAT | INFINITY | UNDEFINED
@@ -1909,7 +1909,7 @@ Here are a few examples of this token type:
 undefined
 ```
 
-#### Rune
+### Rune
 A rune is a token fragment that represents any unicode character except an
 unescaped double quote or an end-of-line character.
 >     
@@ -1923,24 +1923,24 @@ unescaped double quote or an end-of-line character.
 >     
 >     $BASE16: "0".."9" | "a".."f"
 
-#### Sign
+### Sign
 A sign is a token fragment that is either a plus sign or minus sign. It is used
 in numeric tokens.
 >     
 >     $SIGN: "+" | "-"
 
-#### Space
+### Space
 A space is a token fragment that is used in the definition of the two multi-line
 token types ([comment](#Comment) and [narrative](#Narrative)).
 >     
 >     $SPACE: " "
 
-#### Undefined
+### Undefined
 An undefined value is a token fragment that is used in numeric token types.
 >     
 >     $UNDEFINED: "undefined"
 
-#### Zero
+### Zero
 A zero is a token fragment that is used in numeric token types.
 >     
 >     $ZERO: "0"
