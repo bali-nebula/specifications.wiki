@@ -799,77 +799,30 @@ v3.16.5
 
 ## Collections
 A collection is a type of entity that is made up of a sequence of values each of
-which is a component. Each collection is mutable and its values may be iterated
-over.
+which is a component. This recursive nature of components is what gives Bali its
+descriptive power.
 >     
->     $collection: catalog | list | range
+>     $collection: array | range | structure
 
-This recursive nature of components is what gives Bali its descriptive power.
+Each collection is mutable and its values may be iterated over.
 
-### Catalog
-A catalog is a type of collection that maintains a sequence of
-[associations](#Association).
+### Array
+An array is a type of collection that maintains a sequence of component values.
 >     
->     $catalog: "[" associations "]"
->     
->     $associations:
->         association {"," association} |
->         EOL <association EOL>         |
->         ":"  ! No associations.
->     
->     $association: key ":" value
->     
->     $key: primitive
->     
->     $primitive: element | string
->     
->     $value: component
-
-Each catalog is delimited by square brackets and its associations can either be
-listed inline (separated by commas) or each on a separate line. If the
-associations are on separate lines each may include a trailing note.
-
-Each association maintains a binding between a primitive (immutable) key and a
-component value. The value part of an association may be changed but the key
-cannot.
-
-Here are a few examples of catalog collections:
-```
-[:]  ! This is an empty catalog.
-
-[$foo: 1, $bar: 2]  ! This is an inline catalog.
-
-[
-    "pi": ~π
-    "phi": φ  ! The golden mean.
-    "e": e
-]  ! This is a multi-line catalog.
-```
-
-Notice that trailing notes are allowed at the end of a collection and at the end
-of an association within a multi-line collection. Also, an empty catalog is
-represented as `[:]` rather than `[ ]` to distinguish it from an empty list
-which is discussed next.
-
-### List
-A list is a type of collection that maintains a sequence of component values.
->     
->     $list: "[" values "]"
+>     $array: "[" values "]"
 >     
 >     $values:
 >         component {"," component} |
 >         EOL <component EOL>       |
 >         ! No components.
 
-Each list is delimited by square brackets and its component values can either be
-listed inline (separated by commas) or each on a separate line. If the values
-are on separate lines they may include a trailing note.
+Each array is delimited by square brackets and its component values can either
+be listed inline (separated by commas) or with each on a separate line. If the
+values are on separate lines each may include a trailing note.
 
-Here are a few examples of list collections:
+Here are a few examples of arrays:
 ```
-[ ]  ! An empty list.
-
-[$foo, $bar, $baz]  ! An inline list.
+[$foo, $bar, $baz]  ! An inline array.
 
 [
     $red
@@ -879,11 +832,13 @@ Here are a few examples of list collections:
     $blue
     $indigo  ! The forgotten color.
     $violet
-]  ! A multi-line list.
+]  ! A multi-line array.
+
+[ ]  ! An empty array.
 ```
 
-Again trailing notes are allowed at the end of a collection and at the end of a
-component within a multi-line collection. An empty list is represented as `[ ]`.
+The examples demonstrate trailing notes on both a value and at the end of the
+arrays.
 
 ### Range
 A range is a type of collection that specifies a sequence of numeric values by
@@ -903,8 +858,14 @@ range determines whether or not that endpoint is included in the range.
 Each endpoint value must be convertable to a numeric value and the first value
 must be less than the last value.
 
-Here are a few examples of range collections:
+Here are a few examples of ranges:
 ```
+[1..100]    ! All ordinal numbers in the range 1 to 100.
+
+[~0..~τ)    ! All legal angles where τ has the value 2π.
+
+["a".."z"]  ! All ASCII lowercase letters.
+
 [1..]       ! All natural numbers.
 
 [..]        ! All integers.
@@ -912,13 +873,52 @@ Here are a few examples of range collections:
 (0..)       ! All positive real numbers.
 
 (..)        ! All real numbers.
-
-[1..100]    ! All ordinal numbers in the range 1 to 100.
-
-[~0..~τ)    ! All legal angles where τ has the value 2π.
-
-["a".."z"]  ! All ASCII lowercase letters.
 ```
+
+### Structure
+A structure is a type of collection that maintains a sequence of
+[associations](#Association).
+>     
+>     $structure: "[" associations "]"
+>     
+>     $associations:
+>         association {"," association} |
+>         EOL <association EOL>         |
+>         ":"  ! No associations.
+>     
+>     $association: key ":" value
+>     
+>     $key: primitive
+>     
+>     $primitive: element | string
+>     
+>     $value: component
+
+An association maintains a binding between a primitive (immutable) key and a
+component value. The value part of an association may be changed but the key
+part cannot.
+
+Each structure is delimited by square brackets and its associations can either
+be listed inline (separated by commas) or with each on a separate line. If the
+associations are on separate lines each may include a trailing note.
+
+Here are a few examples of structures:
+```
+[$foo: 1, $bar: 2]  ! This is an inline structure.
+
+[
+    "pi": ~π
+    "phi": φ  ! The golden mean.
+    "e": e
+	"ordinals": [0..)
+]  ! This is a multi-line structure.
+
+[:]  ! This is an empty structure.
+```
+
+Again trailing notes are demonstrated at the end of the structures and at the
+end of an association within a multi-line structure. Also, an empty structure is
+represented as `[:]` rather than `[ ]` to distinguish it from an empty array.
 
 ## Procedures
 A procedure is a type of entity that is made up of a sequence of statements that
@@ -1137,7 +1137,7 @@ out of the enclosing loop.
 
 A simple example of this type of clause is as follows:
 ```
-with each value in list do {
+with each value in set do {
     if value = candidate {
 	    let foundIt := true
         break loop  ! No need to keep looking.
@@ -1399,10 +1399,10 @@ at least one index.
 
 Index types differ depending on the type of collection to which the index is
 referring:
- * For a list or string, the index must be an **ordinal** number in the range
- `[1..size]` of the list or string.
- * For a catalog, the index must be a primitive entity type and must match one
- of the keys in the catalog.
+ * For a string, array or range, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, array or range.
+ * For a structure, the index must be a primitive entity type and must match one
+ of the keys in the structure.
 
 A couple of examples of this clause type are as follows:
 ```
@@ -1602,10 +1602,10 @@ A sequence of index expressions is used to identify the location of the item
 within the composite component. The sequence of indices must contain at least
 one index.  Index types differ depending on the type of sequence to which the
 index is referring:
- * For a string, list or range, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, list or range.
- * For a catalog, the index must be a primitive entity type and must match one
- of the keys in the catalog.
+ * For a string, array or range, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, array or range.
+ * For a structure, the index must be a primitive entity type and must match one
+ of the keys in the structure.
 
 In either case, the indices can be used to traverse a composite structure to
 retrieve a specific item from the composite structure.
