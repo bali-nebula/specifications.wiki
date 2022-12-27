@@ -961,7 +961,7 @@ The types of main clauses provide the **procedural** aspects of Bali.
 >         ifClause       |  ! "if" condition "do" procedure
 >         selectClause   |  ! "select" target <"matching" pattern "do" procedure>
 >         whileClause    |  ! "while" condition "do" procedure
->         withClause     |  ! "with" "each" thing "in" sequence "do" procedure
+>         withClause     |  ! "with" "each" item "in" sequence "do" procedure
 >         continueClause |  ! "continue" "loop"
 >         breakClause    |  ! "break" "loop"
 >         returnClause   |  ! "return" result
@@ -1082,16 +1082,16 @@ while size < capacity do {
 A _with clause_ tells the BVM to iterate through each value in the sequence
 represented by an expression and perform a procedure once for each value.
 >     
->     $withClause: "with" "each" thing "in" sequence "do" procedure
+>     $withClause: "with" "each" item "in" sequence "do" procedure
 >     
->     $thing: SYMBOL
+>     $item: SYMBOL
 >     
 >     $sequence: expression
 >     
 >     $procedure: "{" statements "}"
 
-Each value from the sequence will be assigned to a symbol for that "thing" which
-can be then be referenced from within the procedure.
+The value of each item from the sequence will be assigned to a symbol for that
+item which can be then be referenced from within the procedure.
 
 A simple example of this type of clause is as follows:
 ```
@@ -1477,7 +1477,7 @@ some simple processing to determine the value.
 >         precedence  |  ! "(" expression ")"
 >         dereference |  ! "@" expression
 >         invocation  |  ! target ("." | "<-") method arguments
->         item        |  ! composite indices
+>         subcomponent |  ! composite indices
 >         chaining    |  ! expression "&" expression
 >         exponential |  ! expression "^" expression
 >         inversion   |  ! ("-" | "/" | "*") expression
@@ -1587,30 +1587,31 @@ list<-addValue(value)
 catalog.setValue(key, value)
 ```
 
-### Item Expression
+### Subcomponent Expression
 Composite components consisting of collections and strings are made up of values
-that are organized in a hierarchy. A specific item within the hierarchy can be
-retrieved by applying implicit or explicit indices to a composite expression.
+that are organized in a hierarchy. A specific subcomponent within the hierarchy
+can be retrieved by applying implicit or explicit indices to a composite
+expression.
 >     
->     $item: composite indices
+>     $subcomponent: composite indices
 >     
 >     $composite: expression
 >     
 >     $indices: "[" expression {"," expression} "]"
 
-A sequence of index expressions is used to identify the location of the item
-within the composite component. The sequence of indices must contain at least
-one index.  Index types differ depending on the type of sequence to which the
-index is referring:
+A sequence of index expressions is used to identify the location of the
+subcomponent within the composite component. The sequence of indices must
+contain at least one index.  Index types differ depending on the type of
+sequence to which the index is referring:
  * For a string, array or range, the index must be an **ordinal** number in the
  range `[1..size]` for the size of the string, array or range.
  * For a structure, the index must be a primitive entity type and must match one
  of the keys in the structure.
 
 In either case, the indices can be used to traverse a composite structure to
-retrieve a specific item from the composite structure.
+retrieve a specific subcomponent from the composite structure.
 
-Here are a few examples of item expressions:
+Here are a few examples of subcomponent expressions:
 ```
 colors[index]
 
