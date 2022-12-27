@@ -1471,21 +1471,21 @@ above. Each expression type returns a value at run-time usually after completing
 some simple processing to determine the value.
 >     
 >     $expression:
->         component   |  ! entity [context] [NOTE]
->         intrinsic   |  ! function arguments
->         variable    |  ! IDENTIFIER
->         precedence  |  ! "(" expression ")"
->         dereference |  ! "@" expression
->         invocation  |  ! target ("." | "<-") method arguments
+>         component    |  ! entity [context] [NOTE]
+>         intrinsic    |  ! function arguments
+>         variable     |  ! IDENTIFIER
+>         precedence   |  ! "(" expression ")"
+>         dereference  |  ! "@" expression
+>         invocation   |  ! target ("." | "<-") method arguments
 >         subcomponent |  ! composite indices
->         chaining    |  ! expression "&" expression
->         exponential |  ! expression "^" expression
->         inversion   |  ! ("-" | "/" | "*") expression
->         arithmetic  |  ! expression ("*" | "/" | "//" | "+" | "-") expression
->         magnitude   |  ! "|" expression "|"
->         comparison  |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
->         complement  |  ! "NOT" expression
->         logical        ! expression ("AND" | "SANS" | "OR" | "XOR") expression
+>         chaining     |  ! expression "&" expression
+>         exponential  |  ! expression "^" expression
+>         inversion    |  ! ("-" | "/" | "*") expression
+>         arithmetic   |  ! expression ("*" | "/" | "//" | "+" | "-") expression
+>         magnitude    |  ! "|" expression "|"
+>         comparison   |  ! expression ("<" | "=" | ">" | "≠" | "IS" | "MATCHES") expression
+>         complement   |  ! "NOT" expression
+>         logical         ! expression ("AND" | "SANS" | "OR" | "XOR") expression
 
 The expression types listed above are in the order of their precedence. All
 expression types are **left** associative meaning that an expression like
