@@ -802,51 +802,17 @@ A collection is a type of entity that is made up of a sequence of values each of
 which is a component. This recursive nature of components is what gives Bali its
 descriptive power.
 >     
->     $collection: array | range | structure
+>     $collection: range | series | structure
 
 Each collection is mutable and its values may be iterated over.
 
-### Array
-An array is a type of collection that maintains a sequence of component values.
->     
->     $array: "[" values "]"
->     
->     $values:
->         component {"," component} |
->         EOL <component EOL>       |
->         ! No components.
-
-Each array is delimited by square brackets and its component values can either
-be listed inline (separated by commas) or with each on a separate line. If the
-values are on separate lines each may include a trailing note.
-
-Here are a few examples of arrays:
-```
-[$foo, $bar, $baz]  ! An inline array.
-
-[
-    $red
-    $orange
-    $yellow
-    $green
-    $blue
-    $indigo  ! The forgotten color.
-    $violet
-]  ! A multi-line array.
-
-[ ]  ! An empty array.
-```
-
-The examples demonstrate trailing notes on both a value and at the end of the
-arrays.
-
 ### Range
-A range is a type of collection that specifies a sequence of numeric values by
+A range is a type of collection that specifies a sequence of primitive values by
 identifying the first and last values (i.e. the endpoints) in the range.
 >     
->     $range: ( "[" | "(" ) [numeric] ".." [numeric] ( ")" | "]" )
+>     $range: ( "[" | "(" ) [primitive] ".." [primitive] ( ")" | "]" )
 >    
->     numeric: ANGLE | DURATION | MOMENT | PERCENTAGE | PROBABILITY | REAL | RUNE
+>     primitive: element | string
 
 Each range is delimited by brackets. The type of bracket on each end of the
 range determines whether or not that endpoint is included in the range.
@@ -855,8 +821,8 @@ range determines whether or not that endpoint is included in the range.
  * `(a..b]` - Only the right endpoint is included.
  * `[a..b]` - Both endpoints are included.
 
-Each endpoint value must be convertable to a numeric value and the first value
-must be less than the last value.
+Primitive endpoint values are ordered and the first value must come before the
+last value when listed in order.
 
 Here are a few examples of ranges:
 ```
@@ -874,6 +840,40 @@ Here are a few examples of ranges:
 
 (..)        ! All real numbers.
 ```
+
+### Series
+An series is a type of collection that maintains a sequence of component values.
+>     
+>     $series: "[" values "]"
+>     
+>     $values:
+>         component {"," component} |
+>         EOL <component EOL>       |
+>         ! No components.
+
+Each series is delimited by square brackets and its component values can either
+be listed inline (separated by commas) or with each on a separate line. If the
+values are on separate lines each may include a trailing note.
+
+Here are a few examples of series:
+```
+[$foo, $bar, $baz]  ! An inline series.
+
+[
+    $red
+    $orange
+    $yellow
+    $green
+    $blue
+    $indigo  ! The forgotten color.
+    $violet
+]  ! A multi-line series.
+
+[ ]  ! An empty series.
+```
+
+The examples demonstrate trailing notes on both a value and at the end of the
+series.
 
 ### Structure
 A structure is a type of collection that maintains a sequence of
@@ -910,7 +910,7 @@ Here are a few examples of structures:
     "pi": ~π
     "phi": φ  ! The golden mean.
     "e": e
-	"ordinals": [0..)
+    "ordinals": [0..)
 ]  ! This is a multi-line structure.
 
 [:]  ! This is an empty structure.
@@ -918,7 +918,7 @@ Here are a few examples of structures:
 
 Again trailing notes are demonstrated at the end of the structures and at the
 end of an association within a multi-line structure. Also, an empty structure is
-represented as `[:]` rather than `[ ]` to distinguish it from an empty array.
+represented as `[:]` rather than `[ ]` to distinguish it from an empty series.
 
 ## Procedures
 A procedure is a type of entity that is made up of a sequence of statements that
@@ -1139,7 +1139,7 @@ A simple example of this type of clause is as follows:
 ```
 with each value in set do {
     if value = candidate {
-	    let foundIt := true
+        let foundIt := true
         break loop  ! No need to keep looking.
     }
 }
@@ -1399,8 +1399,8 @@ at least one index.
 
 Index types differ depending on the type of collection to which the index is
 referring:
- * For a string, array or range, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, array or range.
+ * For a string, range or series, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, range or series.
  * For a structure, the index must be a primitive entity type and must match one
  of the keys in the structure.
 
@@ -1522,7 +1522,7 @@ sine(~π / 2)
 
 sum(x, y)
 
-setAttribute(composite, key, value)
+setValue(series, index, value)
 ```
 
 ### Precedence Expression
@@ -1603,8 +1603,8 @@ A sequence of index expressions is used to identify the location of the
 subcomponent within the composite component. The sequence of indices must
 contain at least one index.  Index types differ depending on the type of
 sequence to which the index is referring:
- * For a string, array or range, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, array or range.
+ * For a string, range or series, the index must be an **ordinal** number in the
+ range `[1..size]` for the size of the string, range or series.
  * For a structure, the index must be a primitive entity type and must match one
  of the keys in the structure.
 
