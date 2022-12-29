@@ -83,7 +83,7 @@ here is the definition of the notation using itself, in homage to
 >     
 >     $NOTE: "! " {~EOL}
 >     
->     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
+>     $COMMENT: "!>" EOL {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
 >     
 >     $EOL: "\n"
 >     
@@ -136,7 +136,7 @@ Here is another example of a note:
 A comment is a more complex type of annotation that is also represented by a
 token. Comments are delimited by exclamation marks and span multiple lines.
 >     
->     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
+>     $COMMENT: "!>" EOL {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
 
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
@@ -419,11 +419,11 @@ other numbers map somewhere onto the surface of the sphere.
 >     
 >     $REAL: ZERO | FLOAT | INFINITY | UNDEFINED
 >     
->     $IMAGINARY:  [SIGN] [MAGNITUDE] "i"
+>     $IMAGINARY: [SIGN] [MAGNITUDE] "i"
 >     
 >     $COMPLEX: "(" (RECTANGULAR | POLAR) ")"
 >     
->     $RECTANGULAR:  FLOAT ", " FLOAT "i"
+>     $RECTANGULAR: FLOAT ", " FLOAT "i"
 >     
 >     $POLAR: MAGNITUDE "e^" ANGLE "i"
 
@@ -848,7 +848,7 @@ An series is a type of collection that maintains a sequence of component values.
 >     
 >     $values:
 >         component {"," component} |
->         EOL <component EOL>       |
+>         EOL <component EOL> |
 >         ! No components.
 
 Each series is delimited by square brackets and its component values can either
@@ -883,7 +883,7 @@ A structure is a type of collection that maintains a sequence of
 >     
 >     $associations:
 >         association {"," association} |
->         EOL <association EOL>         |
+>         EOL <association EOL> |
 >         ":"  ! No associations.
 >     
 >     $association: key ":" value
@@ -1855,7 +1855,7 @@ EOL
 ### Imaginary
 An imaginary is a token fragment that is used in numeric token types.
 >     
->     $IMAGINARY:  [SIGN] [MAGNITUDE] "i"
+>     $IMAGINARY: [SIGN] [MAGNITUDE] "i"
 
 Here are a few examples of this token type:
 ```
@@ -1930,7 +1930,7 @@ unescaped double quote or an end-of-line character.
 >     
 >     $UNICODE:
 >         "u" BASE16 BASE16 BASE16 BASE16 |
->         "U" BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 
+>         "U" BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16
 >     
 >     $BASE16: "0".."9" | "a".."f"
 
