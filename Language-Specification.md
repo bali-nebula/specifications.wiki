@@ -21,6 +21,7 @@ some simple examples.
  * [Components](#Components)
  * [Elements](#Elements)
  * [Strings](#Strings)
+ * [Ranges](#Ranges)
  * [Collections](#Collections)
  * [Procedures](#Procedures)
  * [Expressions](#Expressions)
