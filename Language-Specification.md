@@ -252,13 +252,15 @@ Here are some example contexts:
 ### Entity
 The main entity for a component must be one of four kinds of types:
 >     
->     $entity: element | string | collection | procedure
+>     $entity: element | string | range | collection | procedure
 
 Each kind has a general set of characteristics:
  * [Elements](#Elements) are atomic and immutable.
  * [Strings](#Strings) are also immutable but may be seen as a sequence of some
  more basic type of information that can be iterated over like bytes, ordinal
  numbers, unicode characters (aka "runes"), or the names in a name space.
+ * [Ranges](#Ranges) are bounded ranges of ordered primitive values. Ranges are
+ mutable.
  * [Collections](#Collections) are sequences of other components and therefore
  not atomic. They too can be iterated over but unlike strings **are** mutable.
  * [Procedures](#Procedures) represent sequences of statements that can be
@@ -797,16 +799,7 @@ v1.2
 v3.16.5
 ```
 
-## Collections
-A collection is a type of entity that is made up of a sequence of values each of
-which is a component. This recursive nature of components is what gives Bali its
-descriptive power.
->     
->     $collection: range | series | structure
-
-Each collection is mutable and its values may be iterated over.
-
-### Range
+## Ranges
 A range is a type of collection that specifies a sequence of primitive values by
 identifying the first and last values (i.e. the endpoints) in the range.
 >     
@@ -824,22 +817,61 @@ range determines whether or not that endpoint is included in the range.
 Primitive endpoint values are ordered and the first value must come before the
 last value when listed in order.
 
-Here are a few examples of ranges:
+### Interval
+An interval is a range whose primitive values are discrete and can be mapped to
+a subset of the integers. An interval may be iterated over since the
+corresponding integers in the range can be iterated over.
+
+Here are a few examples of intervals:
 ```
 [1..100]    ! All ordinal numbers in the range 1 to 100.
 
-[~0..~τ)    ! All legal angles where τ has the value 2π.
-
 ["a".."z"]  ! All ASCII lowercase letters.
 
-[1..]       ! All natural numbers.
+[1..+∞]     ! All ordinals.
 
-[..]        ! All integers.
+[-∞..+∞]    ! All integers.
+```
+
+Notice that when an infinity is involved, the type of bracket determines whether
+the interval is over integers or real numbers.
+
+### Spectrum
+A spectrum is a range whose primitive values are continuous and can be mapped
+to arbitrarily long strings. Since the set of all strings is not discrete a
+spectrum cannot be iterated over.
+
+Here are a few examples of spectra:
+```
+["A".."Fe")      ! The words in a dictionary beginning with "A" and ending before "Fe".
+
+[$red..$violet]  ! The colors of the rainbow (a true spectrum!).
+
+[v1.2..v1.6]     ! A range of valid version numbers.
+```
+
+### Continuum
+A continuum is a range whose primitive values are continuous and can be mapped
+to a subset of the real numbers. Like a spectrum, a continuum is not discrete
+and cannot be iterated over.
+
+Here are a few examples of continua:
+```
+[~0..~τ)    ! All legal angles where τ has the value 2π.
 
 (0..)       ! All positive real numbers.
 
 (..)        ! All real numbers.
 ```
+
+## Collections
+A collection is a type of entity that is made up of a sequence of values each of
+which is a component. This recursive nature of components is what gives Bali its
+descriptive power.
+>     
+>     $collection: series | structure
+
+Each collection is mutable and its values may be iterated over.
 
 ### Series
 An series is a type of collection that maintains a sequence of component values.
