@@ -348,13 +348,21 @@ and `false`.
 A duration element is a token that represents a positive or negative duration
 of time. It is independent of location and of any particular date in time.
 >     
->     $DURATION: "~" [SIGN] "P" (WEEKS | DATES [TIMES])
+>     $DURATION: "~" [SIGN] "P" (WEEKS | [YEARS] [MONTHS] [DAYS] ["T" [HOURS] [MINUTES] [SECONDS]])
 >     
 >     $WEEKS: TIMESPAN "W"
 >     
->     $DATES: [TIMESPAN "Y"] [TIMESPAN "M"] [TIMESPAN "D"]
+>     $YEARS: TIMESPAN "Y"
 >     
->     $TIMES: "T" [TIMESPAN "H"] [TIMESPAN "M"] [TIMESPAN "S"]
+>     $MONTHS: TIMESPAN "M"
+>     
+>     $DAYS: TIMESPAN "D"
+>     
+>     $HOURS: TIMESPAN "H"
+>     
+>     $MINUTES: TIMESPAN "M"
+>     
+>     $SECONDS: TIMESPAN "S"
 >     
 >     $TIMESPAN: ZERO | ORDINAL [FRACTION]
 
@@ -846,9 +854,9 @@ Here are a few examples of spectra:
 ```
 ["A".."Fe")      ! The words in a dictionary beginning with "A" and ending before "Fe".
 
-[$red..$violet]  ! The colors of the rainbow (a true spectrum!).
+[$red..$violet]  ! The colors of the rainbow (a literal spectrum!).
 
-[v1.2..v1.6]     ! A range of valid version numbers.
+(v1.2..v1.6]     ! A range of valid version numbers.
 ```
 
 ### Continuum
