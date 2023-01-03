@@ -1483,11 +1483,14 @@ notarize report as /cool-things-R-us/reports/2020/Q3/v1.4
 
 ### On Clause
 An _on clause_ is an optional clause following a main clause that tells the
-BVM what to attempt to do when an exception is thrown during the execution of
-the main clause. It provides at least one pattern to compare the exception to
-and an associated procedure to be executed if the pattern matches.
+BVM what to attempt to do when failure (exception or system error) occurs during
+the execution of the main clause. It provides at least one pattern to compare
+the cause of the failure to and an associated procedure to be executed if the
+pattern matches.
 >     
->     $onClause: "on" "$exception" <"matching" pattern "do" procedure>
+>     $onClause: "on" failure <"matching" pattern "do" procedure>
+>     
+>     $failure: SYMBOL
 >     
 >     $pattern: expression
 >     
