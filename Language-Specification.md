@@ -47,15 +47,29 @@ be shown using _Bali Wirth Syntax Notation™_ (aka "BWSN") a
 notation in quoted blocks with a vertical line to the left of it. For example,
 here is the definition of the notation using itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
->         
+>     
 >     !>
->         A formal definition of Bali Wirth Syntax Notation (BWSN) using
->         Bali Wirth Syntax Notation itself.
+>         A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali
+>         Wirth Syntax Notation™ itself. The token names are identified by all
+>         CAPITAL characters and the rule names are identified by lowerCamelCase
+>         characters. The starting rule is $syntax.
 >     <!
 >     
->     $syntax: <production | COMMENT>
+>     $syntax: <production | COMMENT> EOF  ! EOF is the end-of-file marker.
+>     
+>     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
+>     
+>     $EOL: "\n"
+>     
+>     $SPACE: " "  ! All spaces are ignored.
 >     
 >     $production: SYMBOL ":" rule [NOTE] <EOL>
+>     
+>     $SYMBOL: "$" IDENTIFIER
+>     
+>     $IDENTIFIER: LETTER {LETTER | DIGIT}
+>     
+>     $NOTE: "! " {~EOL}
 >     
 >     $rule: <factor> {"|" [[NOTE] EOL] <factor>}
 >     
@@ -69,26 +83,9 @@ here is the definition of the notation using itself, in homage to
 >         "{" rule "}"           |  ! Indicates zero or more repetitions of the rule.
 >         "<' rule ">"              ! Indicates one or more repetitions of the rule.
 >     
->     $literal: "'" <~"'"> "'" | '"' <~'"'> '"'
->     
->     
->     !>
->         TOKEN DEFINITIONS
->     <!
->     
->     $SYMBOL: "$" IDENTIFIER
->     
->     $IDENTIFIER: LETTER {LETTER | DIGIT}
->     
 >     $CATAGORY: "LETTER" | "DIGIT"  ! The Unicode code points catagories L and N.
 >     
->     $NOTE: "! " {~EOL}
->     
->     $COMMENT: "!>" EOL {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
->     
->     $EOL: "\n"
->     
->     $SPACE: " "  ! All spaces are ignored.
+>     $literal: "'" <~"'"> "'" | '"' <~'"'> '"'
 
 The rule names are in `lowerCamelCase` and the token names are in `UPPERCASE`.
 As with Bali a rule or token name being defined has a "$" prepended to it, and
