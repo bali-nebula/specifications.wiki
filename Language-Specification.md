@@ -966,7 +966,7 @@ define an algorithm for performing a task.
 >     
 >     $statements:
 >         statement {";" statement} |
->         EOL <statement EOL> |
+>         EOL <[statement] EOL> |  ! Allows blank lines.
 >         ! No statements.
 
 The statements can be listed inline (separated by semicolons) or each on a
