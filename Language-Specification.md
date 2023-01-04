@@ -969,7 +969,7 @@ define an algorithm for performing a task.
 >     
 >     $statements:
 >         statement {";" statement} |
->         EOL {statement EOL} |
+>         EOL <statement EOL> |
 >         ! No statements.
 
 The statements can be listed inline (separated by semicolons) or each on a
@@ -983,11 +983,10 @@ defines the primary action to be performed and an optional exception handling
 clause that attempts to handle any exceptions that are thrown while executing
 the main clause.
 >     
->     $statement: [annotation EOL] [mainClause [onClause] [NOTE]]
+>     $statement: [annotation EOL] mainClause [onClause] [NOTE]
 
 A statement can also be prefaced with an annotation and/or augmented with a
-trailing note. If fact, all parts of a statement are optional which allows blank
-lines between statements to be preserved.
+trailing note. If fact, all but the main clause of a statement is optional.
 
 ### Main Clause
 The types of main clauses provide the **procedural** aspects of Bali.
