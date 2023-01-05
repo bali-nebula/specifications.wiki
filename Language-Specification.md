@@ -1830,14 +1830,12 @@ define the rules and tokens defined above. It completes the formal language
 specification.
 
 ### Delimiter
-A delimiter is a token that separates other tokens used during parsing. They are
-listed in reverse ASCII order so that the longer of two delimiters with the same
-starting characters is matched before the shorter.
+A delimiter is a token that separates other tokens used during parsing.
 >     
 >     $DELIMITER: 
 >         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "≠" | "<-" | "<" |
 >         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," | "+=" | "+" |
->         "*=" | "*" | ")" | "(" | "&" | "XOR" | "SANS" | "OR" | "NOT" | "MATCHES" | "IS" | "AND"
+>         "*=" | "*" | ")" | "(" | "&" | "NOT" | "AND" | "SANS" | "OR" | "XOR" | "IS" | "MATCHES"
 
 ### EOL
 An end-of-line character is a token that is used for separating multi-line
@@ -1913,13 +1911,12 @@ An infinite value is a token fragment that is used in numeric token types.
 
 ### Keyword
 A keyword is a token that is used in the construction of statements and
-expressions. They are listed in reverse alphabetical order so that the longer of
-two keywords with the same starting characters is matched before the shorter.
+expressions.
 >     
 >     $KEYWORD:
->         "with" | "while" | "to" | "throw" | "select" | "save" | "return" | "retrieve" | "reject" |
->         "publish" | "post" | "on" | "notarize" | "matching" | "loop" | "level" | "let" | "in" | "if" |
->         "from" | "each" | "do" | "discard" | "continue" | "checkout" | "break" | "at" | "as" | "accept"
+>         "accept" | "as" | "at" | "break" | "checkout" | "continue" | "discard" | "do" | "each" | "from" |
+>         "if" | "in" | "let" | "level" | "loop" | "matching" | "notarize" | "on" | "post" | "publish" |
+>         "reject" | "retrieve" | "return" | "save" | "select" | "throw" | "to" | "while" | "with"
 
 ### Magnitude
 A magnitude is a token fragment that is used in various numeric token types.
