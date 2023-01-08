@@ -914,8 +914,7 @@ The examples demonstrate trailing notes on both a value and at the end of the
 series.
 
 ### Structure
-A structure is a type of collection that maintains a sequence of
-[associations](#Association).
+A structure is a type of collection that maintains a sequence of associations.
 >     
 >     $structure: "[" associations "]"
 >     
