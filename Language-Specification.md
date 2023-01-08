@@ -875,7 +875,7 @@ A collection is a type of entity that is made up of a sequence of values each of
 which is a component. This recursive nature of components is what gives Bali its
 descriptive power.
 >     
->     $collection: series | structure
+>     $collection: series | mapping
 
 Each collection is mutable and its values may be iterated over.
 
@@ -913,10 +913,11 @@ Here are a few examples of series:
 The examples demonstrate trailing notes on both a value and at the end of the
 series.
 
-### Structure
-A structure is a type of collection that maintains a sequence of associations.
+### Mapping
+A mapping is a type of collection that maintains a sequence of associations
+between keys and values.
 >     
->     $structure: "[" associations "]"
+>     $mapping: "[" associations "]"
 >     
 >     $associations:
 >         association {"," association} |
@@ -935,26 +936,26 @@ An association maintains a binding between a primitive (immutable) key and a
 component value. The value part of an association may be changed but the key
 part cannot.
 
-Each structure is delimited by square brackets and its associations can either
+Each mapping is delimited by square brackets and its associations can either
 be listed inline (separated by commas) or with each on a separate line. If the
 associations are on separate lines each may include a trailing note.
 
-Here are a few examples of structures:
+Here are a few examples of mappings:
 ```
-[$foo: 1, $bar: 2]  ! This is an inline structure.
+[$foo: 1, $bar: 2]  ! This is an inline mapping.
 
 [
     "pi": ~π
     "phi": φ  ! The golden mean.
     "e": e
     "ordinals": [0..)
-]  ! This is a multi-line structure.
+]  ! This is a multi-line mapping.
 
-[:]  ! This is an empty structure.
+[:]  ! This is an empty mapping.
 ```
 
-Again trailing notes are demonstrated at the end of the structures and at the
-end of an association within a multi-line structure. Also, an empty structure is
+Again trailing notes are demonstrated at the end of the mappings and at the
+end of an association within a multi-line mapping. Also, an empty mapping is
 represented as `[:]` rather than `[ ]` to distinguish it from an empty series.
 
 ## Procedures
@@ -1433,12 +1434,12 @@ a composite component. Since we are accessing the value of the variable its
 identifier is used rather than its name (symbol). The sequence must contain
 at least one index.
 
-Index types differ depending on the type of collection to which the index is
-referring:
+Index types differ depending on the type of composite component to which the
+index is referring:
  * For a string, range or series, the index must be an **ordinal** number in the
  range `[1..size]` for the size of the string, range or series.
- * For a structure, the index must be a primitive entity type and must match one
- of the keys in the structure.
+ * For a mapping, the index must be a primitive entity type and must match one
+ of the keys in the mapping.
 
 A couple of examples of this clause type are as follows:
 ```
@@ -1641,14 +1642,14 @@ expression.
 A sequence of index expressions is used to identify the location of the
 subcomponent within the composite component. The sequence of indices must
 contain at least one index.  Index types differ depending on the type of
-sequence to which the index is referring:
+composite component to which the index is referring:
  * For a string, range or series, the index must be an **ordinal** number in the
  range `[1..size]` for the size of the string, range or series.
- * For a structure, the index must be a primitive entity type and must match one
- of the keys in the structure.
+ * For a mapping, the index must be a primitive entity type and must match one
+ of the keys in the mapping.
 
-In either case, the indices can be used to traverse a composite structure to
-retrieve a specific subcomponent from the composite structure.
+In either case, the indices can be used to traverse a composite component to
+retrieve a specific subcomponent from the composite component.
 
 Here are a few examples of subcomponent expressions:
 ```
