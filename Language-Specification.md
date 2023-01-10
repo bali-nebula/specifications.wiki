@@ -880,18 +880,18 @@ descriptive power.
 Each collection is mutable and its values may be iterated over.
 
 ### Series
-An series is a type of collection that maintains a sequence of component values.
+An series is a type of collection that maintains a sequence of components.
 >     
->     $series: "[" values "]"
+>     $series: "[" components "]"
 >     
->     $values:
+>     $components:
 >         component {"," component} |
 >         EOL <component EOL> |
 >         ! No components.
 
-Each series is delimited by square brackets and its component values can either
-be listed inline (separated by commas) or with each on a separate line. If the
-values are on separate lines each may include a trailing note.
+Each series is delimited by square brackets and its component can either be
+listed inline (separated by commas) or with each component on a separate line.
+If the values are on separate lines each component may include a trailing note.
 
 Here are a few examples of series:
 ```
@@ -910,12 +910,12 @@ Here are a few examples of series:
 [ ]  ! An empty series.
 ```
 
-The examples demonstrate trailing notes on both a value and at the end of the
-series.
+The examples demonstrate trailing notes on both a component and at the end of
+the series.
 
 ### Mapping
 A mapping is a type of collection that maintains a sequence of associations
-between keys and values.
+between keys and component values.
 >     
 >     $mapping: "[" associations "]"
 >     
