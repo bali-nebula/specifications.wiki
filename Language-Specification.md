@@ -613,13 +613,13 @@ to refer to and access anything on the web.
 >     
 >     $SCHEME: ("a".."z" | "A".."Z") {"a".."z" | "A".."Z" | "0".."9" | "+" | "-" | "."}
 >     
->     $AUTHORITY: <~"/">
+>     $AUTHORITY: <~("/" | EOL)>
 >     
->     $PATH: {~("?" | "#" | ">")}
+>     $PATH: {~("?" | "#" | ">" | EOL)}
 >     
->     $QUERY: {~("#" | ">")}
+>     $QUERY: {~("#" | ">" | EOL)}
 >     
->     $FRAGMENT: {~">"}
+>     $FRAGMENT: {~(">" | EOL)}
 
 The different parts of a resource have the standard syntax and meaning. The only
 thing special about the Bali Document Notation™ (Bali) for a URI is that each
