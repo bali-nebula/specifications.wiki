@@ -49,10 +49,10 @@ here is the definition of the notation using itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
 >     
 >     !>
->         A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali
->         Wirth Syntax Notation™ itself. The token names are identified by all
->         CAPITAL characters and the rule names are identified by lowerCamelCase
->         characters. The starting rule is $syntax.
+>     A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali
+>     Wirth Syntax Notation™ itself. The token names are identified by all
+>     CAPITAL characters and the rule names are identified by lowerCamelCase
+>     characters. The starting rule is $syntax.
 >     <!
 >     
 >     $syntax: <production | COMMENT> EOF  ! EOF is the end-of-file marker.
@@ -148,25 +148,25 @@ multi-line comment.
 Here are a couple examples of comments:
 ```
 !>
-    This is a very simple comment.
+This is a very simple comment.
 <!
 
 !>
-    Here is a more complex comment that spans
-    multiple lines.
+Here is a more complex comment that spans
+multiple lines.
 <!
 
 !>
-    This block of code is commented out for testing purposes:
-    if size < maximum do {
-        !>
-            Use the flooglehicky algorithm to adjust
-            the size as needed.
-        <!
-        with each $value in list do {
-            ! Insert the flooglehicky code here...
-        }
+This block of code is commented out for testing purposes:
+if size < maximum do {
+    !>
+    Use the flooglehicky algorithm to adjust
+    the size as needed.
+    <!
+    with each $value in list do {
+        ! Insert the flooglehicky code here...
     }
+}
 <!
 ```
 The last example shows a nested comment.
@@ -284,11 +284,11 @@ true  ! This is an element.
 {
     let $counter := 1
     !>
-        COMMENTED OUT FOR TESTING...
-        with each $value in list do {
-            let $value += counter
-            let $counter += 1
-        }
+    COMMENTED OUT FOR TESTING...
+    with each $value in list do {
+        let $value += counter
+        let $counter += 1
+    }
     <!
     return list
 }  ! This is a procedure.
@@ -694,7 +694,7 @@ As with elements, each string type is defined as a type of token.
 A binary string is a token that represents a sequence of bytes that have been
 encoded using base 64 encoding.
 >     
->     $BINARY: "'" {BASE64 | SPACE | EOL} "'"
+>     $BINARY: "'>" {BASE64 | SPACE | EOL} "<'"
 >     
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
@@ -703,18 +703,18 @@ base 64 encoded characters or whitespace characters.
 
 Here are several examples of binary strings:
 ```
-''  ! This is an empty binary string.
+'><'  ! This is an empty binary string.
 
-'NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ'
+'>NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ<'
 
-'
-    EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
-    WnQ4dN6fednRMep1pKYUVsEXaTz63jIwM62ID0hCukrP3CRiHZwYIgKnQ00w
-    Rrk30KChDM1NILvA675+T6yR7P3xg/d8v/Rd35WPe4fZ5ACLzf6J7+ZTGDws
-    SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
-    oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
-    JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
-'  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
+'>
+EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
+WnQ4dN6fednRMep1pKYUVsEXaTz63jIwM62ID0hCukrP3CRiHZwYIgKnQ00w
+Rrk30KChDM1NILvA675+T6yR7P3xg/d8v/Rd35WPe4fZ5ACLzf6J7+ZTGDws
+SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
+oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
+JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
+<'  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
 ```
 
 ### Moniker
@@ -758,11 +758,11 @@ embed other narratives.
 Here is a simple example of a narrative strings:
 ```
 ">
-    Dear {guestName},
-    Welcome to the Bali Nebula™ where we say "Bali is out of this World!".
-    
-    Your guide,
-    The craterdog
+Dear {guestName},
+Welcome to the Bali Nebula™ where we say "Bali is out of this World!".
+
+Your guide,
+The craterdog
 <"
 ```
 
