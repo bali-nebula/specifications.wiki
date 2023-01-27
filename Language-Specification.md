@@ -148,25 +148,25 @@ multi-line comment.
 Here are a couple examples of comments:
 ```
 !>
-This is a very simple comment.
+    This is a very simple comment.
 <!
 
-    !>
+!>
     Here is a more complex comment that spans
-    multiple lines and is indented.
-    <!
+    multiple lines.
+<!
 
 !>
-This block of code is commented out for testing purposes:
-if size < maximum do {
-    !>
-    Use the flooglehicky algorithm to adjust
-    the size as needed.
-    <!
-    with each $value in list do {
-        ! Insert the flooglehicky code here...
+    This block of code is commented out for testing purposes:
+    if size < maximum do {
+        !>
+            Use the flooglehicky algorithm to adjust
+            the size as needed.
+        <!
+        with each $value in list do {
+            ! Insert the flooglehicky code here...
+        }
     }
-}
 <!
 ```
 The last example shows a nested comment.
@@ -284,11 +284,11 @@ true  ! This is an element.
 {
     let $counter := 1
     !>
-    COMMENTED OUT FOR TESTING...
-    with each $value in list do {
-        let $value += counter
-        let $counter += 1
-    }
+        COMMENTED OUT FOR TESTING...
+        with each $value in list do {
+            let $value += counter
+            let $counter += 1
+        }
     <!
     return list
 }  ! This is a procedure.
