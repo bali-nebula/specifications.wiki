@@ -694,7 +694,7 @@ As with elements, each string type is defined as a type of token.
 A binary string is a token that represents a sequence of bytes that have been
 encoded using base 64 encoding.
 >     
->     $BINARY: "'>" EOL {BASE64 | SPACE | EOL} EOL {SPACE} "<'"
+>     $BINARY: "'>" EOL <<BASE64> {SPACE} EOL> {SPACE} "<'"
 >     
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
@@ -703,9 +703,9 @@ base 64 encoded characters or whitespace characters.
 
 Here are several examples of binary strings:
 ```
-'><'  ! This is an empty binary string.
-
-'>NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ<'
+'>
+NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ
+<'
 
 '>
 EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
