@@ -736,7 +736,7 @@ Here a couple examples of bytecode strings:
 ```
 ''  ! An empty bytecode string.
 
-'a1b2 c3d4 e5f6`
+'a1b2 c3d4 e5f6'
 ```
 
 ### Moniker
