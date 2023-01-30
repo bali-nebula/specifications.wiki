@@ -686,7 +686,7 @@ A string is a type of entity that is made up of a sequence of more basic values
 but is treated as a single entity. Each string is immutable but its basic values
 may be iterated over.
 >     
->     $string: BINARY | MONIKER | NARRATIVE | QUOTE | VERSION
+>     $string: BINARY | BYTECODE | MONIKER | NARRATIVE | QUOTE | VERSION
 
 As with elements, each string type is defined as a type of token.
 
@@ -694,14 +694,18 @@ As with elements, each string type is defined as a type of token.
 A binary string is a token that represents a sequence of bytes that have been
 encoded using base 64 encoding.
 >     
->     $BINARY: "'>" EOL <{SPACE} <BASE64> EOL> {SPACE} "<'"
+>     $BINARY: "'>" EOL {{SPACE} <BASE64> EOL} {SPACE} "<'"
 >     
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
-Each binary string is delimited by single quote angle bracket pairs.
+Each binary string spans multiple lines and is delimited by single quote angle
+bracket pairs.
 
 Here are several examples of binary strings:
 ```
+'>
+<'  ! An empty binary string (like the contents of an empty file).
+
 '>
 NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ
 <'
@@ -714,6 +718,25 @@ SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
 oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
 JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
 <'  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
+```
+
+### Bytecode
+A bytecode string is a token that represents a sequence of BVM instructions
+that have been encoded using base 16 (hexadecimal) encoding.
+>     
+>     $BYTECODE: "'" {INSTRUCTION {SPACE INSTRUCTION}} "'"
+>     
+>     $INSTRUCTION: BASE16 BASE16 BASE16 BASE16
+>     
+>     $BASE16: "0".."9" | "a".."f"
+
+Each bytecode string is delimited by single quotes.
+
+Here a couple examples of bytecode strings:
+```
+''  ! An empty bytecode string.
+
+'a1b2 c3d4 e5f6`
 ```
 
 ### Moniker
@@ -1967,8 +1990,6 @@ unescaped double quote or an end-of-line character.
 >     $UNICODE:
 >         "u" BASE16 BASE16 BASE16 BASE16 |
 >         "U" BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16 BASE16
->     
->     $BASE16: "0".."9" | "a".."f"
 
 ### Sign
 A sign is a token fragment that is either a plus sign or minus sign. It is used
