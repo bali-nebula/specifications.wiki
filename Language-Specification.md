@@ -49,10 +49,10 @@ here is the definition of the notation using itself, in homage to
 [Douglas Hofstadter](https://en.wikipedia.org/wiki/G%C3%B6del%2C_Escher%2C_Bach):
 >     
 >     !>
->     A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali
->     Wirth Syntax Notation™ itself. The token names are identified by all
->     CAPITAL characters and the rule names are identified by lowerCamelCase
->     characters. The starting rule is $syntax.
+>     A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali Wirth
+>     Syntax Notation™ itself. The token names are identified by all CAPTITAL
+>     characters and the rule names are identified by lowerCamelCase characters.
+>     The starting rule is $syntax.
 >     <!
 >     
 >     $syntax: <production | COMMENT> EOF  ! EOF is the end-of-file marker.
