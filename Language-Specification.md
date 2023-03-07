@@ -1318,11 +1318,11 @@ An example of this clause type is as follows:
 ```
 post [
     $question: "Why aren't the messages in message bags ordered?"
-    $answer: "
+    $answer: ">
         The messages are received and stored by servers that are distributed
         across the Bali Nebula™ so the order that they are received is
         meaningless, or at least "relative" according to Einstein.
-    "
+    <"
 ] to /bali/FAQs
 ```
 
