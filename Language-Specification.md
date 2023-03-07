@@ -139,34 +139,34 @@ token. Comments are delimited by exclamation marks and span multiple lines.
 Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
 
-The comment token type is the first of two token types that span multiple lines
-(the second being [narratives](#Narrative)). To make this clear we include in
-the delimiters angle brackets that point in the direction of the multi-line
-comment. This makes it easy to distinguish between a single line note and a
-multi-line comment.
+The comment token type is the first of three token types that span multiple
+lines (the others being [binaries](#Binary) and [narratives](#Narrative)). To
+make this clear we include in the delimiters angle brackets that point in the
+direction of the multi-line comment. This makes it easy to distinguish between a
+single line note and a multi-line comment.
 
 Here are a couple examples of comments:
 ```
 !>
-This is a very simple comment.
+    This is a very simple comment.
 <!
 
 !>
-Here is a more complex comment that spans
-multiple lines.
+    Here is a more complex comment that spans
+    multiple lines.
 <!
 
 !>
-This block of code is commented out for testing purposes:
-if size < maximum do {
-    !>
-    Use the flooglehicky algorithm to adjust
-    the size as needed.
-    <!
-    with each $value in list do {
-        ! Insert the flooglehicky code here...
+    This block of code is commented out for testing purposes:
+    if size < maximum do {
+        !>
+            Use the flooglehicky algorithm to adjust
+            the size as needed.
+        <!
+        with each $value in list do {
+            ! Insert the flooglehicky code here...
+        }
     }
-}
 <!
 ```
 The last example shows a nested comment.
@@ -698,8 +698,11 @@ encoded using base 64 encoding.
 >     
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
-Each binary string spans multiple lines and is delimited by single quote angle
-bracket pairs.
+The binary string type is the second of three types that span multiple lines
+(the others being [comments](#Comment) and [narratives](#Narrative)). As with
+the other multi-line types we include as part of the delimiters angle brackets
+that point in the direction of the multi-line binary string. This makes it easy
+to distinguish between single line bytecode and a multi-line binary string.
 
 Here are several examples of binary strings:
 ```
@@ -707,16 +710,16 @@ Here are several examples of binary strings:
 <'  ! An empty binary string (like the contents of an empty file).
 
 '>
-NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ
+    NyiXwRMG7OzG8P8y21A6lTFKWU6sFel5vCaYw1kslyq0gLkJTMHu5iNaFRwZ
 <'
 
 '>
-EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
-WnQ4dN6fednRMep1pKYUVsEXaTz63jIwM62ID0hCukrP3CRiHZwYIgKnQ00w
-Rrk30KChDM1NILvA675+T6yR7P3xg/d8v/Rd35WPe4fZ5ACLzf6J7+ZTGDws
-SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
-oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
-JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
+    EEzlwvUOVeuvUfs/IbPxLTZQqSFuy50r/XLCHdtnkB/fdwTzcwd3ManlLh+G
+    WnQ4dN6fednRMep1pKYUVsEXaTz63jIwM62ID0hCukrP3CRiHZwYIgKnQ00w
+    Rrk30KChDM1NILvA675+T6yR7P3xg/d8v/Rd35WPe4fZ5ACLzf6J7+ZTGDws
+    SZX92PsBv+4fiMG4dLUMxjnNVvN9LElT9nVy7BAB9i5PiBOr2hFuV8+FTTBy
+    oE89y7SjSM7BLw7m6DEfYJf5sapuz05pythmmqcqbbU9eDWkEfLbaS5MxYdN
+    JocIaQNamhzDhmriK0WEWNdUdzRC992R2ZkTYAQ8vg
 <'  ! This is a multi-line binary string with 60 characters (45 bytes) per line.
 ```
 
@@ -770,21 +773,22 @@ without having to escape special characters like quotes and end-of-line
 >     
 >     $NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {SPACE} '<"'
 
-The narrative string type is the second of two types that span multiple lines
-(the first being [comments](#Comment)). As with comments we include as part of
-the delimiters angle brackets that point in the direction of the multi-line
-narrative. This makes it easy to distinguish between a single line quote and a
-multi-line narrative. Also as with comments narratives are recursive and may
-embed other narratives.
+The narrative string type is the third of three types that span multiple lines
+(the others being [comments](#Comment) and [binaries](#Binary)). As with
+the other multi-line types we include as part of the delimiters angle brackets
+that point in the direction of the multi-line narrative string. This makes it
+easy to distinguish between a single line quote and a multi-line narrative
+string. Also, as with comments, narratives strings are recursive and may embed
+other narratives strings.
 
 Here is a simple example of a narrative strings:
 ```
 ">
-Dear {guestName},
-Welcome to the Bali Nebula™ where we say "Bali is out of this World!".
+    Dear {guestName},
+    Welcome to the Bali Nebula™ where we say "Bali is out of this World!".
 
-Your guide,
-The craterdog
+    Your guide,
+    The craterdog
 <"
 ```
 
