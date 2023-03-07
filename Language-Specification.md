@@ -236,13 +236,13 @@ Here are some example contexts:
 ```
 ($units: $Meters)
 
-($type: /bali/types/collections/Set($ValueType: /bali/types/elements/Symbol))
+($type: /bali/types/collections/Set/v1($ValueType: /bali/types/elements/Symbol/v1))
 
 (
     $type: /starbucks/types/Transaction/v2.3
     $tag: #HSPJ9GJ347D6D294YS0R6TQW33GDCSRS
     $version: v1
-    $permissions: /bali/permissions/Public/v1
+    $permissions: /bali/permissions/public/v1
     $previous: none
 )
 ```
@@ -760,7 +760,7 @@ Here are a few examples of moniker strings:
 ```
 /bali
 
-/bali/types/strings/Moniker
+/bali/types/strings/Moniker/v1
 
 /acme/products/end-of-life/WizBang1000/v1.2
 ```
@@ -1619,7 +1619,7 @@ Here are a few examples of dereferencing expressions:
 
 @<https://google.com>
 
-@/bali/types/Elements/Number/v1
+@/bali/types/elements/Number/v1
 ```
 
 ### Invocation Expression
