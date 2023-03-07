@@ -2002,8 +2002,8 @@ in numeric tokens.
 >     $SIGN: "+" | "-"
 
 ### Space
-A space is a token fragment that is used in the definition of the two multi-line
-token types ([comment](#Comment) and [narrative](#Narrative)).
+A space is a token fragment that is used in the definition of the multi-line
+token types ([binary](#Binary), [comment](#Comment) and [narrative](#Narrative)).
 >     
 >     $SPACE: " "
 
