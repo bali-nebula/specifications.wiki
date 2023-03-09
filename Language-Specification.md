@@ -835,7 +835,7 @@ v3.16.5
 A range is a type of collection that specifies a sequence of primitive values by
 identifying the first and last values (i.e. the endpoints) in the range.
 >     
->     $range: ( "[" | "(" ) [primitive] ".." [primitive] ( ")" | "]" )
+>     $range: ( "[" | "(" ) primitive ".." primitive ( ")" | "]" )
 >    
 >     primitive: element | string
 
@@ -851,26 +851,19 @@ last value when listed in order.
 
 ### Interval
 An interval is a range whose primitive values are discrete and can be mapped to
-a subset of the integers. An interval may be iterated over since the
-corresponding integers in the range can be iterated over.
+a finite subset of the integers. Since the set of values in the range is finite
+the range of values can be iterated over.
 
 Here are a few examples of intervals:
 ```
 [1..100]    ! All ordinal numbers in the range 1 to 100.
 
 ["a".."z"]  ! All ASCII lowercase letters.
-
-[1..+∞]     ! All ordinals.
-
-[-∞..+∞]    ! All integers.
 ```
 
-Notice that when an infinity is involved, the type of bracket determines whether
-the interval is over integers or real numbers.
-
 ### Spectrum
-A spectrum is a range whose primitive values are continuous and can be mapped
-to arbitrarily long strings. Since the set of all strings is not discrete a
+A spectrum is a range whose primitive values are discrete but can be mapped
+to arbitrarily long strings. Since the set of all strings is not finite a
 spectrum cannot be iterated over.
 
 Here are a few examples of spectra:
@@ -884,16 +877,16 @@ Here are a few examples of spectra:
 
 ### Continuum
 A continuum is a range whose primitive values are continuous and can be mapped
-to a subset of the real numbers. Like a spectrum, a continuum is not discrete
-and cannot be iterated over.
+to a subset of the real numbers. Again, since the set of primitive vallues is
+infinite, a continuum cannot be iterated over.
 
 Here are a few examples of continua:
 ```
-[~0..~τ)    ! All legal angles where τ has the value 2π.
+[~0..~τ)  ! All legal angles where τ has the value 2π.
 
-(0..)       ! All positive real numbers.
+[0..+∞)   ! All non-negative real numbers.
 
-(..)        ! All real numbers.
+(-∞..+∞)  ! All real numbers.
 ```
 
 ## Collections
