@@ -877,7 +877,7 @@ Here are a few examples of spectra:
 
 ### Continuum
 A continuum is a range whose primitive values are continuous and can be mapped
-to a subset of the real numbers. Again, since the set of primitive vallues is
+to a subset of the real numbers. Again, since the set of primitive values is
 infinite, a continuum cannot be iterated over.
 
 Here are a few examples of continua:
