@@ -298,8 +298,8 @@ true  ! This is an element.
 An elements is a type of entity that is truly _atomic_ and _immutable_.
 >     
 >     $element:
->         ANGLE | BOOLEAN | DURATION | MOMENT | NUMBER | PATTERN |
->         PERCENTAGE | PROBABILITY | RESOURCE | SYMBOL | TAG
+>         ANGLE | BOOLEAN | DURATION | MOMENT | NUMBER | PATTERN | PERCENTAGE |
+>         PROBABILITY | RESOURCE
 
 Each element type is defined as a type of token.
 
@@ -634,59 +634,14 @@ Here are a few examples of resources:
 <mailto:craterdog@gmail.com>
 ```
 
-### Symbol
-A symbol element is a token that represents the name of a local component value
-as compared with a [moniker](#Moniker) string which represents the name of a
-global component residing in the Bali Nebula™. The component may be a variable,
-attribute, parameter or procedure.
->     
->     $SYMBOL: "$" IDENTIFIER
-
-The _name_ of the component is the symbol for that component. Each symbols is
-prefixed with the a "$" character. The value of the component itself is just
-the identifier part of the symbol without the "$" prefix.
-
-A symbol is specified when a component value is being assigned to it, either
-in a `let` clause or in an explicit attribute or parameter declaration. The
-identifier for the symbol is used when accessing the component value associated
-with it.
-
-Most programming languages don't make the distinction between name of a
-component and the value of the component, but by doing so, Bali allows symbols
-to be assigned as the value of other symbols which is very powerful for certain
-applications.
-
-Here are a few examples of symbols:
-```
-$index
-
-$x
-
-$List
-
-$getValue
-```
-
-### Tag
-A tag element is a token that represents a random identifier that is guaranteed
-to be unique within a sample space that is much smaller than the square root of
-the total number of possible tags of the same size. This eliminates the need for
-a central service for generating unique identifiers.
->     
->     $TAG: "#" <BASE32>
->     
->     $BASE32: "0".."9" | "A".."D" | "F".."H" | "J".."N" | "P".."T" | "V".."Z"
-
-The characters used for the base 32 encoding eliminate the vowels "E", "I", "O"
-and "U" to avoid confusion with zero and one and to help avoid random
-(potentially offensive) words occurring.
-
 ## Strings
 A string is a type of entity that is made up of a sequence of more basic values
 but is treated as a single entity. Each string is immutable but its basic values
 may be iterated over.
 >     
->     $string: BINARY | BYTECODE | MONIKER | NARRATIVE | QUOTE | VERSION
+>     $string:
+>         BINARY | BYTECODE | MONIKER | NARRATIVE | QUOTE | SYMBOL | TAG |
+>         VERSION
 
 As with elements, each string type is defined as a type of token.
 
@@ -811,6 +766,53 @@ Here are a few examples of quote strings:
 
 "This quote contains an escaped \"."
 ```
+
+### Symbol
+A symbol string is a token that represents the name of a local component value
+as compared with a [moniker](#Moniker) string which represents the name of a
+global component residing in the Bali Nebula™. The component may be a variable,
+attribute, parameter or procedure.
+>     
+>     $SYMBOL: "$" IDENTIFIER
+
+The _name_ of the component is the symbol for that component. Each symbols is
+prefixed with the a "$" character. The value of the component itself is just
+the identifier part of the symbol without the "$" prefix.
+
+A symbol is specified when a component value is being assigned to it, either
+in a `let` clause or in an explicit attribute or parameter declaration. The
+identifier for the symbol is used when accessing the component value associated
+with it.
+
+Most programming languages don't make the distinction between name of a
+component and the value of the component, but by doing so, Bali allows symbols
+to be assigned as the value of other symbols which is very powerful for certain
+applications.
+
+Here are a few examples of symbols:
+```
+$index
+
+$x
+
+$List
+
+$getValue
+```
+
+### Tag
+A tag string is a token that represents a random identifier that is guaranteed
+to be unique within a sample space that is much smaller than the square root of
+the total number of possible tags of the same size. This eliminates the need for
+a central service for generating unique identifiers.
+>     
+>     $TAG: "#" <BASE32>
+>     
+>     $BASE32: "0".."9" | "A".."D" | "F".."H" | "J".."N" | "P".."T" | "V".."Z"
+
+The characters used for the base 32 encoding eliminate the vowels "E", "I", "O"
+and "U" to avoid confusion with zero and one and to help avoid random
+(potentially offensive) words occurring.
 
 ### Version
 A version string is a token that represents a sequence of ordinal numbers that
