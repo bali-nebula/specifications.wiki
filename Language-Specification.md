@@ -605,7 +605,7 @@ A few example probabilities this distinction more clear:
 ```
 
 ### Resource
-A resource element is a token that represents a _universal resource identifier_
+A resource element is a token that represents a _uniform resource identifier_
 or [URI](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) and is used
 to refer to and access anything on the web.
 >     
