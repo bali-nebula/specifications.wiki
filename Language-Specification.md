@@ -52,10 +52,10 @@ here is the definition of the notation using itself, in homage to
 >         A formal definition of Bali Wirth Syntax Notation™ (BWSN) using Bali Wirth
 >         Syntax Notation™ itself. The token names are identified by all CAPTITAL
 >         characters and the rule names are identified by lowerCamelCase characters.
->         The starting rule is "$syntax".
+>         The starting rule is "$grammar".
 >     <!
 >     
->     $syntax: <production | COMMENT> EOF  ! EOF is the end-of-file marker.
+>     $grammar: <production | COMMENT> EOF  ! EOF is the end-of-file marker.
 >     
 >     $COMMENT: "!>" EOL  {COMMENT | ~"<!"} EOL {SPACE} "<!"  ! Allows recursion.
 >     
@@ -185,7 +185,7 @@ with no loss of information in a round-trip lifecycle.
 The UTF-8 encoded source code for a document is the Bali Document Notation™ for
 any component followed by an end-of-file (EOF) marker.
 >     
->     $source: component EOF
+>     $document: component EOF
 
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition.
@@ -1037,9 +1037,9 @@ The types of main clauses provide the **procedural** aspects of Bali.
 >     
 >     $repository:
 >         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
->         saveClause     |  ! "save" document "as" recipient
->         discardClause  |  ! "discard" document
->         notarizeClause    ! "notarize" document "as" moniker
+>         saveClause     |  ! "save" record "as" recipient
+>         discardClause  |  ! "discard" record
+>         notarizeClause    ! "notarize" record "as" moniker
 
 Notice that control statements contain additional procedures making the
 definition of a procedure recursive and providing the rich power expected of a
@@ -1398,8 +1398,8 @@ publish [
 
 ### Checkout Clause
 A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
-signed document in the Bali Nebula™, checkout a new draft version of that
-document, assign the draft version of the document to a recipient variable or
+signed record in the Bali Nebula™, checkout a new draft version of that
+record, assign the draft version of the record to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
 >     
 >     $checkoutClause: "checkout" recipient ["at" "level" ordinal] "from" moniker
@@ -1431,12 +1431,12 @@ Notice that there is never a value of 0 in a version level.
 
 ### Save Clause
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
-draft document in the Bali Nebula™. It returns a citation to the saved document
+draft record in the Bali Nebula™. It returns a citation to the saved record
 which is assigned to the recipient variable or attribute.
 >     
->     $saveClause: "save" document "as" recipient
+>     $saveClause: "save" record "as" recipient
 >     
->     $document: expression
+>     $record: expression
 >     
 >     $recipient: name | attribute
 >     
@@ -1471,25 +1471,25 @@ save drafts[current] as citations[current]
 
 ### Discard Clause
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
-document from the Bali Nebula™ associated with the resulting citation.
+record from the Bali Nebula™ associated with the resulting citation.
 >     
->     $discardClause: "discard" document
+>     $discardClause: "discard" record
 >     
->     $document: expression
+>     $record: expression
 
 An example of this clause type is as follows:
 ```
-discard $citation  ! The citation was to a draft document.
+discard $citation  ! The citation was to a draft record.
 ```
 
 ### Notarize Clause
 A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
-the resulting draft document, and save it permanently in the Bali Nebula™ as a
-signed document associated with a global moniker expression.
+the resulting draft record, and save it permanently in the Bali Nebula™ as a
+signed record associated with a global moniker expression.
 >     
->     $notarizeClause: "notarize" document "as" moniker
+>     $notarizeClause: "notarize" record "as" moniker
 >     
->     $document: expression
+>     $record: expression
 >     
 >     $moniker: expression
 
