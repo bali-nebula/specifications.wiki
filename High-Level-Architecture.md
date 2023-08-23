@@ -39,8 +39,6 @@ blocks for composite components. The element types are as follows:
  * **Percentage** - a normal percentage value
  * **Probability** - a mathematical probability in the range [0..1]
  * **Resource** - a web resource (URI)
- * **Symbol** - the identifying name for a variable, method, function, etc.
- * **Tag** - a potentially galactically unique random identifier
 
 #### Strings
 Each type of string is also immutable but may be seen as a sequence of some
@@ -51,6 +49,8 @@ are as follows:
  * **Moniker** - an identifier referencing a citation in a global namespace
  * **Narrative** - a multiline quoted text string
  * **Quote** - a singleline quoted text string
+ * **Symbol** - the identifying name for a variable, method, function, etc.
+ * **Tag** - a potentially galactically unique random identifier
  * **Version** - a version string made of ordinal version numbers
 
 #### Collections
