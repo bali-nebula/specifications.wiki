@@ -208,7 +208,7 @@ ledger that captures what was requested and how many digital tokens it cost the
 account. This audit trail is permanent and irrefutable.
 
 For more details on the account management aspects of the Nebula Services
-see the relevant [use cases](Use-Case-Model#Account-Management).
+see the relevant [use cases](Use-Case-Model#account-management).
 
 #### Document Management
 The Nebula Services provide a document repository in which all draft and
@@ -223,7 +223,7 @@ messages and events are not directly accessable and are managed by the Nebula
 Services as part of the message processing activities.
 
 For more details on the document management aspects of the Nebula Services
-see the relevant [use cases](Use-Case-Model#Document-Management).
+see the relevant [use cases](Use-Case-Model#document-management).
 
 #### Message Processing
 Clients, using their browsers, and processes running in the Bali Nebula™ can
@@ -236,7 +236,7 @@ Nebula Services will notify all interested clients and processes that the event
 has occurred.
 
 For more details on the message processing aspects of the Nebula Services
-see the relevant [use cases](Use-Case-Model#Message-Processing).
+see the relevant [use cases](Use-Case-Model#message-processing).
 
 ### Nebula Applications
 The top tier of the pyramid shows a few of the next generation applications that

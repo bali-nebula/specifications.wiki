@@ -17,15 +17,15 @@ This language specification is organized by entity type. Each section provides
 a formal definition of the syntax rules for each entity type (or regular
 expressions for each token type) as well as an informal description along with
 some simple examples.
- * [Annotations](#Annotations)
- * [Components](#Components)
- * [Elements](#Elements)
- * [Strings](#Strings)
- * [Ranges](#Ranges)
- * [Collections](#Collections)
- * [Procedures](#Procedures)
- * [Expressions](#Expressions)
- * [Etc.](#Etc)
+ * [Annotations](#annotations)
+ * [Components](#components)
+ * [Elements](#elements)
+ * [Strings](#strings)
+ * [Ranges](#ranges)
+ * [Collections](#collections)
+ * [Procedures](#procedures)
+ * [Expressions](#expressions)
+ * [Etc.](#etc)
 
 ### Conventions
 We assume the following to be true:
@@ -140,7 +140,7 @@ Comments may be nested allowing a block of code already containing comments to
 be commented out for testing purposes.
 
 The comment token type is the first of three token types that span multiple
-lines (the others being [binaries](#Binary) and [narratives](#Narrative)). To
+lines (the others being [binaries](#binary) and [narratives](#narrative)). To
 make this clear we include in the delimiters angle brackets that point in the
 direction of the multi-line comment. This makes it easy to distinguish between a
 single line note and a multi-line comment.
@@ -253,15 +253,15 @@ The main entity for a component must be one of four kinds of types:
 >     $entity: element | string | range | collection | procedure
 
 Each kind has a general set of characteristics:
- * [Elements](#Elements) are atomic and immutable.
- * [Strings](#Strings) are also immutable but may be seen as a sequence of some
+ * [Elements](#elements) are atomic and immutable.
+ * [Strings](#strings) are also immutable but may be seen as a sequence of some
  more basic type of information that can be iterated over like bytes, ordinal
  numbers, unicode characters (aka "runes"), or the names in a name space.
- * [Ranges](#Ranges) are bounded ranges of ordered primitive values. Ranges are
+ * [Ranges](#ranges) are bounded ranges of ordered primitive values. Ranges are
  mutable.
- * [Collections](#Collections) are sequences of other components and therefore
+ * [Collections](#collections) are sequences of other components and therefore
  not atomic. They too can be iterated over but unlike strings **are** mutable.
- * [Procedures](#Procedures) represent sequences of statements that can be
+ * [Procedures](#procedures) represent sequences of statements that can be
  executed by the Bali Virtual Machine™ (aka "the BVM"). Procedures are not
  generally viewed as being mutable but there is no hard restriction on this.
 
@@ -318,7 +318,7 @@ refer to the [Tau Manifesto](https://tauday.com/tau-manifesto) for a fun and
 thought provoking read.
 
 If you are unfamiliar with the range notation (i.e. `[0..τ)`) see the section
-on [ranges](#Range) for a descriptions of what they are and what the round and
+on [ranges](#range) for a descriptions of what they are and what the round and
 square brackets shown in the normalization range mean.
 
 Here are several examples of angles:
@@ -528,7 +528,7 @@ infinity
 One final note, even though the values `-∞` and `+∞` have no meaning on the
 Riemann Sphere they do have meaning on the real number line. For example, the
 numbers in the range `(-∞..+∞)` include all real numbers (see the section on
-[ranges](#Range) for a better understanding of this concept).
+[ranges](#range) for a better understanding of this concept).
 
 ### Pattern
 A pattern element is a token that represents a
@@ -583,7 +583,7 @@ Here are a few examples of percentages:
 ### Probability
 A probability element is a token that represents the standard mathematical
 meaning of a probability in the range `[0..1]` of real numbers (see the
-section on [ranges](#Range) if this notation is new to you).
+section on [ranges](#range) if this notation is new to you).
 >     
 >     $PROBABILITY: FRACTION | ONE
 >     
@@ -629,7 +629,7 @@ Here are a few examples of resources:
 ```
 <https://google.com>
 
-<https://github.com/bali-nebula/specifications/wiki/Language-Specification#Elements>
+<https://github.com/bali-nebula/specifications/wiki/Language-Specification#elements>
 
 <mailto:craterdog@gmail.com>
 ```
@@ -654,7 +654,7 @@ encoded using base 64 encoding.
 >     $BASE64: "A".."Z" | "a".."z" | "0".."9" | "+" | "/"
 
 The binary string type is the second of three types that span multiple lines
-(the others being [comments](#Comment) and [narratives](#Narrative)). As with
+(the others being [comments](#comment) and [narratives](#narrative)). As with
 the other multi-line types we include as part of the delimiters angle brackets
 that point in the direction of the multi-line binary string. This makes it easy
 to distinguish between single line bytecode and a multi-line binary string.
@@ -729,7 +729,7 @@ without having to escape special characters like quotes and end-of-line
 >     $NARRATIVE: '">' EOL {NARRATIVE | ~'<"'} EOL {SPACE} '<"'
 
 The narrative string type is the third of three types that span multiple lines
-(the others being [comments](#Comment) and [binaries](#Binary)). As with
+(the others being [comments](#comment) and [binaries](#binary)). As with
 the other multi-line types we include as part of the delimiters angle brackets
 that point in the direction of the multi-line narrative string. This makes it
 easy to distinguish between a single line quote and a multi-line narrative
@@ -769,7 +769,7 @@ Here are a few examples of quote strings:
 
 ### Symbol
 A symbol string is a token that represents the name of a local component value
-as compared with a [moniker](#Moniker) string which represents the name of a
+as compared with a [moniker](#moniker) string which represents the name of a
 global component residing in the Bali Nebula™. The component may be a variable,
 attribute, parameter or procedure.
 >     
@@ -1163,7 +1163,7 @@ with each $color in list do {
 
 Notice in the example that the comparison of two values uses the "=" operator
 rather than the "==" operator as in most other programming languages. This seems
-more intuitive and easier to read. See the [expressions](#Expressions) section
+more intuitive and easier to read. See the [expressions](#expressions) section
 for more details.
 
 ### Continue Clause
@@ -1998,7 +1998,7 @@ in numeric tokens.
 
 ### Space
 A space is a token fragment that is used in the definition of the multi-line
-token types ([binary](#Binary), [comment](#Comment) and [narrative](#Narrative)).
+token types ([binary](#binary), [comment](#comment) and [narrative](#narrative)).
 >     
 >     $SPACE: " "
 
