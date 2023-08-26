@@ -182,10 +182,10 @@ Documents containing Bali can be parsed back into their corresponding components
 with no loss of information in a round-trip lifecycle.
 
 ### Document
-The UTF-8 encoded source code for a document is the Bali Document Notation™ for
-any component followed by an end-of-file (EOF) marker.
+The UTF-8 encoded source for a document is the Bali Document Notation™ for any
+component followed by an end-of-file (EOF) marker.
 >     
->     $document: component EOF
+>     $source: component EOF
 
 The end-of-file (EOF) marker is not actually a character. It simply means that
 there are no additional characters after the component definition.
@@ -1037,9 +1037,9 @@ The types of main clauses provide the **procedural** aspects of Bali.
 >     
 >     $repository:
 >         checkoutClause |  ! "checkout" recipient ["at" "level" ordinal] "from" moniker
->         saveClause     |  ! "save" record "as" recipient
->         discardClause  |  ! "discard" record
->         notarizeClause    ! "notarize" record "as" moniker
+>         saveClause     |  ! "save" document "as" recipient
+>         discardClause  |  ! "discard" document
+>         notarizeClause    ! "notarize" document "as" moniker
 
 Notice that control statements contain additional procedures making the
 definition of a procedure recursive and providing the rich power expected of a
@@ -1398,8 +1398,8 @@ publish [
 
 ### Checkout Clause
 A _checkout clause_ tells the BVM to evaluate an expression for a citation to a
-signed record in the Bali Nebula™, checkout a new draft version of that
-record, assign the draft version of the record to a recipient variable or
+signed document in the Bali Nebula™, checkout a new draft version of that
+document, assign the draft version of the document to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
 >     
 >     $checkoutClause: "checkout" recipient ["at" "level" ordinal] "from" moniker
@@ -1431,12 +1431,12 @@ Notice that there is never a value of 0 in a version level.
 
 ### Save Clause
 A _save clause_ tells the BVM to evaluate an expression and save the resulting
-draft record in the Bali Nebula™. It returns a citation to the saved record
+draft document in the Bali Nebula™. It returns a citation to the saved document
 which is assigned to the recipient variable or attribute.
 >     
->     $saveClause: "save" record "as" recipient
+>     $saveClause: "save" document "as" recipient
 >     
->     $record: expression
+>     $document: expression
 >     
 >     $recipient: name | attribute
 >     
@@ -1471,25 +1471,25 @@ save drafts[current] as citations[current]
 
 ### Discard Clause
 A _discard clause_ tells the BVM to evaluate an expression and discard the draft
-record from the Bali Nebula™ associated with the resulting citation.
+document from the Bali Nebula™ associated with the resulting citation.
 >     
->     $discardClause: "discard" record
+>     $discardClause: "discard" document
 >     
->     $record: expression
+>     $document: expression
 
 An example of this clause type is as follows:
 ```
-discard $citation  ! The citation was to a draft record.
+discard $citation  ! The citation was to a draft document.
 ```
 
 ### Notarize Clause
 A _notarize clause_ tells the BVM to evaluate an expression, digitally notarize
-the resulting draft record, and save it permanently in the Bali Nebula™ as a
-signed record associated with a global moniker expression.
+the resulting draft document, and save it permanently in the Bali Nebula™ as a
+signed document associated with a global moniker expression.
 >     
->     $notarizeClause: "notarize" record "as" moniker
+>     $notarizeClause: "notarize" document "as" moniker
 >     
->     $record: expression
+>     $document: expression
 >     
 >     $moniker: expression
 
