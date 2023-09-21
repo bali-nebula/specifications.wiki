@@ -248,7 +248,7 @@ Here are some example contexts:
 ```
 
 ### Entity
-The main entity for a component must be one of four kinds of types:
+The main entity for a component must be one of five kinds of types:
 >     
 >     $entity: element | string | range | collection | procedure
 
