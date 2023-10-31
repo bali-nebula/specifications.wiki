@@ -736,7 +736,7 @@ Here are several examples of binary strings:
 A bytecode string is a token that represents a sequence of BVM instructions
 that have been encoded using base 16 (hexadecimal) encoding.
 >     
->     $BYTECODE: "'" (INSTRUCTION (SPACE INSTRUCTION)*)* "'"
+>     $BYTECODE: "'" (INSTRUCTION (SPACE INSTRUCTION)*)? "'"
 >     
 >     $INSTRUCTION: BASE16{4}
 >     
