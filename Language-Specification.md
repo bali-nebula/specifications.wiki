@@ -780,7 +780,7 @@ A narrative string is a token that represents a sequence of unicode characters
 without having to escape special characters like quotes and end-of-line
 (i.e. EOL) markers.
 >     
->     $NARRATIVE: "\">" EOL (NARRATIVE | ~"<\"")* EOL SPACE* "<\""
+>     $NARRATIVE: "\">" EOL ANY* EOL SPACE* "<\""
 
 The narrative string type is the third of three types that span multiple lines
 (the others being [comments](#comment) and [binaries](#binary)). As with
