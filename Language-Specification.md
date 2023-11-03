@@ -946,25 +946,27 @@ Here are a few examples of continua:
 ```
 
 ## Collections
-A collection is a type of entity that is made up of a sequence of values each of
-which is a component. This recursive nature of components is what gives Bali its
-descriptive power.
+A collection is a type of entity that is made up of a sequence of components
+which are either values or attribute mappings. This recursive nature of
+components is what gives Bali its descriptive power.
 >     
 >     $collection: "[" (series | mapping) "]"
 
-Each collection is mutable and its values may be iterated over.
+Each collection is mutable and its components may be iterated over.
 
 ### Series
-An series is a type of collection that maintains a sequence of components.
+A series is a type of collection that maintains a sequence of values.
 >     
 >     $series:
->           component ("," component)*
->         | EOL (component EOL)+
->         | " "  ! No components.
+>           value ("," value)*
+>         | EOL (value EOL)+
+>         | " "  ! No values.
+>
+>     $value: component
 
-Each series is delimited by square brackets and its component can either be
-listed inline (separated by commas) or with each component on a separate line.
-If the values are on separate lines each component may include a trailing note.
+Each series is delimited by square brackets and its value can either be
+listed inline (separated by commas) or with each value on a separate line.
+If the values are on separate lines each value may include a trailing note.
 
 Here are a few examples of series:
 ```
