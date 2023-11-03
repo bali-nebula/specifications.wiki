@@ -947,30 +947,29 @@ Here are a few examples of continua:
 
 ## Collections
 A collection is a type of entity that is made up of a sequence of components
-which are either values or attribute mappings. This recursive nature of
-components is what gives Bali its descriptive power.
+which are either values or associations. This recursive nature of components is
+what gives Bali its descriptive power.
 >     
->     $collection: "[" (series | mapping) "]"
+>     $collection: "[" (associations | values) "]"
 
-Each collection is mutable and its components may be iterated over.
+Each collection is delimited by square brackets and its components can either be
+listed inline (separated by commas) or with each component on a separate line.
+If the components are on separate lines each component may include a trailing
+note.  Each collection is mutable and its components may be iterated over.
 
-### Series
-A series is a type of collection that maintains a sequence of values.
+### Values
+A sequence of values may be managed by a collection.
 >     
->     $series:
+>     $values:
 >           value ("," value)*
 >         | EOL (value EOL)+
 >         | " "  ! No values.
 >
 >     $value: component
 
-Each series is delimited by square brackets and its value can either be
-listed inline (separated by commas) or with each value on a separate line.
-If the values are on separate lines each value may include a trailing note.
-
-Here are a few examples of series:
+Here are a few examples of collections of values:
 ```
-[$foo, $bar, $baz]  ! An inline series.
+[$foo, $bar, $baz]  ! An inline collection of values.
 
 [
     $red
@@ -980,19 +979,18 @@ Here are a few examples of series:
     $blue
     $indigo  ! The forgotten color.
     $violet
-]  ! A multi-line series.
+]  ! A multi-line collection of values.
 
-[ ]  ! An empty series.
+[ ]  ! An empty collection of values.
 ```
 
-The examples demonstrate trailing notes on both a component and at the end of
-the series.
+The examples demonstrate trailing notes on both a value and at the end of
+the collection.
 
-### Mapping
-A mapping is a type of collection that maintains a sequence of associations
-between keys and component values.
+### Associations
+A sequence of associations may also be managed by a collection.
 >     
->     $mapping:
+>     $associations:
 >           association ("," association)*
 >         | EOL (association EOL)+
 >         | ":"  ! No associations.
@@ -1005,40 +1003,35 @@ between keys and component values.
 >     
 >     $value: component
 
-An association maintains a binding between a primitive (immutable) key and a
-component value. The value part of an association may be changed but the key
-part cannot.
+An association maintains a binding between an immutable primitive key and a
+mutable component value.
 
-Each mapping is delimited by square brackets and its associations can either
-be listed inline (separated by commas) or with each on a separate line. If the
-associations are on separate lines each may include a trailing note.
-
-Here are a few examples of mappings:
+Here are a few examples of collections of associations:
 ```
-[$foo: 1, $bar: 2]  ! This is an inline mapping.
+[$foo: 1, $bar: 2]  ! This is an inline collection of associations.
 
 [
     "pi": ~π
     "phi": φ  ! The golden mean.
     "e": e
     "ordinals": [0..)
-]  ! This is a multi-line mapping.
+]  ! This is a multi-line collection of associations.
 
-[:]  ! This is an empty mapping.
+[:]  ! This is an empty collection of associations.
 ```
 
-Again trailing notes are demonstrated at the end of the mappings and at the
-end of an association within a multi-line mapping. Also, an empty mapping is
-represented as `[:]` rather than `[ ]` to distinguish it from an empty series.
+Again trailing notes are demonstrated at the end of the collection and at the
+end of an association within a multi-line collection. Also, an empty collection
+of associations is represented as `[:]` rather than `[ ]` to distinguish it from
+an empty collection of values.
 
 ## Procedures
-A procedure is a type of entity that defines an activity to be performed by
-executing a sequence of statements that define an algorithm for performing the
-activity.
+A procedure is a type of entity that defines a sequence of statements that are
+to be executed when the procedure is invoked.
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 >     
->     $activity:
+>     $statements:
 >           statement (";" statement)*
 >         | EOL (statement? EOL)+  ! Allows blank lines.
 >         | " "  ! No statements.
@@ -1105,7 +1098,7 @@ boolean condition is true.
 >     
 >     $condition: expression
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 
 A simple example of this type of clause is as follows:
 ```
@@ -1128,7 +1121,7 @@ in a sequence of one or more possible pattern expressions.
 >     
 >     $pattern: expression
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 
 This type of statement corresponds to a typical `switch` statement in other
 programming languages.
@@ -1175,7 +1168,7 @@ while the specified boolean condition is true.
 >     
 >     $condition: expression
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 
 A simple example of this type of clause is as follows:
 ```
@@ -1194,7 +1187,7 @@ represented by an expression and perform a procedure once for each value.
 >     
 >     $sequence: expression
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 
 The value of each item from the sequence will be assigned to a symbol for that
 item which can be then be referenced from within the procedure.
@@ -1308,11 +1301,13 @@ attribute of the composite component is updated in place by the assignment.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable indices
+>     $attribute: variable "[" indices "]"
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: "[" expression ("," expression)* "]"
+>     $indices: index ("," index)*
+>     
+>     $index: expression
 
 Here is an example of updating some attributes of a named composite component
 using let statements:
@@ -1384,11 +1379,13 @@ the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable indices
+>     $attribute: variable "[" indices "]"
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: "[" expression ("," expression)* "]"
+>     $indices: index ("," index)*
+>     
+>     $index: expression
 >     
 >     $bag: expression
 
@@ -1456,11 +1453,13 @@ attribute. An optional version level can be specified as a separate expression.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable indices
+>     $attribute: variable "[" indices "]"
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: "[" expression ("," expression)* "]"
+>     $indices: index ("," index)*
+>     
+>     $index: expression
 >     
 >     $ordinal: expression
 >     
@@ -1490,11 +1489,11 @@ which is assigned to the recipient variable or attribute.
 >     
 >     $name: SYMBOL
 >     
->     $attribute: variable indices
+>     $attribute: variable "[" indices "]"
 >     
 >     $variable: IDENTIFIER
 >     
->     $indices: "[" expression ("," expression)* "]"
+>     $indices: index ("," index)*
 
 An attribute is a component within a composite component assigned to a variable.
 
@@ -1505,10 +1504,11 @@ at least one index.
 
 Index types differ depending on the type of composite component to which the
 index is referring:
- * For a string, range or series, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, range or series.
- * For a mapping, the index must be a primitive entity type and must match one
- of the keys in the mapping.
+ * For a string, range or collection of values, the index must be an **ordinal**
+ number in the range `[1..size]` for the size of the string, range or
+ collection of values.
+ * For a collection of associations, the index must be a primitive entity type
+ and must match one of the keys in the collection of associations.
 
 A couple of examples of this clause type are as follows:
 ```
@@ -1559,7 +1559,7 @@ pattern matches.
 >     
 >     $pattern: expression
 >     
->     $procedure: "{" activity "}"
+>     $procedure: "{" statements "}"
 
 An example of this clause type is as follows:
 ```
@@ -1581,12 +1581,12 @@ some simple processing to determine the value.
 >     
 >     $expression:
 >           component     ! entity context? NOTE?
->         | intrinsic     ! function arguments
+>         | intrinsic     ! function "(" arguments? ")"
 >         | variable      ! IDENTIFIER
 >         | precedence    ! "(" expression ")"
 >         | dereference   ! "@" expression
->         | invocation    ! target ("." | "<-") method arguments
->         | subcomponent  ! composite indices
+>         | invocation    ! target ("." | "<-") method "(" arguments? ")"
+>         | subcomponent  ! composite "[" indices "]"
 >         | chaining      ! expression "&" expression
 >         | exponential   ! expression "^" expression
 >         | inversion     ! ("-" | "/" | "*") expression
@@ -1612,11 +1612,13 @@ next sections.
 An intrinsic expression calls a named intrinsic function with optional arguments
 and returns the result of the call as the value of the expression.
 >     
->     $intrinsic: function arguments
+>     $intrinsic: function "(" arguments? ")"
 >     
 >     $function: IDENTIFIER
 >     
->     $arguments: "(" (expression ("," expression)*)? ")"
+>     $arguments: argument ("," argument)*
+>     
+>     $argument: expression
 
 The name of the intrinsic function is just a token containing the identifier for
 the function. The arguments are expressions listed inline and separated by
@@ -1631,7 +1633,7 @@ sine(~π / 2)
 
 sum(x, y)
 
-setValue(series, index, value)
+setValue(list, index, value)
 ```
 
 ### Precedence Expression
@@ -1675,15 +1677,17 @@ component's type definition. The result of the method invocation is returned
 as the result of the expression. If the message is sent asynchronously no result
 is returned.
 >     
->     $invocation: target ("." | "<-") method arguments
+>     $invocation: target ("." | "<-") method "(" arguments? ")"
 >     
 >     $target: expression
 >     
 >     $method: IDENTIFIER
 >     
->     $arguments: "(" (expression ("," expression)*)? ")"
+>     $arguments: argument ("," argument)*
+>     
+>     $argument: expression
 
-The message itself is just a token containing the identifier for the message.
+The method itself is just a token containing the identifier for the message.
 The syntax for the arguments is the same as is defined above for intrinsic
 expressions.
 
@@ -1702,20 +1706,23 @@ that are organized in a hierarchy. A specific subcomponent within the hierarchy
 can be retrieved by applying implicit or explicit indices to a composite
 expression.
 >     
->     $subcomponent: composite indices
+>     $subcomponent: composite "[" indices "]"
 >     
 >     $composite: expression
 >     
->     $indices: "[" expression ("," expression)* "]"
+>     $indices: index ("," index)*
+>     
+>     $index: expression
 
 A sequence of index expressions is used to identify the location of the
 subcomponent within the composite component. The sequence of indices must
 contain at least one index.  Index types differ depending on the type of
 composite component to which the index is referring:
- * For a string, range or series, the index must be an **ordinal** number in the
- range `[1..size]` for the size of the string, range or series.
- * For a mapping, the index must be a primitive entity type and must match one
- of the keys in the mapping.
+ * For a string, range or collection of values, the index must be an
+ **ordinal** number in the range `[1..size]` for the size of the string,
+ range or collection of values.
+ * For a collection of associations, the index must be a primitive entity
+ type and must match one of the keys in the collection of associations.
 
 In either case, the indices can be used to traverse a composite component to
 retrieve a specific subcomponent from the composite component.
