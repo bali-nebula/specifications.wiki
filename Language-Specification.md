@@ -1902,14 +1902,6 @@ unescaped double quote or a control character.
 >     
 >     $CHARACTER: ESCAPE | ~('"' | CONTROL)
 
-### Delimiter
-A delimiter is a token that separates other tokens used during parsing.
->     
->     $DELIMITER: 
->         "~" | "}" | "|" | "{" | "^" | "]" | "[" | "@" | "?=" | ">" | "=" | "≠" | "<-" | "<" |
->         ";" | ":=" | ":" | "/=" | "//" | "/" | ".." | "." | "-=" | "-" | "," | "+=" | "+" |
->         "*=" | "*" | ")" | "(" | "&" | "NOT" | "AND" | "SANS" | "OR" | "XOR" | "IS" | "MATCHES"
-
 ### EOL
 An end-of-line character is a token that is used for separating multi-line
 parameters, associations, components, and statements. It is also used as a token
@@ -1981,15 +1973,6 @@ i
 An infinite value is a token fragment that is used in numeric token types.
 >     
 >     $INFINITY: SIGN? ("infinity" | '∞')
-
-### Keyword
-A keyword is a token that is used in the construction of statements and
-expressions.
->     
->     $KEYWORD:
->         "accept" | "as" | "at" | "break" | "checkout" | "continue" | "discard" | "do" | "each" | "from" |
->         "if" | "in" | "let" | "level" | "loop" | "matching" | "notarize" | "on" | "post" | "publish" |
->         "reject" | "retrieve" | "return" | "save" | "select" | "throw" | "to" | "while" | "with"
 
 ### Magnitude
 A magnitude is a token fragment that is used in various numeric token types.
