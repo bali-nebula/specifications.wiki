@@ -1076,7 +1076,7 @@ The types of main clauses provide the **procedural** aspects of Bali.
 >         | publishClause   ! "publish" event
 >     
 >     $repository:
->           checkoutClause  ! "checkout" recipient ("at" "level" ordinal)? "from" moniker
+>           checkoutClause  ! "checkout" recipient ("at" "level" level)? "from" moniker
 >         | saveClause      ! "save" document "as" recipient
 >         | discardClause   ! "discard" document
 >         | notarizeClause  ! "notarize" document "as" moniker
@@ -1446,7 +1446,7 @@ signed document in the Bali Nebula™, checkout a new draft version of that
 document, assign the draft version of the document to a recipient variable or
 attribute. An optional version level can be specified as a separate expression.
 >     
->     $checkoutClause: "checkout" recipient ("at" "level" ordinal)? "from" moniker
+>     $checkoutClause: "checkout" recipient ("at" "level" level)? "from" moniker
 >     
 >     $recipient: symbol | attribute
 >     
@@ -1460,7 +1460,7 @@ attribute. An optional version level can be specified as a separate expression.
 >     
 >     $index: expression
 >     
->     $ordinal: expression
+>     $level: expression
 >     
 >     $moniker: expression
 
