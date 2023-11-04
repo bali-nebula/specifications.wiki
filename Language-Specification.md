@@ -278,17 +278,16 @@ type or simply as supporting "generics".
 >           parameter ("," parameter)*
 >         | EOL (parameter EOL)+
 >     
->     $parameter: name ":" value
+>     $parameter: symbol ":" value
 >     
->     $name: SYMBOL
+>     $symbol: SYMBOL
 >     
 >     $value: component
 
 Parameters can be listed inline (separated by commas) or on separate lines. In
 either case, at least one parameter is required when a context is specified.
-Each parameter is made up of an association between the name of the parameter,
-which is a symbol entity, and the value of the parameter which is itself a
-component.
+Each parameter is made up of an association between the symbol for a parameter
+and the value of the parameter which is itself a component.
 
 Here are some example contexts:
 ```
@@ -1293,13 +1292,13 @@ The symantics of the characters preceding the equals sign are consistent
 throughout Bali, A colon is always used for assignment, and the arithmetic
 operators are always used for arithmetic.
 
-The recipient of an assignment can be either the name of a variable or an
+The recipient of an assignment can be either the symbol for a variable or an
 indexed attribute within a named composite component. If the latter, the
 attribute of the composite component is updated in place by the assignment.
 >     
->     $recipient: name | attribute
+>     $recipient: symbol | attribute
 >     
->     $name: SYMBOL
+>     $symbol: SYMBOL
 >     
 >     $attribute: variable "[" indices "]"
 >     
@@ -1375,9 +1374,9 @@ the [tuple space](https://en.wikipedia.org/wiki/Tuple_space) model.
 >     
 >     $retrieveClause: "retrieve" recipient "from" bag
 >     
->     $recipient: name | attribute
+>     $recipient: symbol | attribute
 >     
->     $name: SYMBOL
+>     $symbol: SYMBOL
 >     
 >     $attribute: variable "[" indices "]"
 >     
@@ -1449,9 +1448,9 @@ attribute. An optional version level can be specified as a separate expression.
 >     
 >     $checkoutClause: "checkout" recipient ("at" "level" ordinal)? "from" moniker
 >     
->     $recipient: name | attribute
+>     $recipient: symbol | attribute
 >     
->     $name: SYMBOL
+>     $symbol: SYMBOL
 >     
 >     $attribute: variable "[" indices "]"
 >     
@@ -1485,9 +1484,9 @@ which is assigned to the recipient variable or attribute.
 >     
 >     $document: expression
 >     
->     $recipient: name | attribute
+>     $recipient: symbol | attribute
 >     
->     $name: SYMBOL
+>     $symbol: SYMBOL
 >     
 >     $attribute: variable "[" indices "]"
 >     
@@ -1499,7 +1498,7 @@ An attribute is a component within a composite component assigned to a variable.
 
 A sequence of indices is used to identify the location of an attribute within
 a composite component. Since we are accessing the value of the variable its
-identifier is used rather than its name (symbol). The sequence must contain
+identifier is used rather than its symbol. The sequence must contain
 at least one index.
 
 Index types differ depending on the type of composite component to which the
