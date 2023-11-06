@@ -316,8 +316,9 @@ Each kind has a general set of characteristics:
  numbers, unicode characters (aka "runes"), or the names in a name space.
  * [Ranges](#ranges) are bounded ranges of ordered primitive values. Ranges are
  mutable.
- * [Collections](#collections) are sequences of other components and therefore
- not atomic. They too can be iterated over but unlike strings **are** mutable.
+ * [Collections](#collections) are sequences of values or associations and
+ therefore not atomic. They too can be iterated over but unlike strings **are**
+ mutable.
  * [Procedures](#procedures) represent sequences of statements that can be
  executed by the Bali Virtual Machine™ (aka "the BVM"). Procedures are not
  generally viewed as being mutable but there is no hard restriction on this.
@@ -957,7 +958,7 @@ If the components are on separate lines each component may include a trailing
 note.  Each collection is mutable and its components may be iterated over.
 
 ### Values
-A sequence of values may be managed by a collection.
+A sequence of values may be managed by a collection. Each value is a component.
 >     
 >     $values:
 >           value ("," value)*
@@ -1579,7 +1580,7 @@ above. Each expression type returns a value at run-time usually after completing
 some simple processing to determine the value.
 >     
 >     $expression:
->           component     ! entity context? NOTE?
+>           value         ! component
 >         | intrinsic     ! function "(" arguments? ")"
 >         | variable      ! IDENTIFIER
 >         | precedence    ! "(" expression ")"
@@ -1601,7 +1602,7 @@ expression types are **left** associative meaning that an expression like
 the case it is better to document the intended precedences explicitly using
 parentheses which results in clearer code anyway.
 
-The `component` and `variable` types have been defined earlier in this document.
+The `value` and `variable` types have been defined earlier in this document.
 Components make up nearly everything in Bali and variables refer to components.
 The value of the variable is returned when a variable is used in an expression.
 The rest of the expression types listed above are defined in full detail in the
