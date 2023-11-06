@@ -1,11 +1,11 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="50%">
 
-### _\* \* \* NOTICE \* \* \*_
+⚠️
 _This project is still under development and is for reference purposes only. If
 you are interested in this project or have suggestions on how to improve it feel
 free to contact us at [craterdog@gmail.com](mailto:craterdog@gmail.com)._
 
-### Welcome
+## Welcome
 The _Bali Nebula™_ project defines a high level, secure, scalable cloud-based
 operating system, that is [currently](https://github.com/bali-nebula/aws-deployment/wiki)
 located in the [Amazon Web Services](https://aws.amazon.com/) (AWS) cloud. The
@@ -38,7 +38,7 @@ the procedures defined in a compiled document. The instruction set for the BVM
 deals with things in the right hand column above, not the left. Bali Document
 Notation™ (BDN) was designed to be compiled to run directly on the BVM.
 
-### An Example Document
+## An Example Document
 To whet your appetite, here is a short example document that demonstrates the
 use of some of the more common component types available in BDN:
 ```
@@ -81,7 +81,7 @@ associated with a payment from a consumer to a merchant. The example has been
 simplified a bit but gives you the gist of the rich component types available
 from this project.
 
-### In Summary
+## In Summary
 Bali Nebula™ cloud-based operating system not only provides a powerful way to
 capture information and processes using Bali Document Notation™ (BDN), it
 defines the perfect secure, highly scalable platform for developing next
