@@ -169,7 +169,7 @@
 											"top": 131,
 											"width": 151,
 											"height": 13,
-											"text": "getType(): Name",
+											"text": "getType(): /Name",
 											"horizontalAlignment": 0
 										}
 									],
@@ -268,9 +268,9 @@
 											},
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": 293,
+											"left": 285,
 											"top": 197,
-											"width": 247,
+											"width": 263,
 											"height": 13,
 											"text": "«Structure»"
 										},
@@ -282,9 +282,9 @@
 											},
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;3",
-											"left": 293,
+											"left": 285,
 											"top": 212,
-											"width": 247,
+											"width": 263,
 											"height": 13,
 											"text": "Type"
 										},
@@ -297,7 +297,7 @@
 											"visible": false,
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": -180,
+											"left": -196,
 											"top": -266,
 											"width": 116.30810546875,
 											"height": 13,
@@ -312,7 +312,7 @@
 											"visible": false,
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": -180,
+											"left": -196,
 											"top": -266,
 											"height": 13,
 											"horizontalAlignment": 1
@@ -320,9 +320,9 @@
 									],
 									"fillColor": "#d8ffd8",
 									"font": "Arial;13;0",
-									"left": 288,
+									"left": 280,
 									"top": 192,
-									"width": 257,
+									"width": 273,
 									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGbTRowtLbGN2M="
@@ -358,11 +358,11 @@
 											},
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": 293,
+											"left": 285,
 											"top": 235,
-											"width": 247,
+											"width": 263,
 											"height": 13,
-											"text": "parent: Name = /bali/types/Object",
+											"text": "parent: /Name = /Object",
 											"horizontalAlignment": 0
 										},
 										{
@@ -376,11 +376,11 @@
 											},
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": 293,
+											"left": 285,
 											"top": 250,
-											"width": 247,
+											"width": 263,
 											"height": 13,
-											"text": "description: Narrative(\"application/bsmd\")",
+											"text": "description: /Narrative(\"application/bsmd\")",
 											"horizontalAlignment": 0
 										},
 										{
@@ -394,19 +394,19 @@
 											},
 											"fillColor": "#d8ffd8",
 											"font": "Arial;13;0",
-											"left": 293,
+											"left": 285,
 											"top": 265,
-											"width": 247,
+											"width": 263,
 											"height": 13,
-											"text": "parameters: Catalog(Symbol, Parameter)",
+											"text": "parameters: /Catalog(/Symbol, /Parameter)",
 											"horizontalAlignment": 0
 										}
 									],
 									"fillColor": "#d8ffd8",
 									"font": "Arial;13;0",
-									"left": 288,
+									"left": 280,
 									"top": 230,
-									"width": 257,
+									"width": 273,
 									"height": 53
 								},
 								{
@@ -421,7 +421,7 @@
 									"visible": false,
 									"fillColor": "#d8ffd8",
 									"font": "Arial;13;0",
-									"left": 552,
+									"left": 544,
 									"top": 262,
 									"width": 289,
 									"height": 10
@@ -438,7 +438,7 @@
 									"visible": false,
 									"fillColor": "#d8ffd8",
 									"font": "Arial;13;0",
-									"left": 174,
+									"left": 166,
 									"top": -141,
 									"width": 10,
 									"height": 10
@@ -455,7 +455,7 @@
 									"visible": false,
 									"fillColor": "#d8ffd8",
 									"font": "Arial;13;0",
-									"left": 174,
+									"left": 166,
 									"top": -141,
 									"width": 10,
 									"height": 10
@@ -464,9 +464,9 @@
 							"fillColor": "#d8ffd8",
 							"font": "Arial;13;0",
 							"containerChangeable": true,
-							"left": 288,
+							"left": 280,
 							"top": 192,
-							"width": 257,
+							"width": 273,
 							"height": 91,
 							"showVisibility": false,
 							"nameCompartment": {
@@ -700,7 +700,7 @@
 											"top": 387,
 											"width": 215,
 											"height": 13,
-											"text": "values: Set(Symbol)",
+											"text": "values: /Set(/Symbol)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1021,7 +1021,7 @@
 											"top": 523,
 											"width": 215,
 											"height": 13,
-											"text": "signatures: Catalog(Signature)",
+											"text": "signatures: /Catalog(/Signature)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1039,7 +1039,7 @@
 											"top": 538,
 											"width": 215,
 											"height": 13,
-											"text": "events: Set(Name) = [ ]",
+											"text": "events: /Set(/Name) = [ ]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1452,7 +1452,7 @@
 											"top": 387,
 											"width": 231,
 											"height": 13,
-											"text": "attributes: Catalog(Attribute)",
+											"text": "attributes: /Catalog(/Attribute)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1470,7 +1470,7 @@
 											"top": 402,
 											"width": 231,
 											"height": 13,
-											"text": "signatures: Catalog(Signature)",
+											"text": "signatures: /Catalog(/Signature)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1488,7 +1488,7 @@
 											"top": 417,
 											"width": 231,
 											"height": 13,
-											"text": "constants: Catalog(Constant) = [:]",
+											"text": "constants: /Catalog(/Constant) = [:]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1506,7 +1506,7 @@
 											"top": 432,
 											"width": 231,
 											"height": 13,
-											"text": "aspects: Set(Name) = [ ]",
+											"text": "aspects: /Set(/Name) = [ ]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1524,7 +1524,7 @@
 											"top": 447,
 											"width": 231,
 											"height": 13,
-											"text": "events: Set(Name) = [ ]",
+											"text": "events: /Set(/Name) = [ ]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -1744,7 +1744,7 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 579,
+									"left": 583,
 									"top": 249,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -1765,7 +1765,7 @@
 									},
 									"visible": null,
 									"font": "Arial;13;0",
-									"left": 579,
+									"left": 583,
 									"top": 264,
 									"height": 13,
 									"alpha": 1.5707963267948966,
@@ -1786,7 +1786,7 @@
 									},
 									"visible": false,
 									"font": "Arial;13;0",
-									"left": 580,
+									"left": 584,
 									"top": 219,
 									"height": 13,
 									"alpha": -1.5707963267948966,
@@ -1804,7 +1804,7 @@
 							"tail": {
 								"$ref": "AAAAAAGbTZVKj7isVHs="
 							},
-							"points": "616:240;544:240",
+							"points": "616:240;552:240",
 							"nameLabel": {
 								"$ref": "AAAAAAGbTZVKkbi3hZo="
 							},
@@ -1937,7 +1937,7 @@
 											"top": 571,
 											"width": 311,
 											"height": 13,
-											"text": "class: Name",
+											"text": "class: /Name",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1955,7 +1955,7 @@
 											"top": 586,
 											"width": 311,
 											"height": 13,
-											"text": "actions: Catalog(Action)",
+											"text": "actions: /Catalog(/Action)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1973,7 +1973,7 @@
 											"top": 601,
 											"width": 311,
 											"height": 13,
-											"text": "handlers: Catalog(Name, Action) = [:]",
+											"text": "handlers: /Catalog(/Name, /Action) = [:]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -1991,7 +1991,7 @@
 											"top": 616,
 											"width": 311,
 											"height": 13,
-											"text": "attributes: Catalog(Attribute($private)) = [:]",
+											"text": "attributes: /Catalog(/Attribute($private)) = [:]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2009,7 +2009,7 @@
 											"top": 631,
 											"width": 311,
 											"height": 13,
-											"text": "signatures: Catalog(Signature($private)) = [:]",
+											"text": "signatures: /Catalog(/Signature($private)) = [:]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2027,7 +2027,7 @@
 											"top": 646,
 											"width": 311,
 											"height": 13,
-											"text": "constants: Catalog(Constant($private)) = [:]",
+											"text": "constants: /Catalog(/Constant($private)) = [:]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2348,7 +2348,7 @@
 											"top": 387,
 											"width": 231,
 											"height": 13,
-											"text": "attributes: Catalog(Attribute)",
+											"text": "attributes: /Catalog(/Attribute)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2366,7 +2366,7 @@
 											"top": 402,
 											"width": 231,
 											"height": 13,
-											"text": "events: Set(Name) = [ ]",
+											"text": "events: /Set(/Name) = [ ]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2595,7 +2595,7 @@
 											"top": 235,
 											"width": 247,
 											"height": 13,
-											"text": "signatures: Catalog(Signature)",
+											"text": "signatures: /Catalog(/Signature)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2613,7 +2613,7 @@
 											"top": 250,
 											"width": 247,
 											"height": 13,
-											"text": "constants: Catalog(Constant) = [:]",
+											"text": "constants: /Catalog(/Constant) = [:]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -2631,7 +2631,7 @@
 											"top": 265,
 											"width": 247,
 											"height": 13,
-											"text": "aspects: Set(Name) = [ ]",
+											"text": "aspects: /Set(/Name) = [ ]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -2978,10 +2978,8 @@
 								"$ref": "AAAAAAGbTRkbZLayke0="
 							},
 							"name": "parent",
-							"type": {
-								"$ref": "AAAAAAGbTRBgHrZ0/vc="
-							},
-							"defaultValue": "/bali/types/Object"
+							"type": "/Name",
+							"defaultValue": "/Object"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -2990,7 +2988,7 @@
 								"$ref": "AAAAAAGbTRkbZLayke0="
 							},
 							"name": "description",
-							"type": "Narrative(\"application/bsmd\")"
+							"type": "/Narrative(\"application/bsmd\")"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -2999,7 +2997,7 @@
 								"$ref": "AAAAAAGbTRkbZLayke0="
 							},
 							"name": "parameters",
-							"type": "Catalog(Symbol, Parameter)"
+							"type": "/Catalog(/Symbol, /Parameter)"
 						}
 					],
 					"isAbstract": true
@@ -3035,7 +3033,7 @@
 								"$ref": "AAAAAAGbTTvALLdA/gg="
 							},
 							"name": "values",
-							"type": "Set(Symbol)"
+							"type": "/Set(/Symbol)"
 						}
 					],
 					"operations": [
@@ -3103,7 +3101,7 @@
 								"$ref": "AAAAAAGbTUDUHreTjIk="
 							},
 							"name": "signatures",
-							"type": "Catalog(Signature)"
+							"type": "/Catalog(/Signature)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3112,7 +3110,7 @@
 								"$ref": "AAAAAAGbTUDUHreTjIk="
 							},
 							"name": "events",
-							"type": "Set(Name)",
+							"type": "/Set(/Name)",
 							"defaultValue": "[ ]"
 						}
 					],
@@ -3181,7 +3179,7 @@
 								"$ref": "AAAAAAGbTYHxJbftdT4="
 							},
 							"name": "attributes",
-							"type": "Catalog(Attribute)"
+							"type": "/Catalog(/Attribute)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3190,7 +3188,7 @@
 								"$ref": "AAAAAAGbTYHxJbftdT4="
 							},
 							"name": "events",
-							"type": "Set(Name)",
+							"type": "/Set(/Name)",
 							"defaultValue": "[ ]"
 						}
 					],
@@ -3259,7 +3257,7 @@
 								"$ref": "AAAAAAGbTYkf+7hFvZI="
 							},
 							"name": "attributes",
-							"type": "Catalog(Attribute)"
+							"type": "/Catalog(/Attribute)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3268,7 +3266,7 @@
 								"$ref": "AAAAAAGbTYkf+7hFvZI="
 							},
 							"name": "signatures",
-							"type": "Catalog(Signature)"
+							"type": "/Catalog(/Signature)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3277,7 +3275,7 @@
 								"$ref": "AAAAAAGbTYkf+7hFvZI="
 							},
 							"name": "constants",
-							"type": "Catalog(Constant)",
+							"type": "/Catalog(/Constant)",
 							"defaultValue": "[:]"
 						},
 						{
@@ -3287,7 +3285,7 @@
 								"$ref": "AAAAAAGbTYkf+7hFvZI="
 							},
 							"name": "aspects",
-							"type": "Set(Name)",
+							"type": "/Set(/Name)",
 							"defaultValue": "[ ]"
 						},
 						{
@@ -3297,7 +3295,7 @@
 								"$ref": "AAAAAAGbTYkf+7hFvZI="
 							},
 							"name": "events",
-							"type": "Set(Name)",
+							"type": "/Set(/Name)",
 							"defaultValue": "[ ]"
 						}
 					],
@@ -3375,7 +3373,7 @@
 								"$ref": "AAAAAAGbTZUIYrihNOA="
 							},
 							"name": "signatures",
-							"type": "Catalog(Signature)"
+							"type": "/Catalog(/Signature)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3384,7 +3382,7 @@
 								"$ref": "AAAAAAGbTZUIYrihNOA="
 							},
 							"name": "constants",
-							"type": "Catalog(Constant)",
+							"type": "/Catalog(/Constant)",
 							"defaultValue": "[:]"
 						},
 						{
@@ -3394,7 +3392,7 @@
 								"$ref": "AAAAAAGbTZUIYrihNOA="
 							},
 							"name": "aspects",
-							"type": "Set(Name)",
+							"type": "/Set(/Name)",
 							"defaultValue": "[ ]"
 						}
 					],
@@ -3431,9 +3429,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "class",
-							"type": {
-								"$ref": "AAAAAAGbTRBgHrZ0/vc="
-							}
+							"type": "/Name"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3442,7 +3438,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "actions",
-							"type": "Catalog(Action)"
+							"type": "/Catalog(/Action)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -3451,7 +3447,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "handlers",
-							"type": "Catalog(Name, Action)",
+							"type": "/Catalog(/Name, /Action)",
 							"defaultValue": "[:]"
 						},
 						{
@@ -3461,7 +3457,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "attributes",
-							"type": "Catalog(Attribute($private))",
+							"type": "/Catalog(/Attribute($private))",
 							"defaultValue": "[:]"
 						},
 						{
@@ -3471,7 +3467,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "signatures",
-							"type": "Catalog(Signature($private))",
+							"type": "/Catalog(/Signature($private))",
 							"defaultValue": "[:]"
 						},
 						{
@@ -3481,7 +3477,7 @@
 								"$ref": "AAAAAAGbUQJ0/OyVceQ="
 							},
 							"name": "constants",
-							"type": "Catalog(Constant($private))",
+							"type": "/Catalog(/Constant($private))",
 							"defaultValue": "[:]"
 						}
 					],
@@ -3551,9 +3547,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbTTJFybczCJA="
 									},
-									"type": {
-										"$ref": "AAAAAAGbTRBgHrZ0/vc="
-									},
+									"type": "/Name",
 									"direction": "return"
 								}
 							]
@@ -3708,7 +3702,7 @@
 											"top": 83,
 											"width": 151,
 											"height": 13,
-											"text": "getType(): Name",
+											"text": "getType(): /Name",
 											"horizontalAlignment": 0
 										}
 									],
@@ -3901,7 +3895,7 @@
 											"top": 333,
 											"width": 221.24609375,
 											"height": 13,
-											"text": "type: Name",
+											"text": "type: /Name",
 											"horizontalAlignment": 0
 										},
 										{
@@ -3919,7 +3913,7 @@
 											"top": 348,
 											"width": 221.24609375,
 											"height": 13,
-											"text": "value: Component",
+											"text": "value: /Component",
 											"horizontalAlignment": 0
 										}
 									],
@@ -4005,9 +3999,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 120.9853515625,
+											"left": 120.50927734375,
 											"top": 277,
-											"width": 154.2607421875,
+											"width": 154.73681640625,
 											"height": 13,
 											"text": "visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4015,9 +4009,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 115.9853515625,
+									"left": 115.50927734375,
 									"top": 272,
-									"width": 164.2607421875,
+									"width": 164.73681640625,
 									"height": 23
 								}
 							],
@@ -4167,7 +4161,7 @@
 											"top": 333,
 											"width": 237,
 											"height": 13,
-											"text": "type: Set(Name)",
+											"text": "type: [/Name /Set(/Name)]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4185,7 +4179,7 @@
 											"top": 348,
 											"width": 237,
 											"height": 13,
-											"text": "default: Component = None",
+											"text": "default: /Component = None",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4203,7 +4197,7 @@
 											"top": 363,
 											"width": 237,
 											"height": 13,
-											"text": "access: Access = $readWrite",
+											"text": "access: /Access = $readWrite",
 											"horizontalAlignment": 0
 										}
 									],
@@ -4289,9 +4283,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 416.7392578125,
+											"left": 416.26318359375,
 											"top": 277,
-											"width": 154.2607421875,
+											"width": 154.73681640625,
 											"height": 13,
 											"text": "visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4299,9 +4293,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 411.7392578125,
+									"left": 411.26318359375,
 									"top": 272,
-									"width": 164.2607421875,
+									"width": 164.73681640625,
 									"height": 23
 								}
 							],
@@ -4451,7 +4445,7 @@
 											"top": 483,
 											"width": 231,
 											"height": 13,
-											"text": "type: Set(Name)",
+											"text": "type: [/Name /Set(/Name)]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4469,7 +4463,7 @@
 											"top": 498,
 											"width": 231,
 											"height": 13,
-											"text": "default: Component = None",
+											"text": "default: /Component = None",
 											"horizontalAlignment": 0
 										}
 									],
@@ -4698,7 +4692,7 @@
 											"top": 333,
 											"width": 269,
 											"height": 13,
-											"text": "parameters: Catalog(Parameter)",
+											"text": "parameters: /Catalog(/Parameter)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4716,7 +4710,7 @@
 											"top": 348,
 											"width": 269,
 											"height": 13,
-											"text": "result: Parameter = None",
+											"text": "result: /Parameter = None",
 											"horizontalAlignment": 0
 										}
 									],
@@ -4802,9 +4796,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 744.7392578125,
+											"left": 744.26318359375,
 											"top": 277,
-											"width": 154.2607421875,
+											"width": 154.73681640625,
 											"height": 13,
 											"text": "visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4812,9 +4806,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 739.7392578125,
+									"left": 739.26318359375,
 									"top": 272,
-									"width": 164.2607421875,
+									"width": 164.73681640625,
 									"height": 23
 								}
 							],
@@ -4964,7 +4958,7 @@
 											"top": 483,
 											"width": 295,
 											"height": 13,
-											"text": "procedure: Procedure",
+											"text": "procedure: /Procedure",
 											"horizontalAlignment": 0
 										},
 										{
@@ -4982,7 +4976,7 @@
 											"top": 498,
 											"width": 295,
 											"height": 13,
-											"text": "instructions: Narrative(\"application/basm\") = None",
+											"text": "instructions: /Narrative(\"application/basm\") = None",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5000,7 +4994,7 @@
 											"top": 513,
 											"width": 295,
 											"height": 13,
-											"text": "bytecode: Bytecode = None",
+											"text": "bytecode: /Bytecode = None",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5018,7 +5012,7 @@
 											"top": 528,
 											"width": 295,
 											"height": 13,
-											"text": "constants: List(Component) = [ ]",
+											"text": "constants: /List(/Component) = [ ]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5036,7 +5030,7 @@
 											"top": 543,
 											"width": 295,
 											"height": 13,
-											"text": "arguments: List(Component) = [ ]",
+											"text": "arguments: /List(/Component) = [ ]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5054,7 +5048,7 @@
 											"top": 558,
 											"width": 295,
 											"height": 13,
-											"text": "variables: List(Component) = [ ]",
+											"text": "variables: /List(/Component) = [ ]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5072,7 +5066,7 @@
 											"top": 573,
 											"width": 295,
 											"height": 13,
-											"text": "literals: Set(Component) = [ ]",
+											"text": "literals: /Set(/Component) = [ ]",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5090,7 +5084,7 @@
 											"top": 588,
 											"width": 295,
 											"height": 13,
-											"text": "messages: Set(Symbol) = [ ]",
+											"text": "messages: /Set(/Symbol) = [ ]",
 											"horizontalAlignment": 0
 										}
 									],
@@ -6161,7 +6155,7 @@
 											"top": 187,
 											"width": 247,
 											"height": 13,
-											"text": "description: Narrative(\"application/bsmd\")",
+											"text": "description: /Narrative(\"application/bsmd\")",
 											"horizontalAlignment": 0
 										}
 									],
@@ -6610,7 +6604,7 @@
 								"$ref": "AAAAAAGbUpiIB6PQlFk="
 							},
 							"name": "type",
-							"type": "Set(Name)"
+							"type": "[/Name /Set(/Name)]"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -6619,9 +6613,7 @@
 								"$ref": "AAAAAAGbUpiIB6PQlFk="
 							},
 							"name": "default",
-							"type": {
-								"$ref": "AAAAAAGbvvFnmo1Dcxo="
-							},
+							"type": "/Component",
 							"defaultValue": "None"
 						},
 						{
@@ -6631,9 +6623,7 @@
 								"$ref": "AAAAAAGbUpiIB6PQlFk="
 							},
 							"name": "access",
-							"type": {
-								"$ref": "AAAAAAGbUskz6BZ8nRQ="
-							},
+							"type": "/Access",
 							"defaultValue": "$readWrite"
 						}
 					],
@@ -6727,9 +6717,7 @@
 								"$ref": "AAAAAAGbUpjKk6PVVvc="
 							},
 							"name": "type",
-							"type": {
-								"$ref": "AAAAAAGbTRBgHrZ0/vc="
-							}
+							"type": "/Name"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -6738,9 +6726,7 @@
 								"$ref": "AAAAAAGbUpjKk6PVVvc="
 							},
 							"name": "value",
-							"type": {
-								"$ref": "AAAAAAGbvvFnmo1Dcxo="
-							}
+							"type": "/Component"
 						}
 					],
 					"operations": [
@@ -6817,9 +6803,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "procedure",
-							"type": {
-								"$ref": "AAAAAAGbfvrtoNxGVN8="
-							}
+							"type": "/Procedure"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -6828,7 +6812,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "instructions",
-							"type": "Narrative(\"application/basm\")",
+							"type": "/Narrative(\"application/basm\")",
 							"defaultValue": "None"
 						},
 						{
@@ -6838,9 +6822,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "bytecode",
-							"type": {
-								"$ref": "AAAAAAGbTRBBiLZvgYo="
-							},
+							"type": "/Bytecode",
 							"defaultValue": "None"
 						},
 						{
@@ -6850,7 +6832,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "constants",
-							"type": "List(Component)",
+							"type": "/List(/Component)",
 							"defaultValue": "[ ]"
 						},
 						{
@@ -6860,7 +6842,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "arguments",
-							"type": "List(Component)",
+							"type": "/List(/Component)",
 							"defaultValue": "[ ]"
 						},
 						{
@@ -6870,7 +6852,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "variables",
-							"type": "List(Component)",
+							"type": "/List(/Component)",
 							"defaultValue": "[ ]"
 						},
 						{
@@ -6880,7 +6862,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "literals",
-							"type": "Set(Component)",
+							"type": "/Set(/Component)",
 							"defaultValue": "[ ]"
 						},
 						{
@@ -6890,7 +6872,7 @@
 								"$ref": "AAAAAAGbUpkH1qPaqhc="
 							},
 							"name": "messages",
-							"type": "Set(Symbol)",
+							"type": "/Set(/Symbol)",
 							"defaultValue": "[ ]"
 						}
 					],
@@ -6959,7 +6941,7 @@
 								"$ref": "AAAAAAGbUpeoAqPGwIg="
 							},
 							"name": "type",
-							"type": "Set(Name)"
+							"type": "[/Name /Set(/Name)]"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -6968,9 +6950,7 @@
 								"$ref": "AAAAAAGbUpeoAqPGwIg="
 							},
 							"name": "default",
-							"type": {
-								"$ref": "AAAAAAGbvvFnmo1Dcxo="
-							},
+							"type": "/Component",
 							"defaultValue": "None"
 						}
 					],
@@ -7048,7 +7028,7 @@
 								"$ref": "AAAAAAGbXGkYhIqxij8="
 							},
 							"name": "description",
-							"type": "Narrative(\"application/bsmd\")"
+							"type": "/Narrative(\"application/bsmd\")"
 						}
 					],
 					"isAbstract": true
@@ -7100,7 +7080,7 @@
 								"$ref": "AAAAAAGbUpgg06PLUik="
 							},
 							"name": "parameters",
-							"type": "Catalog(Parameter)"
+							"type": "/Catalog(/Parameter)"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -7109,9 +7089,7 @@
 								"$ref": "AAAAAAGbUpgg06PLUik="
 							},
 							"name": "result",
-							"type": {
-								"$ref": "AAAAAAGbUpeoAqPGwIg="
-							},
+							"type": "/Parameter",
 							"defaultValue": "None"
 						}
 					],
@@ -7449,7 +7427,7 @@
 											"top": 67,
 											"width": 151,
 											"height": 13,
-											"text": "getType(): Name",
+											"text": "getType(): /Name",
 											"horizontalAlignment": 0
 										}
 									],
@@ -8431,7 +8409,7 @@
 											"top": 171,
 											"width": 199,
 											"height": 13,
-											"text": "description: Sequential(Glyph)",
+											"text": "description: /Sequential(/Glyph)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -8899,9 +8877,7 @@
 							},
 							"name": "None",
 							"isStatic": true,
-							"type": {
-								"$ref": "AAAAAAGbvvFnmo1Dcxo="
-							}
+							"type": "/Component"
 						},
 						{
 							"_type": "UMLAttribute",
@@ -8911,7 +8887,7 @@
 							},
 							"name": "Canonical",
 							"isStatic": true,
-							"type": "Ranker(Component)"
+							"type": "/Ranker(/Component)"
 						}
 					],
 					"operations": [
@@ -8929,9 +8905,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbZcoowHg4Fms="
 									},
-									"type": {
-										"$ref": "AAAAAAGbTQ5BWbZCb4E="
-									},
+									"type": "/Boolean",
 									"direction": "return"
 								}
 							]
@@ -8950,7 +8924,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbTS6Dkbcgz7o="
 									},
-									"type": "Associative(Symbol, Component)",
+									"type": "/Associative(/Symbol, /Component)",
 									"direction": "return"
 								}
 							]
@@ -8969,9 +8943,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbgLPBq+Y0Vxg="
 									},
-									"type": {
-										"$ref": "AAAAAAGbvt18/IvDXB4="
-									},
+									"type": "/Note",
 									"direction": "return"
 								}
 							]
@@ -8990,7 +8962,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbvvt6QI9q3tM="
 									},
-									"type": "Sequential(Glyph)",
+									"type": "/Sequential(/Glyph)",
 									"direction": "return"
 								},
 								{
@@ -9000,9 +8972,7 @@
 										"$ref": "AAAAAAGbvvt6QI9q3tM="
 									},
 									"name": "depth",
-									"type": {
-										"$ref": "AAAAAAGbZuzC5PgpKBk="
-									},
+									"type": "/Discrete",
 									"defaultValue": "0"
 								}
 							]
@@ -9157,7 +9127,7 @@
 											"top": 67,
 											"width": 151,
 											"height": 13,
-											"text": "getType(): Name",
+											"text": "getType(): /Name",
 											"horizontalAlignment": 0
 										}
 									],
@@ -9351,7 +9321,7 @@
 											"width": 327,
 											"height": 13,
 											"underline": true,
-											"text": "None: Component",
+											"text": "None: /Component",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9370,7 +9340,7 @@
 											"width": 327,
 											"height": 13,
 											"underline": true,
-											"text": "Canonical: Ranker(Component)",
+											"text": "Canonical: /Ranker(/Component)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -9406,7 +9376,7 @@
 											"top": 217,
 											"width": 327,
 											"height": 13,
-											"text": "isSignificant(): Boolean",
+											"text": "isSignificant(): /Boolean",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9424,7 +9394,7 @@
 											"top": 232,
 											"width": 327,
 											"height": 13,
-											"text": "getConstraints(): Associative(Symbol, Component)",
+											"text": "getConstraints(): /Associative(/Symbol, /Component)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9442,7 +9412,7 @@
 											"top": 247,
 											"width": 327,
 											"height": 13,
-											"text": "getNote(): Note",
+											"text": "getNote(): /Note",
 											"horizontalAlignment": 0
 										},
 										{
@@ -9460,7 +9430,7 @@
 											"top": 262,
 											"width": 327,
 											"height": 13,
-											"text": "asSource(depth: Discrete = 0): Sequential(Glyph)",
+											"text": "asSource(depth: /Discrete = 0): /Sequential(/Glyph)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -10076,9 +10046,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 277.69580078125,
+											"left": 268.63134765625,
 											"top": 349,
-											"width": 93.30419921875,
+											"width": 102.36865234375,
 											"height": 13,
 											"text": "ValueType: Name",
 											"horizontalAlignment": 0
@@ -10086,9 +10056,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 272.69580078125,
+									"left": 263.63134765625,
 									"top": 344,
-									"width": 103.30419921875,
+									"width": 112.36865234375,
 									"height": 23
 								}
 							],
@@ -10379,9 +10349,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 453.69580078125,
+											"left": 444.63134765625,
 											"top": 349,
-											"width": 93.30419921875,
+											"width": 102.36865234375,
 											"height": 13,
 											"text": "ValueType: Name",
 											"horizontalAlignment": 0
@@ -10389,9 +10359,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 448.69580078125,
+									"left": 439.63134765625,
 									"top": 344,
-									"width": 103.30419921875,
+									"width": 112.36865234375,
 									"height": 23
 								}
 							],
@@ -10682,9 +10652,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 629.69580078125,
+											"left": 620.63134765625,
 											"top": 349,
-											"width": 93.30419921875,
+											"width": 102.36865234375,
 											"height": 13,
 											"text": "ValueType: Name",
 											"horizontalAlignment": 0
@@ -10692,9 +10662,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 624.69580078125,
+									"left": 615.63134765625,
 									"top": 344,
-									"width": 103.30419921875,
+									"width": 112.36865234375,
 									"height": 23
 								}
 							],
@@ -11715,7 +11685,7 @@
 											"top": 85,
 											"width": 341,
 											"height": 13,
-											"text": "rankValues(first: ValueType, second: ValueType): Rank",
+											"text": "rankValues(first: ValueType, second: ValueType): /Rank",
 											"horizontalAlignment": 0
 										}
 									],
@@ -11764,19 +11734,19 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 813.69580078125,
+											"left": 801.01953125,
 											"top": 29,
-											"width": 93.30419921875,
+											"width": 105.98046875,
 											"height": 13,
-											"text": "ValueType: Name",
+											"text": "ValueType: /Name",
 											"horizontalAlignment": 0
 										}
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 808.69580078125,
+									"left": 796.01953125,
 									"top": 24,
-									"width": 103.30419921875,
+									"width": 115.98046875,
 									"height": 23
 								}
 							],
@@ -11931,7 +11901,7 @@
 								"$ref": "AAAAAAGbw0JfyNoZhLw="
 							},
 							"name": "description",
-							"type": "Sequential(Glyph)"
+							"type": "/Sequential(/Glyph)"
 						}
 					],
 					"isAbstract": true
@@ -11967,9 +11937,7 @@
 								"$ref": "AAAAAAGbdZjZCFIM5oA="
 							},
 							"name": "ValueType",
-							"parameterType": {
-								"$ref": "AAAAAAGbTRBgHrZ0/vc="
-							},
+							"parameterType": "/Name",
 							"defaultValue": ""
 						}
 					],
@@ -12010,9 +11978,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdZjZCFIbGN8="
 									},
-									"type": {
-										"$ref": "AAAAAAGbdZrJTVJdTX0="
-									},
+									"type": "/Rank",
 									"direction": "return"
 								}
 							]
@@ -54042,7 +54008,7 @@
 								"$ref": "AAAAAAGbgMBYxdO/alw="
 							},
 							"name": "main",
-							"type": "[Accept Assign Break Checkout Continue Define Discard If Inspect Invoke Matching Notarize Publish Receive Reject Retrieve Return Save Select Send Throw While With]"
+							"type": "[Accept..With]"
 						},
 						{
 							"_type": "UMLAttribute",
