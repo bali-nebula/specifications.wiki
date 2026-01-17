@@ -4006,9 +4006,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 117.748046875,
+											"left": 116.5419921875,
 											"top": 277,
-											"width": 160.7607421875,
+											"width": 161.966796875,
 											"height": 13,
 											"text": "$visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4016,9 +4016,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 112.748046875,
+									"left": 111.5419921875,
 									"top": 272,
-									"width": 170.7607421875,
+									"width": 171.966796875,
 									"height": 23
 								}
 							],
@@ -4290,9 +4290,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 410.2392578125,
+											"left": 409.033203125,
 											"top": 277,
-											"width": 160.7607421875,
+											"width": 161.966796875,
 											"height": 13,
 											"text": "$visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4300,9 +4300,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 405.2392578125,
+									"left": 404.033203125,
 									"top": 272,
-									"width": 170.7607421875,
+									"width": 171.966796875,
 									"height": 23
 								}
 							],
@@ -4803,9 +4803,9 @@
 											},
 											"fillColor": "#d8f2ff",
 											"font": "Arial;13;0",
-											"left": 742.87255859375,
+											"left": 741.66650390625,
 											"top": 277,
-											"width": 160.7607421875,
+											"width": 161.966796875,
 											"height": 13,
 											"text": "$visibility: Visibility = $public",
 											"horizontalAlignment": 0
@@ -4813,9 +4813,9 @@
 									],
 									"fillColor": "#d8f2ff",
 									"font": "Arial;13;0",
-									"left": 737.87255859375,
+									"left": 736.66650390625,
 									"top": 272,
-									"width": 170.7607421875,
+									"width": 171.966796875,
 									"height": 23
 								}
 							],
@@ -9760,9 +9760,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 271.19580078125,
+											"left": 261.4013671875,
 											"top": 309,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -9770,9 +9770,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 266.19580078125,
+									"left": 256.4013671875,
 									"top": 304,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -10063,9 +10063,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 447.19580078125,
+											"left": 437.4013671875,
 											"top": 309,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10073,9 +10073,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 442.19580078125,
+									"left": 432.4013671875,
 									"top": 304,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -10366,9 +10366,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 623.19580078125,
+											"left": 613.4013671875,
 											"top": 309,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10376,9 +10376,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 618.19580078125,
+									"left": 608.4013671875,
 									"top": 304,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -11420,7 +11420,7 @@
 											"top": 85,
 											"width": 371.92041015625,
 											"height": 13,
-											"text": "$rankValues($first: $ValueType, $second: $ValueType): Rank",
+											"text": "$rankValues($first: ValueType, $second: ValueType): Rank",
 											"horizontalAlignment": 0
 										}
 									],
@@ -11469,9 +11469,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 806.1162109375,
+											"left": 796.32177734375,
 											"top": 29,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -11479,9 +11479,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 801.1162109375,
+									"left": 791.32177734375,
 									"top": 24,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -12029,7 +12029,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGbTQ7CuLZRJD0="
 							},
-							"name": "ValueRange = [..]",
+							"name": "$ValueRange = [..]",
 							"source": {
 								"$ref": "AAAAAAGbTQ7CuLZRJD0="
 							},
@@ -16745,9 +16745,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbZtsh4fdYHw4="
 									},
-									"type": {
-										"$ref": "AAAAAAGbcOYC0juEIuo="
-									},
+									"type": "ValueRange",
 									"direction": "return"
 								}
 							]
@@ -19062,9 +19060,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 119.5859375,
+											"left": 100.974609375,
 											"top": 549,
-											"width": 196.1298828125,
+											"width": 214.7412109375,
 											"height": 13,
 											"text": "$ValueRange: Range(Number) = [0..]",
 											"horizontalAlignment": 0
@@ -19072,9 +19070,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 114.5859375,
+									"left": 95.974609375,
 									"top": 544,
-									"width": 206.1298828125,
+									"width": 224.7412109375,
 									"height": 23
 								}
 							],
@@ -19217,9 +19215,9 @@
 										"$ref": "AAAAAAGbbIL7Rw+Kzjg="
 									},
 									"font": "Arial;13;0",
-									"left": 392,
+									"left": 388,
 									"top": 512,
-									"width": 99.85498046875,
+									"width": 107.0849609375,
 									"height": 13,
 									"alpha": 0.06498682866757388,
 									"distance": 83.81527307120105,
@@ -19227,7 +19225,7 @@
 										"$ref": "AAAAAAGbdfvfolAyc5Y="
 									},
 									"edgePosition": 1,
-									"text": "ValueRange = [..]"
+									"text": "$ValueRange = [..]"
 								},
 								{
 									"_type": "EdgeLabelView",
@@ -22528,7 +22526,7 @@
 											"top": 669,
 											"width": 284.171875,
 											"height": 13,
-											"text": "$asReal(): $ValueRange",
+											"text": "$asReal(): ValueRange",
 											"horizontalAlignment": 0
 										}
 									],
@@ -22577,9 +22575,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 286.34619140625,
+											"left": 266.77001953125,
 											"top": 613,
-											"width": 219.82568359375,
+											"width": 239.40185546875,
 											"height": 13,
 											"text": "$ValueRange: Range(Number) = (-∞..+∞)",
 											"horizontalAlignment": 0
@@ -22587,9 +22585,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 281.34619140625,
+									"left": 261.77001953125,
 									"top": 608,
-									"width": 229.82568359375,
+									"width": 249.40185546875,
 									"height": 23
 								}
 							],
@@ -26511,9 +26509,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 349,
+											"left": 341,
 											"top": 725,
-											"width": 270.25146484375,
+											"width": 279,
 											"height": 13,
 											"text": "«Intrinsic»"
 										},
@@ -26525,9 +26523,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;1",
-											"left": 349,
+											"left": 341,
 											"top": 740,
-											"width": 270.25146484375,
+											"width": 279,
 											"height": 13,
 											"text": "Pattern"
 										},
@@ -26540,7 +26538,7 @@
 											"visible": false,
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 30,
+											"left": 14,
 											"top": 768,
 											"width": 145.9580078125,
 											"height": 13,
@@ -26555,7 +26553,7 @@
 											"visible": false,
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 30,
+											"left": 14,
 											"top": 768,
 											"height": 13,
 											"horizontalAlignment": 1
@@ -26563,9 +26561,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 344,
+									"left": 336,
 									"top": 720,
-									"width": 280.25146484375,
+									"width": 289,
 									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGbZh0R934CQqE="
@@ -26601,9 +26599,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 373,
-											"top": 934,
-											"width": 112.74072265625,
+											"left": 341,
+											"top": 763,
+											"width": 279,
 											"height": 13,
 											"underline": true,
 											"text": "$None: Pattern",
@@ -26620,21 +26618,20 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 373,
-											"top": 949,
-											"width": 112.74072265625,
+											"left": 341,
+											"top": 778,
+											"width": 279,
 											"height": 13,
 											"underline": true,
 											"text": "$Any: Pattern",
 											"horizontalAlignment": 0
 										}
 									],
-									"visible": false,
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 368,
-									"top": 929,
-									"width": 122.74072265625,
+									"left": 336,
+									"top": 758,
+									"width": 289,
 									"height": 38
 								},
 								{
@@ -26658,9 +26655,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 349,
-											"top": 763,
-											"width": 270.25146484375,
+											"left": 341,
+											"top": 801,
+											"width": 279,
 											"height": 13,
 											"underline": true,
 											"text": "$Pattern(...): Pattern",
@@ -26677,9 +26674,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 349,
-											"top": 778,
-											"width": 270.25146484375,
+											"left": 341,
+											"top": 816,
+											"width": 279,
 											"height": 13,
 											"text": "$matches($text: Sequential(Glyph)): Boolean",
 											"horizontalAlignment": 0
@@ -26687,9 +26684,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 344,
-									"top": 758,
-									"width": 280.25146484375,
+									"left": 336,
+									"top": 796,
+									"width": 289,
 									"height": 38
 								},
 								{
@@ -26704,7 +26701,7 @@
 									"visible": false,
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 39,
+									"left": 31,
 									"top": 568,
 									"width": 10,
 									"height": 10
@@ -26721,7 +26718,7 @@
 									"visible": false,
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 421.896484375,
+									"left": 413.896484375,
 									"top": 904,
 									"width": 106.103515625,
 									"height": 10
@@ -26730,15 +26727,14 @@
 							"fillColor": "#ffffd8",
 							"font": "Arial;13;0",
 							"containerChangeable": true,
-							"left": 344,
+							"left": 336,
 							"top": 720,
-							"width": 280.25146484375,
-							"height": 76,
+							"width": 289,
+							"height": 114,
 							"showVisibility": false,
 							"nameCompartment": {
 								"$ref": "AAAAAAGbZh0R934BQZ4="
 							},
-							"suppressAttributes": true,
 							"attributeCompartment": {
 								"$ref": "AAAAAAGbZh0R934G7h4="
 							},
@@ -34209,7 +34205,7 @@
 											"top": 398,
 											"width": 222.794921875,
 											"height": 13,
-											"text": "$setUpper($lower: Bound)",
+											"text": "$setUpper($upper: Bound)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -35947,7 +35943,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbar7R4SCl4l4="
 									},
-									"name": "$lower",
+									"name": "$upper",
 									"type": "Bound"
 								}
 							]
@@ -46411,9 +46407,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 459.79443359375,
+											"left": 450,
 											"top": 445,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -46421,9 +46417,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 454.79443359375,
+									"left": 445,
 									"top": 440,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -46610,7 +46606,7 @@
 											"top": 516,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$addValue($value: $ValueType)",
+											"text": "$addValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -46628,7 +46624,7 @@
 											"top": 531,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$getLast(): $ValueType",
+											"text": "$getLast(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -46646,7 +46642,7 @@
 											"top": 546,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$removeLast(): $ValueType",
+											"text": "$removeLast(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -46713,9 +46709,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 765.28759765625,
+											"left": 755.4931640625,
 											"top": 445,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -46723,9 +46719,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 760.28759765625,
+									"left": 750.4931640625,
 									"top": 440,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -46912,7 +46908,7 @@
 											"top": 516,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$addValue($value: $ValueType)",
+											"text": "$addValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -46930,7 +46926,7 @@
 											"top": 531,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$removeFirst(): $ValueType",
+											"text": "$removeFirst(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -46997,9 +46993,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 245.28759765625,
+											"left": 235.4931640625,
 											"top": 445,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -47007,9 +47003,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 240.28759765625,
+									"left": 230.4931640625,
 									"top": 440,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -47244,9 +47240,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 402.0556640625,
+											"left": 392.26123046875,
 											"top": 605,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -47254,9 +47250,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 397.0556640625,
+									"left": 387.26123046875,
 									"top": 600,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -47518,7 +47514,7 @@
 											"top": 805,
 											"width": 300.6171875,
 											"height": 13,
-											"text": "$addValue($value: $ValueType)",
+											"text": "$addValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -47554,7 +47550,7 @@
 											"top": 835,
 											"width": 300.6171875,
 											"height": 13,
-											"text": "$removeValue($value: $ValueType)",
+											"text": "$removeValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -47639,9 +47635,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 606.81298828125,
+											"left": 597.0185546875,
 											"top": 749,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -47649,9 +47645,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 601.81298828125,
+									"left": 592.0185546875,
 									"top": 744,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -48016,9 +48012,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 817.65771484375,
+											"left": 807.86328125,
 											"top": 605,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -48026,9 +48022,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 812.65771484375,
+									"left": 802.86328125,
 									"top": 600,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -48669,9 +48665,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 303.19580078125,
+											"left": 293.4013671875,
 											"top": 29,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -48679,9 +48675,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 298.19580078125,
+									"left": 288.4013671875,
 									"top": 24,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -49408,9 +49404,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 258.484375,
+											"left": 248.68994140625,
 											"top": 269,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -49418,9 +49414,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 253.484375,
+									"left": 243.68994140625,
 									"top": 264,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -49618,9 +49614,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 575.19580078125,
+											"left": 565.4013671875,
 											"top": 325,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -49628,9 +49624,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 570.19580078125,
+									"left": 560.4013671875,
 									"top": 320,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
