@@ -9760,9 +9760,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 261.4013671875,
+											"left": 271.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -9770,9 +9770,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 256.4013671875,
+									"left": 266.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -10063,9 +10063,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 437.4013671875,
+											"left": 447.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10073,9 +10073,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 432.4013671875,
+									"left": 442.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -10366,9 +10366,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 613.4013671875,
+											"left": 623.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10376,9 +10376,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 608.4013671875,
+									"left": 618.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -11469,9 +11469,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 796.32177734375,
+											"left": 806.1162109375,
 											"top": 29,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -11479,9 +11479,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 791.32177734375,
+									"left": 801.1162109375,
 									"top": 24,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -36218,9 +36218,7 @@
 										"$ref": "AAAAAAGbW5GcWoNO+LE="
 									},
 									"name": "$key",
-									"type": {
-										"$ref": "AAAAAAGbW5oxyYOHNxE="
-									}
+									"type": "KeyType"
 								},
 								{
 									"_type": "UMLParameter",
@@ -36228,9 +36226,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbW5GcWoNO+LE="
 									},
-									"type": {
-										"$ref": "AAAAAAGbW5qNjoOQm5I="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -37962,7 +37958,7 @@
 											"top": 668,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$addValue($value: $ValueType)",
+											"text": "$addValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -37980,7 +37976,7 @@
 											"top": 683,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$getLast(): $ValueType",
+											"text": "$getLast(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -37998,7 +37994,7 @@
 											"top": 698,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$removeLast(): $ValueType",
+											"text": "$removeLast(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -38356,7 +38352,7 @@
 											"top": 668,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$addValue($value: $ValueType)",
+											"text": "$addValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -38374,7 +38370,7 @@
 											"top": 683,
 											"width": 203.091796875,
 											"height": 13,
-											"text": "$removeFirst(): $ValueType",
+											"text": "$removeFirst(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -38732,7 +38728,7 @@
 											"top": 147,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$getKey(): $KeyType",
+											"text": "$getKey(): KeyType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -38750,7 +38746,7 @@
 											"top": 162,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$getValue(): $ValueType",
+											"text": "$getValue(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -38768,7 +38764,7 @@
 											"top": 177,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$setValue($value: $ValueType, $key: $KeyType)",
+											"text": "$setValue($value: ValueType, $key: KeyType)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -40118,7 +40114,7 @@
 											"top": 190,
 											"width": 181,
 											"height": 13,
-											"text": "$getNext(): $ValueType",
+											"text": "$getNext(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -40657,9 +40653,7 @@
 										"$ref": "AAAAAAGbdsNwtAhq+RY="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGba55hmSPo0Zw="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -40677,9 +40671,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdsQp/Qh4kvE="
 									},
-									"type": {
-										"$ref": "AAAAAAGba55hmSPo0Zw="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -40698,9 +40690,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdsSk0wiFFa0="
 									},
-									"type": {
-										"$ref": "AAAAAAGba55hmSPo0Zw="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -40795,9 +40785,7 @@
 										"$ref": "AAAAAAGbdsY5xQieYzI="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGba55hmSPo0Zw="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -40815,9 +40803,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdsdLTQioNHk="
 									},
-									"type": {
-										"$ref": "AAAAAAGba55hmSPo0Zw="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -40878,9 +40864,7 @@
 										"$ref": "AAAAAAGbcZfWrulxNBo="
 									},
 									"name": "$key",
-									"type": {
-										"$ref": "AAAAAAGbcZfWrelvXy4="
-									}
+									"type": "KeyType"
 								},
 								{
 									"_type": "UMLParameter",
@@ -40889,9 +40873,7 @@
 										"$ref": "AAAAAAGbcZfWrulxNBo="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbcZfWrulwUNA="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -40910,9 +40892,7 @@
 										"$ref": "AAAAAAGbcZk+bumTU+Y="
 									},
 									"name": "$key",
-									"type": {
-										"$ref": "AAAAAAGbcZfWrelvXy4="
-									}
+									"type": "KeyType"
 								},
 								{
 									"_type": "UMLParameter",
@@ -40920,9 +40900,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbcZk+bumTU+Y="
 									},
-									"type": {
-										"$ref": "AAAAAAGbcZfWrulwUNA="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -41002,9 +40980,7 @@
 										"$ref": "AAAAAAGbcZ7LROoXzU8="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbcZ7LROoWpJI="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -41042,9 +41018,7 @@
 										"$ref": "AAAAAAGbcZ7LROoaeMg="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbcZ7LROoWpJI="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -41123,9 +41097,7 @@
 										"$ref": "AAAAAAGbcahRHOsIkpE="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbcaL7FOqSwDI="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -41172,9 +41144,7 @@
 										"$ref": "AAAAAAGbcaL7FOqTrO0="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbcaL7FOqSwDI="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -41220,9 +41190,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbcaL7FOqVX20="
 									},
-									"type": {
-										"$ref": "AAAAAAGbash7KSEUQLA="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -41364,9 +41332,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdNNMIVcpHJo="
 									},
-									"type": {
-										"$ref": "AAAAAAGbdNNMIVck7uc="
-									},
+									"type": "KeyType",
 									"direction": "return"
 								}
 							]
@@ -41385,9 +41351,7 @@
 									"_parent": {
 										"$ref": "AAAAAAGbdNNMIVcm3ok="
 									},
-									"type": {
-										"$ref": "AAAAAAGbdNNMIVclWeo="
-									},
+									"type": "ValueType",
 									"direction": "return"
 								}
 							]
@@ -41407,9 +41371,7 @@
 										"$ref": "AAAAAAGbdNToh1dQ2aE="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbdNNMIVclWeo="
-									}
+									"type": "ValueType"
 								},
 								{
 									"_type": "UMLParameter",
@@ -41418,9 +41380,7 @@
 										"$ref": "AAAAAAGbdNToh1dQ2aE="
 									},
 									"name": "$key",
-									"type": {
-										"$ref": "AAAAAAGbdNNMIVck7uc="
-									}
+									"type": "KeyType"
 								}
 							]
 						}
@@ -41543,9 +41503,7 @@
 										"$ref": "AAAAAAGbdTqGt1joq2c="
 									},
 									"name": "$value",
-									"type": {
-										"$ref": "AAAAAAGbash7KSEUQLA="
-									}
+									"type": "ValueType"
 								}
 							]
 						},
@@ -41740,7 +41698,7 @@
 											"top": 565,
 											"width": 463.85986328125,
 											"height": 13,
-											"text": "$getValue($index: Discrete([1..])): $ValueType",
+											"text": "$getValue($index: Discrete([1..])): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -41807,9 +41765,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 402.0556640625,
+											"left": 392.26123046875,
 											"top": 509,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -41817,9 +41775,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 397.0556640625,
+									"left": 387.26123046875,
 									"top": 504,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -41987,7 +41945,7 @@
 											"top": 789,
 											"width": 489.13623046875,
 											"height": 13,
-											"text": "$insertValue($slot: Discrete, $value: $ValueType)",
+											"text": "$insertValue($slot: Discrete, $value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42023,7 +41981,7 @@
 											"top": 819,
 											"width": 489.13623046875,
 											"height": 13,
-											"text": "$appendValue($value: $ValueType)",
+											"text": "$appendValue($value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42059,7 +42017,7 @@
 											"top": 849,
 											"width": 489.13623046875,
 											"height": 13,
-											"text": "$removeValue($index: Discrete([1..])): $ValueType",
+											"text": "$removeValue($index: Discrete([1..])): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42144,9 +42102,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 427.33203125,
+											"left": 417.53759765625,
 											"top": 733,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -42154,9 +42112,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 422.33203125,
+									"left": 412.53759765625,
 									"top": 728,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -42324,7 +42282,7 @@
 											"top": 445,
 											"width": 351.4619140625,
 											"height": 13,
-											"text": "$containsValue($value: $ValueType): Boolean",
+											"text": "$containsValue($value: ValueType): Boolean",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42378,7 +42336,7 @@
 											"top": 490,
 											"width": 351.4619140625,
 											"height": 13,
-											"text": "$getIndex($value: $ValueType): Discrete",
+											"text": "$getIndex($value: ValueType): Discrete",
 											"horizontalAlignment": 0
 										}
 									],
@@ -42427,9 +42385,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 809.65771484375,
+											"left": 799.86328125,
 											"top": 389,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -42437,9 +42395,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 804.65771484375,
+									"left": 794.86328125,
 									"top": 384,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -42607,7 +42565,7 @@
 											"top": 669,
 											"width": 405.37890625,
 											"height": 13,
-											"text": "$setValue($index: Discrete([1..]), $value: $ValueType)",
+											"text": "$setValue($index: Discrete([1..]), $value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -42674,9 +42632,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 807.57470703125,
+											"left": 797.7802734375,
 											"top": 613,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -42684,9 +42642,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 802.57470703125,
+									"left": 792.7802734375,
 									"top": 608,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -42904,9 +42862,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 403.79443359375,
+											"left": 394,
 											"top": 389,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -42914,9 +42872,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 398.79443359375,
+									"left": 389,
 									"top": 384,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -43726,7 +43684,7 @@
 											"top": 349,
 											"width": 371.92041015625,
 											"height": 13,
-											"text": "$rankValues($first: $ValueType, $second: $ValueType): Rank",
+											"text": "$rankValues($first: ValueType, $second: ValueType): Rank",
 											"horizontalAlignment": 0
 										}
 									],
@@ -43775,9 +43733,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 310.1162109375,
+											"left": 300.32177734375,
 											"top": 293,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -43785,9 +43743,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 305.1162109375,
+									"left": 295.32177734375,
 									"top": 288,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -44040,9 +43998,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 198.9306640625,
+											"left": 189.13623046875,
 											"top": 389,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -44050,9 +44008,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 193.9306640625,
+									"left": 184.13623046875,
 									"top": 384,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -44781,7 +44739,7 @@
 											"top": 160,
 											"width": 181,
 											"height": 13,
-											"text": "$getPrevious(): $ValueType",
+											"text": "$getPrevious(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -44817,7 +44775,7 @@
 											"top": 190,
 											"width": 181,
 											"height": 13,
-											"text": "$getNext(): $ValueType",
+											"text": "$getNext(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -44902,9 +44860,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 807.19580078125,
+											"left": 797.4013671875,
 											"top": 29,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -44912,9 +44870,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 802.19580078125,
+									"left": 792.4013671875,
 									"top": 24,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -45431,9 +45389,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 810.484375,
+											"left": 800.68994140625,
 											"top": 261,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -45441,9 +45399,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 805.484375,
+									"left": 795.68994140625,
 									"top": 256,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -45920,9 +45878,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 487.19580078125,
+											"left": 477.4013671875,
 											"top": 293,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -45930,9 +45888,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 482.19580078125,
+									"left": 472.4013671875,
 									"top": 288,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -47219,7 +47177,7 @@
 											"top": 661,
 											"width": 463.85986328125,
 											"height": 13,
-											"text": "$getValue($index: Discrete([1..])): $ValueType",
+											"text": "$getValue($index: Discrete([1..])): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -47955,7 +47913,7 @@
 											"top": 661,
 											"width": 344.23828125,
 											"height": 13,
-											"text": "$containsValue($value: $ValueType): Boolean",
+											"text": "$containsValue($value: ValueType): Boolean",
 											"horizontalAlignment": 0
 										},
 										{
@@ -48009,7 +47967,7 @@
 											"top": 706,
 											"width": 344.23828125,
 											"height": 13,
-											"text": "$getIndex($value: $ValueType): Discrete",
+											"text": "$getIndex($value: ValueType): Discrete",
 											"horizontalAlignment": 0
 										}
 									],
@@ -48590,7 +48548,7 @@
 											"top": 160,
 											"width": 181,
 											"height": 13,
-											"text": "$getPrevious(): $ValueType",
+											"text": "$getPrevious(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -48626,7 +48584,7 @@
 											"top": 190,
 											"width": 181,
 											"height": 13,
-											"text": "$getNext(): $ValueType",
+											"text": "$getNext(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -50516,7 +50474,7 @@
 											"top": 524,
 											"width": 399.62158203125,
 											"height": 13,
-											"text": "$getValue($key: $KeyType): $ValueType",
+											"text": "$getValue($key: KeyType): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -50601,9 +50559,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 345.8173828125,
+											"left": 336.02294921875,
 											"top": 453,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$KeyType: Name",
 											"horizontalAlignment": 0
@@ -50619,9 +50577,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 345.8173828125,
+											"left": 336.02294921875,
 											"top": 468,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -50629,9 +50587,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 340.8173828125,
+									"left": 331.02294921875,
 									"top": 448,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 38
 								}
 							],
@@ -50799,7 +50757,7 @@
 											"top": 684,
 											"width": 424.89794921875,
 											"height": 13,
-											"text": "$setValue($key: $KeyType, $value: $ValueType)",
+											"text": "$setValue($key: KeyType, $value: ValueType)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -50817,7 +50775,7 @@
 											"top": 699,
 											"width": 424.89794921875,
 											"height": 13,
-											"text": "$removeValue($key: $KeyType): $ValueType",
+											"text": "$removeValue($key: KeyType): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -50902,9 +50860,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 795.09375,
+											"left": 785.29931640625,
 											"top": 613,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$KeyType: Name",
 											"horizontalAlignment": 0
@@ -50920,9 +50878,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 795.09375,
+											"left": 785.29931640625,
 											"top": 628,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -50930,9 +50888,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 790.09375,
+									"left": 780.29931640625,
 									"top": 608,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 38
 								}
 							],
@@ -51185,9 +51143,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 326.9306640625,
+											"left": 317.13623046875,
 											"top": 621,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -51195,9 +51153,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 321.9306640625,
+									"left": 312.13623046875,
 									"top": 616,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -51415,9 +51373,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 703.19580078125,
+											"left": 693.4013671875,
 											"top": 485,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$KeyType: Name",
 											"horizontalAlignment": 0
@@ -51433,9 +51391,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 703.19580078125,
+											"left": 693.4013671875,
 											"top": 500,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -51443,9 +51401,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 698.19580078125,
+									"left": 688.4013671875,
 									"top": 480,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 38
 								}
 							],
@@ -52160,7 +52118,7 @@
 											"top": 85,
 											"width": 371.92041015625,
 											"height": 13,
-											"text": "$rankValues($first: $ValueType, $second: $ValueType): Rank",
+											"text": "$rankValues($first: ValueType, $second: ValueType): Rank",
 											"horizontalAlignment": 0
 										}
 									],
@@ -52209,9 +52167,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 806.1162109375,
+											"left": 796.32177734375,
 											"top": 29,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -52219,9 +52177,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 801.1162109375,
+									"left": 791.32177734375,
 									"top": 24,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -52797,9 +52755,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 687.19580078125,
+											"left": 677.4013671875,
 											"top": 381,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -52807,9 +52765,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 682.19580078125,
+									"left": 672.4013671875,
 									"top": 376,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -53089,7 +53047,7 @@
 											"top": 267,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$getKey(): $KeyType",
+											"text": "$getKey(): KeyType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -53107,7 +53065,7 @@
 											"top": 282,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$getValue(): $ValueType",
+											"text": "$getValue(): ValueType",
 											"horizontalAlignment": 0
 										},
 										{
@@ -53125,7 +53083,7 @@
 											"top": 297,
 											"width": 298.46533203125,
 											"height": 13,
-											"text": "$setValue($value: $ValueType, $key: $KeyType)",
+											"text": "$setValue($value: ValueType, $key: KeyType)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -53174,9 +53132,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 420.6611328125,
+											"left": 410.86669921875,
 											"top": 181,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$KeyType: Name",
 											"horizontalAlignment": 0
@@ -53192,9 +53150,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 420.6611328125,
+											"left": 410.86669921875,
 											"top": 196,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -53202,9 +53160,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 415.6611328125,
+									"left": 405.86669921875,
 									"top": 176,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 38
 								}
 							],
@@ -53907,9 +53865,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 210.484375,
+											"left": 200.68994140625,
 											"top": 349,
-											"width": 99.80419921875,
+											"width": 109.5986328125,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -53917,9 +53875,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 205.484375,
+									"left": 195.68994140625,
 									"top": 344,
-									"width": 109.80419921875,
+									"width": 119.5986328125,
 									"height": 23
 								}
 							],
@@ -54346,9 +54304,7 @@
 										"$ref": "AAAAAAGbdZjZCFIbGN8="
 									},
 									"name": "$first",
-									"type": {
-										"$ref": "AAAAAAGbdZjZCFIOi3s="
-									}
+									"type": "ValueType"
 								},
 								{
 									"_type": "UMLParameter",
@@ -54357,9 +54313,7 @@
 										"$ref": "AAAAAAGbdZjZCFIbGN8="
 									},
 									"name": "$second",
-									"type": {
-										"$ref": "AAAAAAGbdZjZCFIOi3s="
-									}
+									"type": "ValueType"
 								},
 								{
 									"_type": "UMLParameter",
