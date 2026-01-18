@@ -9762,9 +9762,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 261.4013671875,
+											"left": 271.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -9772,9 +9772,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 256.4013671875,
+									"left": 266.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -10065,9 +10065,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 437.4013671875,
+											"left": 447.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10075,9 +10075,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 432.4013671875,
+									"left": 442.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -10368,9 +10368,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 613.4013671875,
+											"left": 623.19580078125,
 											"top": 309,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -10378,9 +10378,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 608.4013671875,
+									"left": 618.19580078125,
 									"top": 304,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -10563,7 +10563,7 @@
 											"top": 104,
 											"width": 147.38623046875,
 											"height": 13,
-											"text": "(from 7 Procedure Types)"
+											"text": "(from 6 Procedure Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -28094,9 +28094,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 477.4013671875,
+											"left": 487.19580078125,
 											"top": 413,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -28104,9 +28104,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 472.4013671875,
+									"left": 482.19580078125,
 									"top": 408,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -28810,9 +28810,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 680.68994140625,
+											"left": 690.484375,
 											"top": 269,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -28820,9 +28820,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 675.68994140625,
+									"left": 685.484375,
 									"top": 264,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -29151,9 +29151,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 403.0966796875,
+											"left": 412.89111328125,
 											"top": 277,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -29161,9 +29161,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 398.0966796875,
+									"left": 407.89111328125,
 									"top": 272,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -29636,9 +29636,9 @@
 											},
 											"fillColor": "#ffffd8",
 											"font": "Arial;13;0",
-											"left": 797.4013671875,
+											"left": 807.19580078125,
 											"top": 29,
-											"width": 109.5986328125,
+											"width": 99.80419921875,
 											"height": 13,
 											"text": "$ValueType: Name",
 											"horizontalAlignment": 0
@@ -29646,9 +29646,9 @@
 									],
 									"fillColor": "#ffffd8",
 									"font": "Arial;13;0",
-									"left": 792.4013671875,
+									"left": 802.19580078125,
 									"top": 24,
-									"width": 119.5986328125,
+									"width": 109.80419921875,
 									"height": 23
 								}
 							],
@@ -29958,9 +29958,9 @@
 											},
 											"fillColor": "#ffebd8",
 											"font": "Arial;13;0",
-											"left": 146,
+											"left": 164.611328125,
 											"top": 397,
-											"width": 214.7412109375,
+											"width": 196.1298828125,
 											"height": 13,
 											"text": "$ValueRange: Range(Number) = [0..]",
 											"horizontalAlignment": 0
@@ -29968,9 +29968,9 @@
 									],
 									"fillColor": "#ffebd8",
 									"font": "Arial;13;0",
-									"left": 141,
+									"left": 159.611328125,
 									"top": 392,
-									"width": 224.7412109375,
+									"width": 206.1298828125,
 									"height": 23
 								}
 							],
@@ -53954,7 +53954,7 @@
 		{
 			"_type": "UMLModel",
 			"_id": "AAAAAAGbfvlPH9xC7oA=",
-			"name": "7 Procedure Types",
+			"name": "6 Procedure Types",
 			"ownedElements": [
 				{
 					"_type": "UMLClass",
@@ -54819,7 +54819,7 @@
 		{
 			"_type": "UMLModel",
 			"_id": "AAAAAAGbfv0rt9xNgA8=",
-			"name": "6 Expression Types",
+			"name": "7 Expression Types",
 			"ownedElements": [
 				{
 					"_type": "UMLClass",
@@ -56203,7 +56203,7 @@
 											"top": -148,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -56542,7 +56542,7 @@
 											"top": -336,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -56823,7 +56823,7 @@
 											"top": -212,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -57302,7 +57302,7 @@
 											"top": 104,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -57548,7 +57548,7 @@
 											"top": -1130,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -57758,7 +57758,7 @@
 											"top": 30,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -57986,7 +57986,7 @@
 											"top": 28,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -58268,7 +58268,7 @@
 											"top": -658,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -58496,7 +58496,7 @@
 											"top": -684,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -58742,7 +58742,7 @@
 											"top": -70,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
@@ -58988,7 +58988,7 @@
 											"top": -1238,
 											"width": 151.71533203125,
 											"height": 13,
-											"text": "(from 6 Expression Types)"
+											"text": "(from 7 Expression Types)"
 										},
 										{
 											"_type": "LabelView",
